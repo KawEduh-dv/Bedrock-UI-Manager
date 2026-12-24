@@ -49,7 +49,7 @@ export function texturePalette(host) {
   imported.type = 'file';
   imported.accept = '.gpl,.json,.txt,.png';
   imported.hidden = true;
-  let paletteName = 'Pixel Art · 36 cores';
+  let paletteName = 'Pixel Art';
   let colors = copyPalette(host.colors?.length ? host.colors : pixelArtPalette),
     selected = 0,
     swatchSize = 28;
@@ -263,7 +263,7 @@ export function texturePalette(host) {
     list.className = 'texture-palette-library';
     const own = saved(),
       rows = [
-        { name: 'Pixel Art · 36 cores', colors: pixelArtPalette },
+        { name: 'Pixel Art', colors: pixelArtPalette },
         { name: 'Paleta clássica', colors: basePalette },
         ...studioPalettes,
       ]
@@ -575,7 +575,7 @@ export function texturePalette(host) {
       }),
       action('Restaurar paleta', 'rotate', () => {
         set(pixelArtPalette);
-        paletteName = 'Pixel Art · 36 cores';
+        paletteName = 'Pixel Art';
       }),
     );
     const feedback = el('p');
@@ -584,7 +584,7 @@ export function texturePalette(host) {
     d.showModal();
   };
   tools.append(
-    action('Biblioteca de paletas', 'folder', library, 'Biblioteca'),
+    action('Biblioteca de paletas', 'folder', library, 'Presets'),
     action('Opções da paleta', 'settings', configure, 'Editar'),
     action('Importar paleta', 'open', importOptions, 'Importar'),
     action('Exportar paleta', 'save', exchange, 'Exportar'),

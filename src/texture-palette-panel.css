@@ -25,6 +25,18 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+.texture-editor .texture-palette-tools > button {
+  gap: 3px;
+  padding-inline: 3px !important;
+  word-break: normal;
+}
+.texture-editor .texture-palette-tools > button > svg {
+  width: 14px;
+  height: 14px;
+}
+.texture-editor .texture-palette-tools > button > span {
+  white-space: nowrap;
+}
 .texture-palette-transfer {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));

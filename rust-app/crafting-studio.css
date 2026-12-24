@@ -249,10 +249,13 @@ body.studio-workspace dialog.recipe-generator .recipe-generator-slot:focus-withi
     max-height: 35vh;
   }
   .recipe-generator-flow {
-    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
   }
   .recipe-generator-arrow {
-    display: none;
+    font-size: 14px;
+  }
+  .recipe-generator-result > strong {
+    overflow-wrap: anywhere;
   }
 }
 .studio-workspace dialog.crafting-studio>header{height:auto;min-height:60px}.studio-workspace .crafting-heading>small{line-height:1.3}

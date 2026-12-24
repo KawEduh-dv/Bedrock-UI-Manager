@@ -1032,7 +1032,7 @@ body.studio-workspace[data-workspace-palette='ore'] .texture-grid .ore-texture-c
   image-rendering: pixelated;
 }
 .texture-grid .ore-texture-folder svg {
-  color: var(--ore-accent, #9bd76e);
+  color: #ecc367;
 }
 .texture-grid .ore-texture-card > small {
   min-width: 0;

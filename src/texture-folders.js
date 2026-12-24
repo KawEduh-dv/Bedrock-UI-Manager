@@ -90,7 +90,12 @@ export function appendTextureFolders(list, selector, refresh, rows, { searching,
     button.className = 'ore-texture-folder';
     button.title = destination || 'Todas as pastas';
     button.ariaLabel = icon === 'folder' ? 'Abrir pasta ' + name : name;
-    textureCard(button, standaloneOreIcon(icon), name, icon === 'folder' ? 'Pasta' : 'Um nível acima');
+    textureCard(
+      button,
+      standaloneOreIcon(icon === 'folder' ? 'abrir' : 'pasta-superior'),
+      name,
+      icon === 'folder' ? 'Pasta' : 'Um nível acima',
+    );
     button.addEventListener('click', () => navigate(destination, true));
     return button;
   }
