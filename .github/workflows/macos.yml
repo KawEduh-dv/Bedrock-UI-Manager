@@ -1,0 +1,73 @@
+name: macOS build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/macos.yml'
+      - 'scripts/prepare-rust-frontend.cjs'
+      - 'rust-app/**'
+      - 'docs/distribution/**'
+      - 'pnpm-lock.yaml'
+
+permissions:
+  contents: read
+
+jobs:
+  macos-arm64:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/prepare-rust-frontend.cjs
+      - name: Generate the macOS bundle icon
+        run: |
+          iconset="$RUNNER_TEMP/app-icon.iconset"
+          mkdir -p "$iconset"
+          for size in 16 32 128 256 512; do
+            sips -z "$size" "$size" rust-app/frontend/branding/icon-512.png --out "$iconset/icon_${size}x${size}.png"
+            retina=$((size * 2))
+            sips -z "$retina" "$retina" rust-app/frontend/branding/icon-512.png --out "$iconset/icon_${size}x${size}@2x.png"
+          done
+          iconutil --convert icns "$iconset" --output rust-app/frontend/branding/app-icon.icns
+          mkdir -p rust-app/icons
+          cp rust-app/frontend/branding/icon-256.png rust-app/icons/icon.png
+      - name: Compile the app bundle
+        working-directory: rust-app
+        run: pnpm dlx @tauri-apps/cli@2.12.6 build --target aarch64-apple-darwin --bundles app -- --locked
+      - name: Verify and start the packaged app
+        run: |
+          app="$(find rust-app/target/aarch64-apple-darwin/release/bundle/macos -maxdepth 1 -name '*.app' -print -quit)"
+          test -n "$app"
+          bundle_executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")"
+          binary="$app/Contents/MacOS/$bundle_executable"
+          test "$(lipo -archs "$binary")" = arm64
+          codesign --force --sign - "$app"
+          codesign --verify --strict "$app"
+          mkdir -p artifacts/macos-release
+          profile="$(mktemp -d)"
+          env BUI_RUST_DATA="$profile" "$binary" > artifacts/macos-release/STARTUP.log 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          sleep 8
+          kill -0 "$app_pid" || { cat artifacts/macos-release/STARTUP.log; exit 1; }
+          version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")"
+          artifact="Bedrock-UI-Manager-v${version}-macos-arm64.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "artifacts/macos-release/$artifact"
+          git rev-parse HEAD > artifacts/macos-release/COMMIT.txt
+          (cd artifacts/macos-release && shasum -a 256 "$artifact" > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bedrock-ui-manager-macos-arm64
+          path: artifacts/macos-release/
+          if-no-files-found: error

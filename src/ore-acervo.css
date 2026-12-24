@@ -1,0 +1,314 @@
+body.studio-workspace[data-workspace-palette] dialog.ore-acervo {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--ore-border, #1e1e1f);
+  color: var(--ore-text, #fff);
+  font: 14px/1.25 var(--ore-font);
+}
+
+body.studio-workspace dialog.ore-acervo[open] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  animation: none;
+  box-shadow: none;
+}
+
+body.studio-workspace[data-workspace-palette] dialog.ore-acervo > header {
+  background: var(--ore-title-bar, #e6e8eb);
+  color: var(--ore-neutral-text, #252526);
+  border-bottom: 4px solid var(--ore-neutral-pressed, #b1b2b5);
+  padding: 5px 12px;
+  min-height: 54px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.ore-acervo h1,
+.ore-acervo-count p {
+  font: 22px/1.2 var(--ore-title-font);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.ore-acervo h1 {
+  text-align: center;
+}
+
+body.studio-workspace dialog.ore-acervo > header button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 32px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ore-neutral-text, #252526);
+  border-color: transparent;
+}
+
+body.studio-workspace dialog.ore-acervo > header button:focus-visible {
+  outline-color: var(--ore-neutral-text, #252526);
+}
+
+.ore-acervo > header > button {
+  justify-self: start;
+}
+.ore-acervo > header > div {
+  justify-self: end;
+  display: flex;
+  gap: 4px;
+}
+.ore-acervo > header svg {
+  width: 16px;
+  height: 16px;
+}
+
+body.studio-workspace dialog.ore-acervo > header button:hover {
+  background: var(--ore-neutral-hover, #fff);
+  color: var(--ore-neutral-text, #252526);
+}
+
+body.studio-workspace dialog.ore-acervo button.ore-acervo-card {
+  background: var(--ore-panel, #48494a);
+  color: var(--ore-text, #fff);
+  border: 2px solid var(--ore-border, #29292a);
+  box-shadow:
+    inset 0 2px var(--ore-divider-light, #626365),
+    inset 0 -4px var(--ore-control-edge, #303031);
+}
+
+.ore-acervo-tools {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) repeat(5, auto);
+  align-items: center;
+  gap: 8px;
+  background: var(--ore-surface, #303031);
+  border-bottom: 2px solid var(--ore-border, #171718);
+  padding: 8px 12px;
+}
+
+body.studio-workspace .ore-acervo-tools :is(button, input, select) {
+  min-height: 38px;
+  min-width: 0;
+}
+
+.ore-acervo-tools [hidden],
+.ore-acervo-folders[hidden] {
+  display: none !important;
+}
+
+.ore-acervo-folders {
+  display: grid;
+  gap: 8px;
+  padding-block-end: 12px;
+}
+
+.ore-acervo-folders > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ore-acervo-folders button {
+  min-height: 36px;
+  overflow-wrap: anywhere;
+}
+
+.ore-acervo-folders button[aria-current] {
+  border-block-end: 3px solid var(--ore-focus, #f4f6f9);
+}
+
+.ore-acervo-folders svg {
+  height: 15px;
+  width: 15px;
+}
+
+.ore-acervo-browse {
+  overflow-y: auto;
+  padding: 15px 16px;
+}
+
+.ore-acervo-count {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.ore-acervo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 10px;
+}
+
+body.studio-workspace dialog.ore-acervo button.ore-acervo-card {
+  height: 148px;
+  min-width: 0;
+  padding: 7px;
+  margin: 0;
+  text-align: center;
+}
+
+body.studio-workspace dialog.ore-acervo button.ore-acervo-card:is(:hover, :focus-visible) {
+  background: var(--ore-panel-hover, #58585a);
+  color: var(--ore-text, #fff);
+  outline: 2px solid var(--ore-focus, #f4f6f9);
+  outline-offset: -2px;
+}
+
+.ore-acervo-card-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 5px;
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.ore-acervo-card-name {
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+  font-size: 12px;
+  max-height: 30px;
+  overflow: hidden;
+}
+
+.ore-acervo-card-content > small {
+  color: var(--ore-text-muted, #d0d1d4);
+  font-size: 11px;
+}
+
+.ore-acervo-thumb {
+  display: grid;
+  place-items: center;
+  min-height: 78px;
+  background: repeating-conic-gradient(#303031 0 25%, #242425 0 50%) 0 0 / 16px 16px;
+}
+
+.ore-acervo-empty:not([hidden]) {
+  padding: 16px;
+  margin: 0;
+  background: var(--ore-surface, #303031);
+  border: 2px solid var(--ore-divider-light, #626365);
+}
+
+.ore-acervo-thumb img {
+  image-rendering: pixelated;
+  object-fit: contain;
+  max-width: 100%;
+}
+
+.ore-acervo-thumb img:not([src]) {
+  visibility: hidden;
+}
+
+.ore-acervo-thumb small {
+  padding: 4px;
+  color: #d0d1d4;
+}
+
+.ore-acervo-browse > button:not([hidden]) {
+  margin: 12px 0;
+  width: 100%;
+}
+
+.ore-acervo > footer {
+  min-height: 33px;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--ore-surface, #303031);
+  border-top: 2px solid var(--ore-border, #171718);
+}
+
+body.studio-workspace dialog.ore-acervo-detail {
+  width: min(600px, 94vw);
+  max-height: 86dvh;
+  overflow: auto;
+  color: var(--ore-text, #fff);
+  background: var(--ore-surface, #303031);
+  border: 2px solid var(--ore-border, #171718);
+  padding: 14px;
+}
+
+.ore-acervo-detail > header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.ore-acervo-detail :is(h2, pre, p) {
+  overflow-wrap: anywhere;
+}
+
+.ore-acervo-detail > .ore-acervo-thumb {
+  min-height: 120px;
+}
+
+.ore-acervo-detail > ul {
+  padding-inline-start: 18px;
+}
+
+.ore-acervo-actions > section,
+.ore-acervo-related {
+  border-top: 2px solid #171718;
+  padding-block: 8px;
+}
+
+.ore-acervo-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 800px) {
+  .ore-acervo-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ore-acervo-tools input {
+    grid-column: 1 / -1;
+  }
+
+  .ore-acervo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+
+  .ore-acervo-count > small,
+  .ore-acervo > footer > small {
+    display: none;
+  }
+
+  .ore-acervo h1 {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 500px) {
+  body.studio-workspace[data-workspace-palette] dialog.ore-acervo > header {
+    padding-inline: 5px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 3px;
+  }
+
+  .ore-acervo > header svg {
+    display: none;
+  }
+}

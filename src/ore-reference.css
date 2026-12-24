@@ -1,0 +1,1205 @@
+/* Ore UI palette and component states from the supplied visual guide. */
+.studio-command-icon.has-ore-icon:not(.ore-icon-standalone) > .ore-icon-v4 {
+  display: none;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .studio-command-icon.has-ore-icon:not(.ore-icon-standalone)
+  > :not(.ore-icon-v4) {
+  display: none;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .studio-command-icon.has-ore-icon:not(.ore-icon-standalone)
+  > .ore-icon-v4 {
+  display: inline;
+}
+
+.studio-command-icon > .ore-icon-v4 {
+  fill: currentColor;
+  stroke: none;
+}
+
+.studio-command-icon.mobile-nav-icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+.ore-header-leading,
+.ore-header-title,
+.ore-header-icons,
+.ore-header-save,
+.ore-view-caption {
+  display: none;
+}
+
+body.studio-workspace .ore-icon-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 6px;
+  padding: 0;
+  margin: 12px 0;
+  list-style: none;
+}
+
+body.studio-workspace dialog.ore-icons-dialog {
+  width: min(1100px, calc(100vw - 24px));
+  max-height: 88vh;
+  overflow: hidden;
+}
+
+body.studio-workspace .ore-icons-dialog h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+body.studio-workspace .ore-icons-dialog input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body.studio-workspace .ore-icons-dialog .ore-icon-gallery {
+  max-height: 65vh;
+  overflow: auto;
+}
+
+.ore-icon-gallery li {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid var(--ore-border);
+  background: var(--ore-panel);
+  overflow-wrap: anywhere;
+}
+
+.ore-icon-gallery li[hidden] {
+  display: none;
+}
+
+@media (min-width: 721px) and (min-height: 521px) {
+  body.studio-workspace[data-workspace-palette='ore'] > #app > header {
+    position: relative;
+    min-height: 46px;
+    height: 46px;
+    gap: 8px;
+    padding: 4px 12px;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-header-leading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-inline-end: auto;
+    min-width: 0;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-header-title {
+    display: block;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font: 400 24px/1 var(--ore-title-font);
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-header-menu-button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    list-style: none;
+    min-height: 32px;
+    padding: 5px 8px;
+    cursor: pointer;
+    color: var(--ore-neutral-text);
+    font: 14px/1.2 var(--ore-font);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-header-menu-button:hover {
+    background: var(--ore-neutral-hover);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-header-leading .brand {
+    min-height: 0;
+    height: auto;
+    line-height: 1.2;
+  }
+
+  .ore-header-menu-button::-webkit-details-marker {
+    display: none;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-header-menu[open] > .ore-menu-hub {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: max-content;
+    z-index: 900;
+    width: min(576px, calc(100vw - 32px));
+    max-height: calc(100vh - 40px);
+    overflow: auto;
+    display: grid;
+    gap: 9px;
+    padding: 12px;
+    border: 2px solid var(--ore-border);
+    background: var(--ore-surface);
+    color: var(--ore-text);
+    box-shadow:
+      0 0 0 100vmax #0009,
+      0 4px #161617;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-menu-hub h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    margin: -12px -12px 3px;
+    font: 400 24px var(--ore-title-font);
+    background: var(--ore-panel);
+    border-block-end: 2px solid var(--ore-border);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-menu-hub :is(.ore-menu-route, .ore-menu-close) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--ore-text);
+    background: var(--ore-panel);
+    border: 2px solid var(--ore-border);
+    box-shadow:
+      inset 0 1px #ffffff32,
+      inset 0 -4px var(--ore-neutral-edge);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-menu-hub .ore-menu-route {
+    min-height: 44px;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-menu-hub .ore-menu-current {
+    background: var(--ore-green);
+    color: white;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-menu-hub .ore-menu-route:hover {
+    background: var(--ore-panel-hover);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-menu-hub .ore-menu-route[hidden] {
+    display: none;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-header-menu[open] .studio-menubar {
+    display: flex;
+    position: static;
+    flex-wrap: wrap;
+    padding: 4px;
+    background: var(--ore-surface);
+    border: 2px solid var(--ore-border);
+    color: var(--ore-text);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore']
+    > #app
+    > header
+    .ore-header-menu
+    .studio-command-menu
+    > summary {
+    color: var(--ore-text) !important;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore']
+    .ore-header-menu
+    .studio-command-menu:not([open])
+    > summary:hover {
+    background: var(--ore-panel-hover);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore']
+    > #app
+    > header
+    :is(.ore-header-icons, .ore-header-save) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px 10px;
+    min-height: 32px;
+    color: var(--ore-neutral-text);
+    background: transparent;
+    box-shadow: none;
+    border-color: transparent;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] > #app > header .ore-header-save {
+    background: var(--ore-green);
+    color: white;
+    border: 2px solid var(--ore-border);
+    box-shadow:
+      inset 0 2px #ffffff38,
+      inset 0 -4px var(--ore-green-pressed);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-header-save:enabled:hover {
+    background: var(--ore-green-hover);
+    color: white;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-header-save:disabled {
+    background: var(--ore-neutral-face);
+    color: #48494a;
+    opacity: 1;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] #views.ore-editor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 39px minmax(0, 1fr);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] #views.ore-editor-layout.split {
+    grid-template-columns: minmax(0, var(--workspace-split, 50%)) minmax(0, 1fr);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-editor-layout .ore-view-caption {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 5px;
+    padding: 4px 8px;
+    background: var(--ore-surface);
+    color: var(--ore-text);
+    border-block-end: 2px solid var(--ore-border);
+    font: 12px/1.3 var(--ore-font);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-editor-layout .ore-preview-caption {
+    grid-area: 1 / 1;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-editor-layout .ore-code-caption {
+    grid-area: 1 / 2;
+    justify-content: space-between;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-editor-layout #viewport {
+    grid-area: 2 / 1;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-editor-layout #editor {
+    grid-area: 2 / 2;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore']
+    .ore-editor-layout:not(.split):not(.code)
+    .ore-code-caption,
+  body.studio-workspace[data-workspace-palette='ore']
+    .ore-editor-layout.code
+    > :is(.ore-preview-caption, #viewport) {
+    display: none !important;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-editor-layout.code > .ore-code-caption {
+    grid-area: 1 / 1;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-editor-layout.code > #editor {
+    grid-area: 2 / 1;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-preview-caption .canvas-label {
+    position: static;
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    color: var(--ore-text);
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore']:not(.light)
+    #views.ore-editor-layout
+    #viewport:not(.in-game-inline) {
+    background-color: #272728;
+    background-image: repeating-conic-gradient(#303031 0% 25%, #272728 0% 50%);
+    background-size: 24px 24px;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] #app .work > .toolbar .segmented > button:not(.active) {
+    color: var(--ore-text) !important;
+    background: var(--ore-panel) !important;
+    border: 2px solid var(--ore-border) !important;
+    box-shadow:
+      inset 0 1px #ffffff32,
+      inset 0 -3px var(--ore-control-edge) !important;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore']
+    #app
+    .work
+    > .toolbar
+    .segmented
+    > button:not(.active):hover {
+    background: var(--ore-panel-hover) !important;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-preview-caption #preview-quick-tools {
+    position: static;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    gap: 1px;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] .ore-preview-caption .ore-preview-step {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    min-width: 24px;
+    height: 27px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore']:not(.light) #app .inspector-tabs > button {
+    background: var(--ore-panel);
+    color: var(--ore-text);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore']:not(.light) #app .inspector-tabs > button.active,
+  body.studio-workspace[data-workspace-palette='ore']:not(.light)
+    #app
+    .inspector-tabs:not(:has(.active))
+    > #inspector-tab {
+    color: var(--ore-text);
+    background: var(--ore-input);
+    box-shadow: inset 0 -3px var(--ore-focus);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] #app .node-row > .select-node {
+    text-align: start;
+    justify-content: start;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore']:not(.light) #app .node-row.active {
+    background: #346f24;
+    box-shadow: inset 3px 0 #9ee77e;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore']:not(.light) #app #inspector .property-editor {
+    background: var(--ore-panel);
+    padding: 8px;
+    border-block-end: 2px solid var(--ore-border);
+  }
+
+  .ore-preview-zoom,
+  .ore-code-state {
+    white-space: nowrap;
+  }
+
+  .ore-code-file {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ore-code-state[data-valid='true'] {
+    color: var(--accent);
+  }
+}
+
+body.studio-workspace .crafting-icon-caption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: start;
+  gap: 7px;
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light) {
+  --ore-bg: #313233;
+  --ore-surface: #313233;
+  --ore-panel: #48494a;
+  --ore-panel-hover: #58585a;
+  --ore-input: #242425;
+  --ore-header: #3c3d3e;
+  --ore-border: #1e1e1f;
+  --ore-border-soft: #58585a;
+  --ore-text: #f4f6f9;
+  --ore-text-muted: #d0d1d4;
+  --ore-control-light: #48494a;
+  --ore-control-hover: #58585a;
+  --ore-control-edge: #252627;
+  --ore-green: #3c8527;
+  --ore-green-hover: #52a535;
+  --ore-green-pressed: #2a641c;
+  --ore-selected: #315b25;
+  --ore-focus: #f4f6f9;
+  --ore-danger: #ca3636;
+  --ore-warning: #f2d35c;
+  --accent: #94d77b;
+  --bg: var(--ore-bg);
+  --panel: var(--ore-surface);
+  --surface: var(--ore-panel);
+  --line: var(--ore-border-soft);
+  --text: var(--ore-text);
+  --muted: var(--ore-text-muted);
+  --code-bg: var(--ore-input);
+  --menu-bg: var(--ore-surface);
+  --menu-hover: var(--ore-panel-hover);
+}
+
+body.studio-workspace[data-workspace-palette='ore'] {
+  --ore-neutral-face: #d0d1d4;
+  --ore-neutral-hover: #f4f6f9;
+  --ore-neutral-pressed: #b1b2b5;
+  --ore-neutral-edge: #58585a;
+  --ore-neutral-text: #1e1e1f;
+  --ore-title-bar: #e6e8eb;
+  --ore-divider-light: #5a5b5c;
+  --ore-divider-dark: #252526;
+  --ore-action-highlight: #639d52;
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light) {
+  font-size: 15px;
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light) :is(#tabs, .studio-draw-tools) {
+  background: var(--ore-input);
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light)
+  #app
+  :is(.toolbar, .inspector-tabs, .diagnostics > .section-title) {
+  background: var(--ore-panel);
+  border-block-end: 2px solid var(--ore-border);
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light)
+  #app
+  :is(.left, .right, .viewbar, .diagnostics, #preview-quick-tools, .studio-draw-tools) {
+  background: var(--ore-surface);
+  border-color: var(--ore-border);
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light) #app :is(.left, .right) .section-title {
+  background: var(--ore-panel);
+  color: var(--ore-text);
+  text-align: start;
+  box-shadow: inset 0 1px #ffffff12;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] #app .project > .section-title {
+  justify-content: flex-start;
+  gap: 4px;
+  padding-inline: 5px;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] #app .project > .section-title > #filecount {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] #app .project > .section-title > button {
+  flex: 0 0 22px;
+  inline-size: 22px;
+  min-inline-size: 0;
+  padding-inline: 0;
+  margin-inline: 0;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] #app .project > .section-title .studio-command-icon {
+  margin-inline: auto;
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light) #app #viewport {
+  background: #262627;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] #app .separator-split::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  inline-size: 7px;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  background: var(--ore-panel);
+  border-inline: 1px solid var(--ore-border);
+  pointer-events: none;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] #app .separator-split::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: 3px;
+  block-size: 36px;
+  transform: translate(-50%, -50%);
+  background: var(--ore-text-muted);
+  pointer-events: none;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] #app .separator-split:is(:hover, :focus-visible)::before {
+  background: var(--accent);
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light) #app #tabs {
+  border-block-end: 2px solid var(--ore-border);
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light) #app #tabs .tab.active {
+  background: var(--ore-panel);
+  box-shadow: inset 0 -3px var(--ore-focus);
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light)
+  #app
+  :is(.toolbar .segmented, .inspector-tabs)
+  > button:not(.active):not([aria-selected='true']):not([aria-pressed='true']) {
+  background: var(--ore-neutral-face);
+  color: var(--ore-neutral-text);
+  border-color: var(--ore-border);
+  box-shadow:
+    inset 0 1px #fff6,
+    inset 0 -3px var(--ore-neutral-edge);
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light)
+  #app
+  :is(.toolbar .segmented, .inspector-tabs)
+  > button:not(.active):not([aria-selected='true']):not([aria-pressed='true']):enabled:hover {
+  background: var(--ore-neutral-hover);
+  color: var(--ore-neutral-text);
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light)
+  #app
+  :is(#file-search, #tree-search, #inspector-search, #zoom) {
+  background-color: var(--ore-input);
+  color: var(--ore-text);
+  border-color: var(--ore-border);
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light)
+  #app
+  :is(#file-search, #tree-search, #inspector-search)::placeholder {
+  color: var(--ore-text-muted);
+  opacity: 1;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#tabs .tab.active, .settings-navigation-layout > nav > button[aria-current]) {
+  border-color: #8c8d90;
+  box-shadow: inset 0 -3px var(--ore-focus);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(.crafting-studio > header, .recipe-generator > header) {
+  background: var(--ore-title-bar);
+  color: var(--ore-neutral-text);
+  border-bottom: 4px solid var(--ore-neutral-pressed);
+  padding: 8px 14px;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .crafting-heading h2 {
+  font: 400 clamp(18px, 2vw, 26px) / 1.16 var(--ore-title-font);
+  color: inherit;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .crafting-heading > small {
+  color: #494a4d;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] dialog.operation-preview {
+  background: var(--ore-bg);
+  border: 2px solid var(--ore-border);
+  width: min(540px, calc(100vw - 32px));
+}
+
+body.studio-workspace[data-workspace-palette='ore'] dialog.operation-preview progress {
+  inline-size: 100%;
+  block-size: 20px;
+  accent-color: var(--ore-green);
+}
+
+body.studio-workspace[data-workspace-palette='ore'] dialog.operation-preview progress[value] {
+  appearance: none;
+  border: 2px solid var(--ore-border);
+  background: var(--ore-input);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  dialog.operation-preview
+  progress[value]::-webkit-progress-bar {
+  background: var(--ore-input);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  dialog.operation-preview
+  progress[value]::-webkit-progress-value {
+  background: #6cc349;
+  box-shadow: inset 0 -4px var(--ore-green);
+}
+
+body.studio-workspace[data-workspace-palette='ore'] :is(button.primary, button.danger):disabled {
+  background: var(--ore-neutral-face);
+  color: #48494a;
+  border-color: #8c8d90;
+  box-shadow: inset 0 -4px var(--ore-neutral-pressed);
+  opacity: 1;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(.crafting-metadata, .crafting-library, .crafting-inspector)
+  > h3 {
+  padding: 8px 10px;
+  font: 400 19px/1.15 var(--ore-title-font);
+  color: var(--ore-text);
+  background: var(--ore-header);
+  border-bottom: 2px solid var(--ore-border);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .crafting-studio
+  :is(.crafting-recipe, .crafting-section > summary) {
+  text-align: start;
+  background: var(--ore-panel);
+  border: 2px solid var(--ore-border);
+  box-shadow:
+    inset 0 1px var(--ore-divider-light),
+    inset 0 -3px var(--ore-control-edge);
+  padding: 7px 9px;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .crafting-studio
+  :is(.crafting-recipe, .crafting-section > summary):hover {
+  background: var(--ore-panel-hover);
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .crafting-studio .crafting-recipe[aria-current='true'] {
+  color: white;
+  background: var(--ore-green);
+  box-shadow:
+    inset 0 2px var(--ore-action-highlight),
+    inset 0 -4px #1d4d13;
+  outline: 0;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .crafting-studio
+  .crafting-recipe[aria-current='true']:hover {
+  background: var(--ore-green-hover);
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .crafting-studio .crafting-export-menu > summary {
+  border: 2px solid var(--ore-border);
+  color: white;
+  background: var(--ore-green);
+  box-shadow:
+    inset 0 2px var(--ore-action-highlight),
+    inset 0 -4px #1d4d13;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .crafting-studio .crafting-export-menu > summary:hover {
+  background: var(--ore-green-hover);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .crafting-studio
+  > header
+  .crafting-menu:not(.crafting-export-menu)
+  > summary {
+  color: var(--ore-neutral-text);
+  background: var(--ore-neutral-face);
+  border: 2px solid var(--ore-border);
+  box-shadow:
+    inset 0 2px #fff4,
+    inset 0 -4px var(--ore-neutral-edge);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .crafting-studio
+  > header
+  .crafting-menu:not(.crafting-export-menu)
+  > summary::after {
+  color: currentColor;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .crafting-studio
+  > header
+  .crafting-menu:not(.crafting-export-menu)
+  > summary:hover {
+  background: var(--ore-neutral-hover);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(.crafting-studio > header, .recipe-generator > header)
+  :focus-visible {
+  outline-color: var(--ore-green-pressed);
+}
+
+body.studio-workspace[data-workspace-palette='ore'] > #app > header,
+body.studio-workspace[data-workspace-palette='ore'] .studio-home-header {
+  background: var(--ore-title-bar);
+  color: var(--ore-neutral-text);
+  border-bottom: 4px solid #b1b2b5;
+  box-shadow: none;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  > #app
+  > header
+  :is(.brand, .brand b, .studio-command-menu > summary, .studio-icon-action) {
+  color: var(--ore-neutral-text) !important;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  > #app
+  > header
+  .studio-icon-action:is(:hover, :focus-visible) {
+  background: var(--ore-neutral-hover) !important;
+}
+
+@media (min-width: 721px) {
+  body.studio-workspace[data-workspace-palette='ore'] > #app > header .studio-palette-launcher {
+    background: var(--ore-neutral-face);
+    color: var(--ore-neutral-text);
+  }
+
+  body.studio-workspace[data-workspace-palette='ore'] > #app > header .studio-palette-launcher:hover {
+    background: var(--ore-neutral-hover);
+    color: var(--ore-neutral-text);
+  }
+}
+
+body.studio-workspace[data-workspace-palette='ore'] > #app > header .studio-command-menu[open] > summary {
+  color: white !important;
+  background: var(--ore-green);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  > #app
+  > header
+  .studio-command-menu:not([open])
+  > summary:hover {
+  background: var(--ore-neutral-hover);
+}
+
+body.studio-workspace[data-workspace-palette='ore'] > #app > header :focus-visible,
+body.studio-workspace[data-workspace-palette='ore'] .studio-home-header :focus-visible {
+  outline-color: var(--ore-green-pressed);
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .studio-home-header > div:first-child {
+  font: 400 22px/1.15 var(--ore-title-font);
+  letter-spacing: 0;
+}
+
+body.studio-workspace #workspace-home .studio-home-content {
+  grid-template-areas:
+    'intro intro'
+    'shortcuts recent';
+  align-items: start;
+}
+
+.studio-workspace #workspace-home .studio-home-intro {
+  grid-area: intro;
+}
+
+.studio-workspace #workspace-home .studio-home-shortcuts {
+  grid-area: shortcuts;
+  display: grid;
+  gap: 16px;
+  min-inline-size: 0;
+}
+
+.studio-workspace #workspace-home .studio-home-recent {
+  grid-area: recent;
+  min-inline-size: 0;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-content {
+  max-width: 1350px;
+  grid-template-columns: 268px minmax(0, 1fr);
+  gap: 20px;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .studio-home-intro {
+  background: var(--ore-input);
+  border: 2px solid var(--ore-border);
+  padding: 24px;
+  margin: 0;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .studio-home-intro h1 {
+  font: 400 clamp(26px, 3.6vw, 44px) / 1.1 var(--ore-title-font);
+  margin: 0 0 12px;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] :is(.studio-home-actions, .studio-home-recent) {
+  padding: 12px;
+  border: 2px solid var(--ore-border);
+  background: var(--ore-surface);
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .studio-home-actions h2,
+body.studio-workspace[data-workspace-palette='ore'] .studio-home-recent h2 {
+  margin: 0 0 8px;
+  font: 400 21px/1.2 var(--ore-title-font);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(
+    .studio-home-actions:not(:first-of-type) > button,
+    .studio-home-actions:first-of-type > button:not(:first-of-type),
+    .studio-home-header > button,
+    .studio-home-recent-tools > button,
+    dialog > button:last-child,
+    .new-pack-actions > button,
+    .crafting-actions > button
+  ):not(.primary):not(.danger) {
+  --text: var(--ore-neutral-text);
+  background: var(--ore-neutral-face);
+  color: var(--ore-neutral-text);
+  border: 2px solid var(--ore-border);
+  min-height: 40px;
+  padding-block: 7px 10px;
+  box-shadow:
+    inset 0 2px #fff4,
+    inset 0 -4px var(--ore-neutral-edge);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  :is(.studio-home-actions, .studio-home-header, .studio-home-recent-tools)
+  > button
+  > :is(span, .studio-command-icon) {
+  color: inherit;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(
+    .studio-home-actions:not(:first-of-type) > button,
+    .studio-home-actions:first-of-type > button:not(:first-of-type),
+    .studio-home-header > button,
+    .studio-home-recent-tools > button,
+    dialog > button:last-child,
+    .new-pack-actions > button,
+    .crafting-actions > button
+  ):not(.primary):not(.danger):enabled:hover {
+  background: var(--ore-neutral-hover);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(
+    .studio-home-actions:not(:first-of-type) > button,
+    .studio-home-actions:first-of-type > button:not(:first-of-type),
+    .studio-home-header > button,
+    .studio-home-recent-tools > button,
+    dialog > button:last-child,
+    .new-pack-actions > button,
+    .crafting-actions > button
+  ):not(.primary):not(.danger):enabled:active {
+  background: var(--ore-neutral-pressed);
+  box-shadow: inset 0 3px var(--ore-neutral-edge);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .studio-home-actions:first-of-type
+  > button:first-of-type {
+  background: var(--ore-green);
+  color: #fff;
+  font-family: var(--ore-title-font);
+  font-size: 21px;
+  min-height: 44px;
+  box-shadow:
+    inset 0 2px #85bd6d,
+    inset 0 -4px var(--ore-green-pressed);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .studio-home-actions:first-of-type
+  > button:first-of-type:hover {
+  background: var(--ore-green-hover);
+  color: #fff;
+  text-shadow:
+    -1px 0 var(--ore-neutral-text),
+    1px 0 var(--ore-neutral-text),
+    0 -1px var(--ore-neutral-text),
+    0 1px var(--ore-neutral-text);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .studio-home-actions:first-of-type
+  > button:first-of-type:active {
+  background: var(--ore-green-pressed);
+  box-shadow: inset 0 2px #fff3;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] dialog > h2 {
+  padding: 8px 12px;
+  margin: 0 0 8px;
+  background: var(--ore-header);
+  border-bottom: 2px solid var(--ore-border);
+}
+
+body.studio-workspace[data-workspace-palette='ore'] dialog.settings-dialog fieldset > label {
+  background: var(--ore-panel);
+  padding: 10px;
+  border-block: 1px solid var(--ore-border-soft);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  .studio-settings-navigation
+  .settings-navigation-layout
+  > nav
+  > button {
+  background: var(--ore-panel);
+  color: var(--ore-text);
+  min-height: 40px;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .settings-navigation-layout > nav > button[aria-current] {
+  border-inline-start: 2px solid var(--ore-border);
+  box-shadow: inset 0 -3px var(--ore-focus);
+  background: var(--ore-bg);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  dialog
+  :is(select):not(#zoom):not([multiple]):not([size]) {
+  color: var(--ore-neutral-text);
+  background: var(--ore-neutral-face);
+  border: 2px solid var(--ore-border);
+  min-height: 38px;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  dialog
+  :is(select):not(#zoom):not([multiple]):not([size]):hover {
+  background: var(--ore-neutral-hover);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  dialog
+  :is(input[type='text'], input[type='search'], input[type='number'], textarea):not(.monaco-editor *):not(
+    .cm-editor *
+  ) {
+  box-shadow: inset 0 3px #0004;
+}
+
+body.studio-workspace[data-workspace-palette='ore']:not(.light)
+  :is(#workspace-home, #app, dialog)
+  input[type='search']:not(#canvas *):not(.monaco-editor *):not(.cm-editor *)::placeholder {
+  color: var(--ore-text-muted);
+  opacity: 1;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  :is(input[type='checkbox'], input[type='radio']):not(.monaco-editor *):not(.cm-editor *) {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  flex: none;
+  box-sizing: border-box;
+  padding: 0;
+  border: 2px solid var(--ore-check-edge, #1e1e1f);
+  border-radius: 0;
+  box-shadow:
+    inset 2px 2px var(--ore-check-top, #a3a4a6),
+    inset -2px -2px var(--ore-check-low, #97989b);
+  background: var(--ore-check-face, #8c8d90);
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  input[type='radio']:not(.monaco-editor *) {
+  inline-size: 18px;
+  block-size: 18px;
+  min-inline-size: 18px;
+  min-block-size: 18px;
+  transform: rotate(45deg);
+  margin: 5px 8px;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] #app .viewbar input[type='checkbox'] {
+  inline-size: 18px;
+  block-size: 18px;
+  min-inline-size: 18px;
+  min-block-size: 18px;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  :is(input[type='checkbox'], input[type='radio']):is(:checked, :indeterminate) {
+  --ore-check-face: var(--ore-green);
+  --ore-check-top: #639d52;
+  --ore-check-low: #4f913c;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  :is(input[type='checkbox'], input[type='radio']):enabled:hover {
+  --ore-check-face: #b1b2b5;
+  --ore-check-top: #c1c1c4;
+  --ore-check-low: #b9babc;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  :is(input[type='checkbox'], input[type='radio']):enabled:checked:hover {
+  --ore-check-face: #52a535;
+  --ore-check-top: #75b75d;
+  --ore-check-low: #63ae49;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  :is(input[type='checkbox'], input[type='radio']):enabled:active {
+  --ore-check-face: #58585a;
+  --ore-check-top: #79797b;
+  --ore-check-low: #68686a;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  :is(input[type='checkbox'], input[type='radio']):enabled:checked:active {
+  --ore-check-face: #2a641c;
+  --ore-check-top: #558349;
+  --ore-check-low: #3f7332;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  :is(input[type='checkbox'], input[type='radio']):focus-visible {
+  outline: 2px solid var(--ore-focus, white);
+  outline-offset: 0;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] :is(#app, dialog) input[type='checkbox']:checked::after {
+  content: '';
+  inline-size: 65%;
+  block-size: 55%;
+  background: white;
+  clip-path: polygon(0 50%, 12% 36%, 36% 67%, 87% 0, 100% 13%, 36% 100%);
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  input[type='checkbox']:indeterminate::after {
+  content: '';
+  inline-size: 8px;
+  block-size: 2px;
+  background: white;
+  clip-path: none;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] :is(#app, dialog) input[type='radio']:checked::after {
+  content: '';
+  inline-size: 8px;
+  block-size: 8px;
+  background: white;
+  box-shadow:
+    inset 2px 2px white,
+    inset -2px -2px #d0d1d4;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  :is(input[type='checkbox'], input[type='radio']):disabled {
+  --ore-check-face: #d0d1d4;
+  --ore-check-top: #d9dadd;
+  --ore-check-low: #d5d6d8;
+  --ore-check-edge: #8c8d90;
+  opacity: 1;
+  cursor: default;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  input[type='checkbox']:disabled:checked::after {
+  background: #8c8d90;
+}
+
+@media (forced-colors: active) {
+  body.studio-workspace[data-workspace-palette='ore']
+    :is(#app, dialog)
+    :is(input[type='checkbox'], input[type='radio']) {
+    appearance: auto;
+    display: inline-block;
+    transform: none;
+    box-shadow: none;
+  }
+
+  body.studio-workspace[data-workspace-palette='ore']
+    :is(#app, dialog)
+    :is(input[type='checkbox'], input[type='radio'])::after {
+    content: none;
+  }
+}
+
+@media (max-width: 720px) {
+  body.studio-workspace #workspace-home .studio-home-content {
+    grid-template-areas:
+      'intro'
+      'shortcuts'
+      'recent';
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body.studio-workspace[data-workspace-palette='ore'] .studio-home-intro {
+    padding: 14px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] .studio-home-header {
+    padding: 8px 12px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] .studio-home-header > div:first-child {
+    font-size: 16px;
+  }
+  body.studio-workspace[data-workspace-palette='ore']
+    .studio-home-actions
+    > :is(h2, .studio-home-action-wide) {
+    grid-column: 1 / -1;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-actions > button {
+    padding-inline: 8px;
+    min-inline-size: 0;
+    min-block-size: 44px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] .studio-home-actions > button > span {
+    min-inline-size: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

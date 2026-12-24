@@ -1,0 +1,752 @@
+/* Editor-owned Ore-inspired surfaces. No imported application assets. */
+:root {
+  --bg: #17191a;
+  --panel: #242729;
+  --surface: #333638;
+  --line: #414649;
+  --text: #f0f1ed;
+  --muted: #aeb4b2;
+  --accent: #86d562;
+  --code-bg: #1c1f20;
+  --ore-raised: #3c4143;
+  --ore-hover: #4c5355;
+  --ore-selected: #354e2e;
+  --ore-edge: #121415;
+  --ore-focus: #d3efbe;
+}
+body.light {
+  --bg: #c6c9c5;
+  --panel: #e4e7e1;
+  --surface: #f2f4ee;
+  --line: #a2aaa0;
+  --text: #222922;
+  --muted: #586354;
+  --accent: #3c8527;
+  --code-bg: #f6f8f2;
+  --ore-raised: #d0d5cc;
+  --ore-hover: #bac5b2;
+  --ore-selected: #c4dcb4;
+  --ore-edge: #939b90;
+  --ore-focus: #245517;
+}
+body.studio-workspace {
+  font-family: MinecraftNoto, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.studio-workspace header {
+  height: 44px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--ore-edge);
+  box-shadow: none;
+  padding: 4px 12px;
+}
+.studio-workspace .brand {
+  font-size: 11px;
+  letter-spacing: 0.7px;
+  min-width: 182px;
+}
+.studio-workspace .brand b {
+  color: var(--accent);
+}
+.studio-workspace .brand img {
+  width: 24px;
+  height: 24px;
+}
+.studio-workspace #tabs {
+  min-height: 36px;
+  border-bottom: 1px solid var(--ore-edge);
+  background: var(--bg);
+  gap: 2px;
+  padding: 0 8px;
+}
+/* #tabs: a regra genérica de botão tem especificidade (0,3,3) e anulava estas (UX-08). */
+.studio-workspace #tabs > .tab {
+  font-family: inherit;
+  background: transparent;
+  color: var(--muted);
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  max-width: 250px;
+}
+.studio-workspace #tabs > .tab:hover {
+  background: var(--ore-hover);
+  color: var(--text);
+}
+.studio-workspace #tabs > .tab.active {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: inset 0 -3px var(--accent);
+}
+.studio-workspace #tabs > .tab.editing {
+  box-shadow: inset 0 -3px #e9c86b;
+}
+.studio-workspace .toolbar,
+.studio-workspace .viewbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--ore-edge);
+  min-height: 42px;
+  padding: 5px 10px;
+  gap: 6px;
+}
+.studio-workspace .left,
+.studio-workspace .right {
+  background: var(--panel);
+  border-color: var(--ore-edge);
+}
+.studio-workspace .section-title {
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--muted);
+  padding: 12px;
+  min-height: 36px;
+}
+.studio-workspace .section-title span {
+  font-family: inherit;
+}
+/* Dois :not separados de propósito: a especificidade (0,3,3) mantém a aparência base dos botões acima dos estados de componente. A ferramenta armada da barra usa !important (DES-08, DES-29). */
+.studio-workspace button:not(.monaco-editor button):not(.cm-editor button) {
+  color: var(--text);
+  background: var(--ore-raised);
+  border: 1px solid var(--ore-edge);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 1px #ffffff12,
+    inset 0 -2px #0003;
+  font-family: inherit;
+  line-height: 1.35;
+  transition:
+    background-color 80ms,
+    border-color 80ms;
+}
+.studio-workspace button:not(.monaco-editor button):not(.cm-editor button):hover {
+  background: var(--ore-hover);
+  color: var(--text);
+  outline: none;
+  border-color: var(--muted);
+}
+.studio-workspace button:not(.monaco-editor button):not(.cm-editor button):active {
+  transform: none;
+  box-shadow: inset 0 1px #0005;
+}
+.studio-workspace button.primary,
+.studio-workspace button[aria-pressed='true']:not(.studio-icon-action),
+.studio-workspace .inspector-tabs button.active {
+  background: #3c8527;
+  color: #fff;
+  border-color: #183e0f;
+  box-shadow:
+    inset 0 1px #9cda6d66,
+    inset 0 -2px #0003;
+}
+.studio-workspace button:focus-visible,
+.studio-workspace input:focus-visible,
+.studio-workspace select:focus-visible,
+.studio-workspace textarea:focus-visible {
+  outline: 2px solid var(--ore-focus);
+  outline-offset: 2px;
+}
+.studio-workspace button:disabled {
+  opacity: 0.42;
+}
+.studio-workspace
+  :is(input, select, textarea):not(.monaco-editor *):not(.cm-editor *):not(
+    :where([type='checkbox'], [type='radio'])
+  ) {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px #0003;
+  border-radius: 2px;
+  padding: 8px;
+  min-height: 32px;
+  font-family: inherit;
+}
+/* Caixa de seleção fora da regra genérica de campo, que impunha 32 px de altura e o fundo do campo
+   por cima do verde de :checked, sumindo com a marca branca no tema claro (UX-10). */
+.studio-workspace input[type='checkbox'] {
+  min-height: 18px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+  background: var(--bg);
+  box-shadow: none;
+}
+body.studio-workspace.light input[type='checkbox']:not(:checked) {
+  background: var(--code-bg);
+}
+.studio-workspace input[type='checkbox']:checked {
+  background: #3c8527;
+  border-color: #245517;
+}
+/* Marcado fica verde nos dois temas: as regras gerais de input acima (e a do tema claro) trocariam o fundo e o ✓ branco sumiria. */
+body.studio-workspace input[type='checkbox']:checked:not(.monaco-editor *):not(.cm-editor *) {
+  background: #3c8527;
+  border-color: #183e0f;
+}
+:root .studio-workspace input[type='range']:not(.monaco-editor *):not(.cm-editor *) {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  min-height: 28px;
+}
+.studio-workspace :is(.studio-icon-action, .animation-icon-action, .workspace-edge, .tree-tools button) {
+  background: transparent !important;
+  color: var(--muted) !important;
+  box-shadow: none !important;
+  border: 1px solid transparent !important;
+  border-radius: 2px;
+  min-width: 32px;
+  min-height: 32px;
+}
+.studio-workspace
+  :is(.studio-icon-action, .animation-icon-action, .workspace-edge, .tree-tools button):hover {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+.studio-workspace .tree-tools {
+  gap: 2px;
+}
+.studio-workspace .tree-tools button {
+  min-width: 28px;
+  padding: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.studio-workspace .tree-tools .studio-command-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.studio-workspace :is(.studio-icon-action, .animation-icon-action)[aria-pressed='true'],
+.studio-workspace .studio-draw-tools button[aria-pressed='true'] {
+  background: var(--ore-selected) !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.studio-workspace .studio-draw-tools {
+  background: var(--panel);
+  border-right: 1px solid var(--ore-edge);
+  padding: 8px 4px;
+  gap: 5px;
+}
+.studio-workspace .studio-draw-tools button {
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+.studio-workspace .studio-preview-corner {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 3px 10px #0004;
+  border-radius: 3px;
+  padding: 4px;
+}
+.studio-workspace .studio-command-menu > summary {
+  font-family: inherit;
+  color: var(--muted);
+  padding: 8px 10px;
+  border-radius: 2px;
+}
+.studio-workspace .studio-menu-panel {
+  background: var(--panel);
+  border-color: var(--line);
+  border-radius: 3px;
+  padding: 6px;
+  box-shadow: 0 8px 24px #0006;
+}
+.studio-workspace .studio-menu-panel > button {
+  background: transparent !important;
+  box-shadow: none;
+  font-family: inherit;
+}
+.studio-workspace .studio-menu-panel > button:hover {
+  background: var(--surface) !important;
+}
+.studio-workspace .file,
+.studio-workspace .node-row button {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--text) !important;
+  min-height: 28px;
+}
+.studio-workspace .file:hover,
+.studio-workspace .node-row:hover {
+  background: var(--surface) !important;
+}
+.studio-workspace .node-row.active {
+  background: var(--ore-selected);
+  border-left: 3px solid var(--accent);
+}
+.studio-workspace .node-row small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.studio-workspace .segmented {
+  gap: 2px;
+  background: var(--bg);
+  padding: 3px;
+  border: 1px solid var(--ore-edge);
+  border-radius: 3px;
+}
+.studio-workspace .segmented button {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  color: var(--muted);
+  padding: 6px 10px;
+}
+.studio-workspace .segmented button.active {
+  background: var(--ore-selected) !important;
+  color: var(--text) !important;
+}
+.studio-workspace .inspector-tabs {
+  background: var(--panel);
+  border-bottom: 1px solid var(--ore-edge);
+  padding: 8px;
+  gap: 5px;
+}
+.studio-workspace .inspector-tabs button {
+  font-family: inherit;
+  min-height: 32px;
+}
+.studio-workspace :is(.ins-group, .control-properties, .live-actions-inspector, .state-textures) {
+  border-color: var(--line);
+  padding-top: 8px;
+}
+.studio-workspace .field {
+  margin: 12px 0;
+}
+.studio-workspace .field span {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.studio-workspace :is(.right, #animation-keyframe-inspector) summary {
+  color: var(--text);
+  font-size: 12px;
+  padding: 9px 0;
+}
+.studio-workspace .edit-source {
+  background: var(--bg);
+  border-left: 2px solid var(--accent);
+  padding: 12px;
+  margin: 8px 12px;
+}
+.studio-workspace :is(.sim-card, .source-row, .learning-module) {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.studio-workspace .sim-card {
+  padding: 12px;
+}
+.studio-workspace #viewport {
+  background-color: var(--bg);
+}
+.studio-workspace .diagnostics {
+  background: var(--panel);
+  border-top: 1px solid var(--ore-edge);
+}
+.studio-workspace .issue {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.studio-workspace footer {
+  background: var(--bg);
+  border-top: 1px solid var(--ore-edge);
+  height: 28px;
+  color: var(--muted);
+}
+.studio-workspace dialog {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-top: 3px solid #737b75;
+  border-radius: 3px;
+  box-shadow: 0 16px 60px #0008;
+  padding: 24px;
+}
+.studio-workspace dialog::backdrop {
+  background: #080b0db3;
+}
+.studio-workspace dialog h2 {
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: 0;
+  margin-top: 0;
+}
+.studio-workspace dialog h3 {
+  font-family: inherit;
+  font-size: 13px;
+}
+.studio-workspace #animation-workspace {
+  background: var(--panel);
+  border-top: 2px solid var(--ore-edge);
+}
+.studio-workspace .animation-transport {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  min-height: 44px;
+  padding: 6px 10px;
+  gap: 6px;
+}
+.studio-workspace .animation-transport strong {
+  display: none;
+}
+.studio-workspace .animation-track-scroll {
+  background: var(--bg);
+}
+.studio-workspace
+  :is(.animation-ruler, .animation-track-name, .animation-property-track .animation-track-name) {
+  background: var(--panel);
+  color: var(--muted);
+}
+.studio-workspace .animation-group-title {
+  background: var(--panel) !important;
+  color: var(--text);
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.studio-workspace .animation-property-track {
+  height: 42px;
+  border-color: var(--line);
+}
+.studio-workspace .animation-keyframe {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #b6c4bd;
+  border: 0 !important;
+}
+.studio-workspace .animation-keyframe.selected {
+  color: var(--accent);
+  text-shadow: none;
+}
+.studio-workspace .animation-list-entry {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  padding: 10px !important;
+  margin: 3px 0;
+}
+.studio-workspace .animation-list-entry.active {
+  background: var(--ore-selected) !important;
+  border-color: var(--accent) !important;
+  color: var(--text) !important;
+}
+.studio-workspace #animation-list {
+  padding: 12px;
+}
+.studio-workspace #animation-keyframe-inspector {
+  padding: 14px;
+}
+.studio-workspace .animation-easing-graph {
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.studio-workspace #workspace-home {
+  background: var(--bg);
+}
+.studio-workspace .studio-home-intro {
+  border-left: 3px solid var(--accent);
+  background: transparent;
+}
+.studio-workspace .studio-home-card {
+  background: var(--panel) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--line) !important;
+  padding: 14px;
+  gap: 12px;
+}
+.studio-workspace .studio-home-card:hover {
+  background: var(--surface) !important;
+  border-color: var(--accent) !important;
+  color: var(--text) !important;
+}
+.studio-workspace .studio-home-card strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.studio-workspace .animation-create-dialog {
+  width: min(520px, 94vw) !important;
+  padding: 24px !important;
+}
+.studio-workspace .animation-create-fields {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.studio-workspace .animation-create-fields > label {
+  grid-column: auto;
+}
+.studio-workspace .animation-create-fields > .animation-target-field {
+  grid-column: 1/-1;
+}
+.studio-workspace .animation-create-dialog footer {
+  height: auto;
+  padding: 16px 0 0;
+  margin-top: 12px;
+  background: transparent;
+  border-top: 1px solid var(--line);
+}
+.studio-workspace .animation-create-dialog footer button {
+  width: auto;
+  min-width: 80px;
+  padding: 9px 14px !important;
+  height: 38px;
+  gap: 8px;
+}
+.studio-workspace .animation-create-dialog footer .studio-command-caption {
+  display: inline !important;
+}
+.studio-workspace .animation-create-dialog footer button.primary {
+  background: #3c8527 !important;
+  color: #fff !important;
+  border-color: #245517 !important;
+  font-size: 12px;
+}
+.studio-workspace .animation-list-toolbar {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+.studio-workspace .animation-list-toolbar .studio-command-caption {
+  display: none;
+}
+.studio-workspace .animation-list-toolbar button {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+}
+body.studio-workspace.light
+  :is(.animation-group-title, .animation-track-name, .animation-property-track .animation-track-name) {
+  background: var(--panel) !important;
+  color: var(--text) !important;
+}
+body.studio-workspace.light .animation-list-entry.active {
+  background: var(--ore-selected) !important;
+  color: var(--text) !important;
+}
+body.studio-workspace.light
+  :is(input, select, textarea):not(.monaco-editor *):not(.cm-editor *):not(
+    :where([type='checkbox'], [type='radio'])
+  ) {
+  background: var(--code-bg);
+  color: var(--text);
+}
+.studio-workspace .animation-create-dialog details {
+  margin: 16px 0 0;
+  padding-top: 12px;
+}
+.studio-workspace .animation-create-hint {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 8px 0 20px;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .studio-workspace .brand {
+    min-width: 30px;
+  }
+  .studio-workspace .animation-create-fields {
+    grid-template-columns: 1fr;
+  }
+  .studio-workspace .animation-create-fields > label {
+    grid-column: 1/-1;
+  }
+}
+.studio-workspace
+  .control-properties
+  .property-editor
+  > .property-editor-heading:has(> .property-heading-action:nth-of-type(3)) {
+  grid-template-columns: minmax(0, 1fr) repeat(3, 28px);
+}
+.studio-workspace .animation-property-picker {
+  width: min(420px, 92vw);
+  padding: 20px;
+}
+.studio-workspace .animation-property-picker > button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  text-align: left;
+}
+.studio-workspace .animation-control-group {
+  height: 32px;
+  position: relative;
+  border-block: 1px solid var(--line);
+  background: var(--surface);
+}
+.studio-workspace .animation-control-label {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  width: 175px;
+  height: 32px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.studio-workspace .animation-control-collapse {
+  width: 26px;
+  min-width: 26px;
+  height: 30px;
+  padding: 5px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.studio-workspace .animation-control-name {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  height: 30px;
+  padding: 4px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-workspace .animation-control-name small {
+  margin-left: auto;
+  opacity: 0.6;
+}
+.studio-workspace .animation-summary-keyframe {
+  font-size: 14px;
+  top: 2px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.studio-workspace #animation-list > input[type='search'] {
+  width: 100%;
+  margin: 8px 0 12px;
+}
+.studio-workspace .animation-control-list-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 5px;
+}
+.studio-workspace .animation-control-list-header > button {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-width: 0;
+}
+.studio-workspace .animation-control-list-header > button:first-child {
+  width: 26px;
+  flex-shrink: 0;
+  padding: 5px !important;
+}
+.studio-workspace .animation-control-list-header > button:last-child {
+  flex: 1;
+  text-align: left;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.studio-workspace .animation-control-list-header .studio-command-caption {
+  display: none;
+}
+.studio-workspace .animation-control-list-body {
+  padding-left: 20px;
+}
+.studio-workspace .animation-control-list-body .animation-list-entry {
+  margin: 2px 0;
+}
+.studio-workspace .animation-control-list-group {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+.studio-workspace .animation-control-list-group[hidden],
+.studio-workspace .animation-control-list-body[hidden],
+.studio-workspace .animation-list-entry[hidden] {
+  display: none !important;
+}
+.studio-workspace .animation-curve-picker {
+  width: min(660px, 94vw);
+  max-height: 85vh;
+  overflow: auto;
+  padding: 22px;
+}
+.studio-workspace .animation-curve-picker > p {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.studio-workspace .animation-curve-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 8px;
+  margin: 16px 0;
+}
+.studio-workspace .animation-curve-grid button {
+  padding: 3px !important;
+  min-width: 0;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  color: var(--text);
+}
+.studio-workspace .animation-curve-grid button[aria-pressed='true'] {
+  border-color: var(--accent) !important;
+  background: var(--ore-selected) !important;
+  color: var(--accent);
+}
+.studio-workspace .animation-curve-grid svg {
+  width: 100%;
+  height: 56px;
+}
+.studio-workspace .curve-line {
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+.studio-workspace .curve-axis {
+  stroke: var(--muted);
+  stroke-width: 1;
+  fill: none;
+  opacity: 0.4;
+}
+.animation-curve-name {
+  display: block;
+  font-size: 10px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.studio-workspace .node-row small,
+.studio-workspace .node-row .fold {
+  font-size: 11px;
+}
+body.light.studio-workspace .brand b {
+  color: #2f6b1f;
+}
+body.light .canvas-label {
+  color: #465043;
+}
+body.light.studio-workspace .workspace-edge {
+  color: var(--text) !important;
+}

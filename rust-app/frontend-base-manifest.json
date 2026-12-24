@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "source": "Owner-provided distributed Bedrock UI Manager 0.7.14-beta.3 frontend; transitional build input",
+  "files": [
+    {
+      "path": "assets/codicon-DF1abBS2.ttf",
+      "bytes": 153228,
+      "sha256": "77f902557231f95c4c71ae517d09a1a842753656f5f665086b3e5ad8095538da"
+    },
+    {
+      "path": "assets/diagnostic-worker-jmsrlprO.js",
+      "bytes": 117810,
+      "sha256": "2098eccb4dc2c8b3943189e6786449db987d5be69fde1e863e4207ce1bc91159"
+    },
+    {
+      "path": "assets/editor.worker-BytiCuzy.js",
+      "bytes": 277042,
+      "sha256": "7dd4c36e51af17e43fe30e5692eda7a4b7e5abe862ea4c031d1260666cdb530e"
+    },
+    {
+      "path": "assets/gif-worker-LNIKfdEI.js",
+      "bytes": 10133,
+      "sha256": "9bf5ab78f96c5e9f8d0c712aa56aa80b94cc0b167192b826937a82eee15dc121"
+    },
+    {
+      "path": "assets/index-BWbRAAWU.js",
+      "bytes": 2388830,
+      "sha256": "a1d2e894e6eb778e493245bf0f08cef83e288c18570883633404517bcdda6199"
+    },
+    {
+      "path": "assets/index-DguPMhqu.css",
+      "bytes": 146520,
+      "sha256": "b20b0efb22d2823ae97c62fc94f6b3a45dab6b42884b0b297261ab06003e86a7"
+    },
+    {
+      "path": "assets/json.worker-Dgwax7hT.js",
+      "bytes": 409063,
+      "sha256": "73479a99d763b4873c017816c9aa66353e364ad06c8ced1dc0ed13d3917e1552"
+    },
+    {
+      "path": "assets/jsonMode-4RmEY-QS.js",
+      "bytes": 654008,
+      "sha256": "4a7fe02a7d51e0430976b7f8daf8a640730ac75ac263c294bb222c162490e2c1"
+    },
+    {
+      "path": "assets/jsonMode-UHcgjeyh.css",
+      "bytes": 27490,
+      "sha256": "e265a2d1a1d2fe8545ec9eb93be321db9bf48088177ef2e1906779471c7bcc74"
+    },
+    {
+      "path": "assets/monaco-runtime-DIqsP3sy.css",
+      "bytes": 159257,
+      "sha256": "dd81acf38d86c5de8caec19f07294dbdc9377f1ca5e87795fb7036ad5c40298c"
+    },
+    {
+      "path": "assets/monaco-runtime-Du9KhRTW.js",
+      "bytes": 3415753,
+      "sha256": "5c2442b83a753bc8720b380b6964dac599e81412b0d8c8f99633fb2f1f802d8d"
+    },
+    {
+      "path": "assets/NotoSans-Regular-BplKTy8b.woff2",
+      "bytes": 171088,
+      "sha256": "ab81a8777858ab1261fc22a88eae5293441df20afcd5dee233509429459feaef"
+    },
+    {
+      "path": "assets/preparation-worker-B2I9aCIR.js",
+      "bytes": 94746,
+      "sha256": "a0b37bb8361bf9b4a5c6f1f0f93e33802b55f48d2efa7b6517492a2346050239"
+    },
+    {
+      "path": "assets/protocol-worker-dt-EfO4g.js",
+      "bytes": 124874,
+      "sha256": "cf668fbf2a7cdfbee0773bc7e6828b6d016283f77c52b8ca66c9511a1210f506"
+    },
+    {
+      "path": "branding/app-icon.ico",
+      "bytes": 8440,
+      "sha256": "16f91024928a9eed224eb144d3cfdf875d292c17c1a01cdf1a3b7ba10cb97ec5"
+    },
+    {
+      "path": "branding/app-icon.svg",
+      "bytes": 420,
+      "sha256": "591aa2510b2f2d0cf63e1cd3f623e22a3820ad69361c7c287f690b0004da0f2a"
+    },
+    {
+      "path": "branding/apple-touch-icon.png",
+      "bytes": 2444,
+      "sha256": "b617e2cd50990b7144569021e7997dd3e5735044448371c4f183f5c3d53cbee4"
+    },
+    {
+      "path": "branding/icon-128.png",
+      "bytes": 1561,
+      "sha256": "33d30ba57676d22c42a1e2c9485f6369d5502fdd2a45f1e26464344e9729b4ac"
+    },
+    {
+      "path": "branding/icon-16.png",
+      "bytes": 461,
+      "sha256": "8393e4aafca0c31c3a251caf3fc6b00cf3317d8e0f64007018bb02852b8ed6b6"
+    },
+    {
+      "path": "branding/icon-192.png",
+      "bytes": 2407,
+      "sha256": "ae6d50abd6901966d437fa3153f1b29cfd0cf60b5a0f8d1b695f26b81293f20c"
+    },
+    {
+      "path": "branding/icon-24.png",
+      "bytes": 639,
+      "sha256": "5dd2c0aacb8f885c940c534459bcc86f0ab2dbdf84f45df1130325bc42a67fc8"
+    },
+    {
+      "path": "branding/icon-256.png",
+      "bytes": 3508,
+      "sha256": "f9490c2f1762593375b410ebdb1362fb05ce7b8489505a8f08e2ea95f0358a39"
+    },
+    {
+      "path": "branding/icon-32.png",
+      "bytes": 514,
+      "sha256": "d254713eaf04b931d266e2720e15835ca14783a59f1407b74ce8afe382ea55b0"
+    },
+    {
+      "path": "branding/icon-48.png",
+      "bytes": 838,
+      "sha256": "a1336f543aa4ed5d964fed149ca1aeca1bd7bd58411271b8ca53a3b476c11533"
+    },
+    {
+      "path": "branding/icon-512.png",
+      "bytes": 8709,
+      "sha256": "d2ee571be094592ad12ff401f2f448ab16beb9e71976727b9247e6de8fb5f484"
+    },
+    {
+      "path": "branding/icon-64.png",
+      "bytes": 801,
+      "sha256": "662c9fdbdf778d8cebaf0503fff95c0a9ba6591caf984c28183f3af0aae0ff5f"
+    },
+    {
+      "path": "index.html",
+      "bytes": 6198,
+      "sha256": "e13be16e58b4a980583c4cfc7cc518d996be31d82820ae24c8c6b25a1240a67d"
+    },
+    {
+      "path": "licenses/ColorBrewer-Apache-2.0.txt",
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    {
+      "path": "licenses/ColorBrewer-NOTICE.txt",
+      "bytes": 408,
+      "sha256": "ba6eced1010335f27468ce710f77c3c7494cecbfceb6679847be0a1015131b93"
+    },
+    {
+      "path": "licenses/gifenc-MIT.txt",
+      "bytes": 1083,
+      "sha256": "47bc590c39d8ccccfc544875a9faebf44bafa828ef20315b396b5d0629f0cfd6"
+    },
+    {
+      "path": "licenses/monaco-editor/LICENSE.txt",
+      "bytes": 1098,
+      "sha256": "33e4ff1a06ef62ba21788ea162564ee8165269a24a9ce6ef301837447eab0ac6"
+    },
+    {
+      "path": "licenses/monaco-editor/ThirdPartyNotices.txt",
+      "bytes": 63064,
+      "sha256": "790537262fc78a764e121e6b92b959bcd3f5c310b47d9d9b9e92e17fe0af5336"
+    },
+    {
+      "path": "licenses/NotoSans-OFL-1.1.txt",
+      "bytes": 4351,
+      "sha256": "ee524e3f58331db2e9641a33a54b53f0ddf805cbbca6add84a208947c6a2980b"
+    },
+    {
+      "path": "licenses/THIRD_PARTY_NOTICES.txt",
+      "bytes": 107611,
+      "sha256": "d5f374b8f0a8e7b30bfd7bbe0962c69e000f37ab1b0de03858959f40bf238887"
+    },
+    {
+      "path": "site.webmanifest",
+      "bytes": 433,
+      "sha256": "2e92eca516d939606fc95542502eb77ebf4ccd0e39efc2beb0e98efd383e6b4c"
+    },
+    {
+      "path": "storage-bridge.html",
+      "bytes": 262,
+      "sha256": "1649cc3b9ad895cdb0b9165a2ee4bda87366748a2cb7dca72cc5e2cb152a7a6c"
+    }
+  ]
+}

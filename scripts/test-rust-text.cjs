@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),test=require('node:test'),assert=require('node:assert/strict');
+const assets=path.join(__dirname,'../rust-app/frontend/assets'),file=fs.readdirSync(assets).find(n=>/^index-.*\.js$/.test(n)),code=fs.readFileSync(path.join(assets,file),'utf8');
+const start=code.indexOf('function C_(o,e){'),end=code.indexOf('function uR(',start);
+const context={Ba:new Map(),ru:()=>({font:'10px fixture'}),Xr:text=>Array.from(text).reduce((s,c)=>s+(c===' '?4:6),0),dR:text=>text==='ab§ccdef'?[{text:'ab',color:'yellow',bold:false,italic:false},{text:'cdef',color:'red',bold:false,italic:false}]:[{text,bold:false,italic:false}]};vm.createContext(context);vm.runInContext(code.slice(start,end),context);
+const lines=(text,width=200,properties={})=>context.C_({text,...properties},width).map(line=>line.map(r=>r.text).join(''));
+test('preserves one two and three authored inline spaces',()=>assert.deepEqual([...lines('A B  C   D')],['A B  C   D']));
+test('preserves indentation after explicit newlines and empty lines',()=>assert.deepEqual([...lines('A\n  B\n\n   C')],['A','  B','','   C']));
+test('disabled wrapping preserves a long line and uses a separate cached result',()=>{assert(lines('Alpha Beta Gamma',40).length>1);assert.deepEqual([...lines('Alpha Beta Gamma',40,{text_wrapping:false})],['Alpha Beta Gamma']);});
+test('automatic wrapping discards separator spaces while preserving explicit indentation',()=>assert.deepEqual([...lines('Alpha   Beta\n  C',40)],['Alpha','Beta','  C']));
+test('long words split on visible glyph boundaries with a hyphen and keep color runs together',()=>{assert.deepEqual([...lines('abcdefgh',18)],['ab-','cd-','ef-','gh']);const colored=context.C_({text:'ab§ccdef'},24);assert.deepEqual([...colored.map(line=>line.map(run=>run.text).join(''))],['abc-','def']);assert(colored[0].some(run=>run.color==='yellow'));assert(colored[0].some(run=>run.color==='red'));});

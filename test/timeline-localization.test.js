@@ -1,0 +1,32 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {compileTimeline,timelineFromReference,defaultPoints,sampleTimeline} from '../src/timeline.js';import {Registry,Document} from '../src/model.js';import {sampleAnimation} from '../src/animations.js';
+import {LangDocument,langRows,LocalizationIndex,translationCategory} from '../src/localization-model.js';import {readSettings,appLocale} from '../src/settings.js';
+
+test('timeline creates native linked segments with exact endpoints, easing, events and conflict-safe names',()=>{
+ const points=[{time:0,value:[0,0]},{time:.25,value:[10,0],easing:'out_quad'},{time:1,value:[20,5],easing:'linear'}],model=compileTimeline({namespace:'custom',name:'move',type:'offset',points,play_event:'button.run',end_event:'done'},new Set(['move_segment_2']));
+ assert.equal(model.definitions.move.duration,.25);assert.equal(model.definitions.move.next,'@custom.move_segment_2_2');assert.equal(model.definitions.move_segment_2_2.end_event,'done');assert(!JSON.stringify(model.definitions).includes('keyframes'));
+ const data={namespace:'custom',...model.definitions},r=new Registry();r.set([data]);assert.deepEqual(sampleAnimation(model.reference,.625,r,data).value,[15,2.5]);const roundtrip=timelineFromReference(model.reference,r,data);assert.deepEqual(roundtrip.points.map(p=>p.time),[0,.25,1]);assert.equal(roundtrip.points[1].easing,'out_quad');assert.deepEqual(sampleTimeline('offset',points,.625),[15,2.5]);
+ const doc=new Document({text:JSON.stringify({namespace:'custom',root:{type:'panel'}})}),old=doc.text;doc.editMany(Object.entries(model.definitions).map(([name,value])=>({path:[name],value})));doc.undo();assert.equal(doc.text,old);
+});
+test('all continuous types and wait export representable values; mixed chains and invalid times are refused',()=>{
+ for(const type of ['alpha','offset','size','color','uv','clip','wait']){const compiled=compileTimeline({namespace:'test',name:'anim',type,points:defaultPoints(type)});assert.equal(compiled.definitions.anim.anim_type,type);if(type==='wait')assert(!Object.hasOwn(compiled.definitions.anim,'from'));}
+ assert.throws(()=>compileTimeline({namespace:'test',name:'anim',type:'alpha',points:[{time:0,value:0},{time:0,value:1}]}),/Tempos/);
+ const data={namespace:'a',one:{anim_type:'alpha',duration:1,from:0,to:1,next:'@a.two'},two:{anim_type:'offset',duration:1,from:[0,0],to:[1,1]}},r=new Registry();r.set([data]);assert.throws(()=>timelineFromReference('@a.one',r,data),/mistura/);
+});
+test('native flipbook and Aseprite sampling honor frame duration and sidecar metadata, clip targets clip_ratio',()=>{
+ const normal=compileTimeline({namespace:'test',name:'flip',type:'flip_book',flipbook:{frame_count:3,fps:10,frame_step:[16,0],initial_uv:[0,0]}});assert.equal(normal.duration,.3);assert.equal(normal.definitions.flip.anim_type,'flip_book');
+ const data={namespace:'test',anim:{anim_type:'aseprite_flip_book',initial_uv:[0,0]},clip:{anim_type:'clip',from:1,to:0,duration:1}},r=new Registry();r.set([data]);r.animationAssets={textureMetadata:()=>({frames:[{frame:{x:0,y:0,w:8,h:8},duration:100},{frame:{x:8,y:0,w:8,h:8},duration:200}]})};
+ assert.deepEqual(sampleAnimation('@test.anim',.15,r,data,{},new Set(),{texture:'textures/custom'}).value,[8,0]);assert.deepEqual(sampleAnimation('@test.anim',.35,r,data,{},new Set(),{texture:'textures/custom'}).value,[0,0]);assert.equal(sampleAnimation('@test.clip',.5,r,data).type,'clip_ratio');
+});
+test('LANG edits preserve BOM, CRLF, standalone/inline comments, equals and escaped values with undo/redo',()=>{
+ const original='\uFEFF## comment\r\n\r\nmenu.play =Jogar\t#note\r\nmessage=one=two\\nthree\r\n',doc=new LangDocument({text:original,path:'texts/pt_BR.lang'});assert.equal(doc.entries.size,2);assert.equal(doc.entries.get('menu.play').line,3);assert.equal(doc.entries.get('message').value,'one=two\\nthree');
+ doc.edit('menu.play',{key:'menu.go',value:'Iniciar',comment:'kept'});assert(doc.text.startsWith('\uFEFF## comment\r\n\r\n'));assert(doc.text.includes('menu.go =Iniciar\t#kept\r\n'));assert(doc.text.endsWith('message=one=two\\nthree\r\n'));doc.undo();assert.equal(doc.text,original);doc.redo();assert(doc.text.includes('Iniciar'));doc.edit('missing',{value:'new\nline'});assert.equal(doc.entries.get('missing').value,'new\\nline');assert.throws(()=>doc.edit('missing',{key:'menu.go'}),/existe/);
+});
+test('LANG origins, fallback, categories, overlays and usages follow actual source order',()=>{
+ const ui={namespace:'unknown',root:{type:'panel',controls:[{action:{type:'button','$button_text':'menu.play'}},{caption:{type:'label',text:'item.test.name'}}]}},r=new Registry();r.set([ui]);
+ const source=(role,root,text,locale='pt_BR')=>({role,root,id:root,files:[{path:root+'/texts/'+locale+'.lang',relative:'texts/'+locale+'.lang',role}],texts:[{path:root+'/texts/'+locale+'.lang',text}]});
+ const assets={sources:new Map([['base',source('vanilla','base','menu.play=Jogar\nitem.test.name=Teste')],['extra',source('extra','extra','menu.play=Extra')],['pack',source('project','pack','menu.play=Meu botão')],['en',source('vanilla','en','fallback=English','en_US')]]),metadata:new Map(),texturePath:()=>null},index=new LocalizationIndex(assets);index.rebuild(r);
+ assert.equal(index.resolve('menu.play','pt_BR').value,'Meu botão');assert.equal(index.resolve('menu.play','pt_BR').category,'Botões');assert.equal(index.resolve('item.test.name','pt_BR').category,'Itens');assert.equal(index.resolve('fallback','pt_BR').fallback,'en_US');assert.equal(index.resolve('unknown','pt_BR').value,'unknown');assert.equal(translationCategory('user.title').category,'Não classificados');assert.equal(index.resolve('menu.play','pt_BR').stack.length,3);
+ const doc=new LangDocument({text:'menu.play=Edited',path:'pack/texts/pt_BR.lang'});index.rebuild(r,[doc]);assert.equal(index.resolve('menu.play','pt_BR').value,'Edited');assert.equal(assets.sources.get('pack').texts[0].text,'menu.play=Meu botão');assert.equal(index.rebuild(r,[doc]),false);
+});
+test('persistent settings validate numeric ranges and system language without changing pack language',()=>{const settings=readSettings({getItem:()=>JSON.stringify({editorFont:900,indent:3,language:'auto'})});assert.equal(settings.editorFont,24);assert.equal(settings.indent,2);assert.equal(appLocale(settings,['pt-BR']),'pt-BR');assert.equal(appLocale(settings,['en-US']),'en');assert.equal(appLocale({...settings,language:'pt-BR'},['en']),'pt-BR');});

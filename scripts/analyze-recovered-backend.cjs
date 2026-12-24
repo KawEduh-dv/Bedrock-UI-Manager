@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'artifacts/rust-migration');
+const source=path.join(out,'recovered-app'),target=path.join(out,'backend-evidence');
+fs.mkdirSync(target,{recursive:true});
+for(const file of fs.readdirSync(source))if(/\.(cjs|mjs)$/.test(file)||file==='package.json')fs.copyFileSync(path.join(source,file),path.join(target,file));
+const stdout=fs.openSync(path.join(out,'rea-backend-analysis.json'),'w'),stderr=fs.openSync(path.join(out,'rea-backend-analysis.log'),'w');
+const r=cp.spawnSync(process.env.ComSpec||'cmd.exe',['/d','/s','/c','npx.cmd -y rea-agents@6.7.0 analyze-javascript-application artifacts/rust-migration/backend-evidence --json'],{cwd:root,stdio:['ignore',stdout,stderr],windowsHide:true});
+fs.closeSync(stdout);fs.closeSync(stderr);
+console.log('REA backend exit:',r.status,'bytes:',fs.statSync(path.join(out,'rea-backend-analysis.json')).size);
+process.exitCode=r.status??1;

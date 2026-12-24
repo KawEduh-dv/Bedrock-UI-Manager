@@ -1,0 +1,11 @@
+{
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "icon": ["frontend/branding/app-icon.icns"],
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../docs/distribution/": "documentos/"
+    }
+  }
+}

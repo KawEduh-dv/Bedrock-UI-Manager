@@ -1,0 +1,121 @@
+{
+  "name": "bedrock-ui-studio",
+  "version": "0.7.14-beta.3",
+  "description": "Editor local de JSON UI para Minecraft Bedrock",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "main.cjs",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "tauri": "tauri",
+    "rust:prepare": "node scripts/prepare-rust-frontend.cjs",
+    "rust:test": "node scripts/rust-task.cjs test --locked --lib",
+    "rust:build": "node scripts/rust-task.cjs build --release --locked",
+    "rust:package": "node scripts/package-rust-release.cjs --stage-only",
+    "build": "vite build --base=./",
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check-code.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test:ui": "node test/ui-smoke.js",
+    "test:features": "node test/features-ui.js",
+    "test:ui:all": "node scripts/run-all-ui-tests.mjs --fresh --concurrency=1 --out=artifacts/ui-all",
+    "portable": "pnpm build && node build-portable.cjs",
+    "test:web": "node test/browser-ui.js && node test/beta-interactions-ui.js && node test/texture-inspector-ui.js && node test/viewport-resize-ui.js",
+    "beta:windows": "pnpm build && node build-beta.cjs",
+    "beta:linux": "pnpm build && node build-beta.cjs --linux"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.3",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/lint": "^6.9.7",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.38.0",
+    "@tauri-apps/cli": "2.12.6",
+    "acorn": "^8.19.0",
+    "codemirror": "^6.0.2",
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.12",
+    "gifenc": "1.0.3",
+    "monaco-editor": "0.57.0",
+    "playwright": "^1.56.0",
+    "vite": "^6.4.0"
+  },
+  "build": {
+    "appId": "local.bedrock.ui.studio",
+    "productName": "Bedrock UI Manager",
+    "files": [
+      "dist/**",
+      "main.cjs",
+      "documentation.mjs",
+      "preload.cjs",
+      "renderer-security.cjs",
+      "renderer-storage-migration.cjs",
+      "dialog-title.cjs",
+      "io.cjs",
+      "text-encoding.cjs",
+      "pack-linker.cjs",
+      "pack-json.cjs",
+      "import-copies.cjs",
+      "new-pack.cjs",
+      "new-pack.mjs",
+      "archive.cjs",
+      "brarchive.cjs",
+      "folder-export.cjs",
+      "export-entries.mjs",
+      "archive-worker.cjs",
+      "package.json",
+      "vanilla-sounds.cjs",
+      "vanilla-library.cjs",
+      "vanilla-base.cjs",
+      "settings-store.cjs",
+      "font-metadata.cjs",
+      "game-fonts.cjs",
+      "game-font-catalog.mjs",
+      "vanilla-worker.cjs",
+      "decode-vanilla.ps1",
+      "official-source.cjs",
+      "resource-copy.cjs",
+      "resource-watcher.cjs",
+      "recent-files.cjs",
+      "error-text.cjs",
+      "single-instance.cjs",
+      "renderer-watch.cjs",
+      "technical-log.cjs",
+      "close-guard.cjs",
+      "recovery-store.cjs",
+      "tga.cjs",
+      "tga-decoder.cjs",
+      "tga-worker.cjs",
+      "derived-texture.cjs",
+      "texture-output-path.mjs",
+      "palette-source.mjs",
+      "external-texture-editor.cjs"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true
+    },
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": true,
+      "icon": "public/branding/app-icon.ico"
+    },
+    "linux": {
+      "icon": "public/branding/icon-512.png"
+    }
+  }
+}

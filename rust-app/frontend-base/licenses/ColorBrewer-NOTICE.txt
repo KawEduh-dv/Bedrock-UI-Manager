@@ -1,0 +1,5 @@
+ColorBrewer palettes
+This product includes color specifications and designs developed by Cynthia Brewer (http://colorbrewer.org/).
+Source: https://github.com/axismaps/colorbrewer/blob/master/colorbrewer_schemes.js
+License: Apache-2.0 (see ColorBrewer-Apache-2.0.txt).
+Modification: selected largest numeric color count for each design; converted rgb(...) literals to RGBA arrays. No source program executed.

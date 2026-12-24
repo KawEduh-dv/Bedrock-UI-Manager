@@ -1,0 +1,49 @@
+.studio-monaco-surface {
+  overflow: hidden;
+}
+.monaco-editor .studio-code-selected-control {
+  background: color-mix(in srgb, var(--accent, #80bd4f) 13%, transparent);
+}
+.monaco-editor .source-variable {
+  color: var(--code-variable, #d6b4fa) !important;
+}
+.monaco-editor .source-binding {
+  color: var(--code-binding, #e6bc70) !important;
+}
+.monaco-editor .source-reference {
+  color: var(--code-reference, #71ebba) !important;
+}
+
+.monaco-editor .studio-reference-link {
+  color: #71ebba !important;
+  text-decoration: underline;
+  cursor: pointer;
+}
+body.light .monaco-editor .source-variable {
+  color: #7645a5 !important;
+}
+body.light .monaco-editor .source-binding {
+  color: #9b3a75 !important;
+}
+body.light .monaco-editor .source-reference,
+body.light .monaco-editor .studio-reference-link {
+  color: #246776 !important;
+}
+
+/* Fixed-overflow suggestion widgets can live outside the editor's themed
+   subtree. Keep keyboard/mouse selection visible there as well. */
+.suggest-widget .monaco-list-row.focused,
+.suggest-widget .monaco-list-row.selected {
+  background-color: #34573e !important;
+  color: #fff !important;
+  outline: 1px solid #9bda72 !important;
+  outline-offset: -1px;
+  box-shadow: inset 3px 0 #9bda72;
+}
+body.light .suggest-widget .monaco-list-row.focused,
+body.light .suggest-widget .monaco-list-row.selected {
+  background-color: #d3e9c8 !important;
+  color: #172616 !important;
+  outline-color: #38732a !important;
+  box-shadow: inset 3px 0 #38732a;
+}

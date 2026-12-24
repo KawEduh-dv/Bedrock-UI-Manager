@@ -1,0 +1,952 @@
+/* V5 home: the history, thumbnails and commands come from the real workspace. */
+.ore-recent-preview,
+.ore-recent-meta {
+  display: contents;
+}
+.ore-home-leading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ore-recent-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.ore-home-settings > span {
+  display: none;
+}
+.ore-home-artwork {
+  display: none;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home:not([hidden]) {
+  inset: 0;
+  overflow: auto;
+  background: var(--ore-bg);
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  min-height: 50px;
+  padding: 6px 2%;
+  gap: 8px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-header > .ore-home-leading {
+  font: 400 16px/1.25 var(--ore-title-font);
+  letter-spacing: 0;
+  flex-shrink: 0;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-header > .studio-menubar {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  order: 1;
+  gap: 2px;
+  color: var(--ore-neutral-text);
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  .studio-home-header
+  > .studio-menubar
+  > details
+  > summary {
+  color: var(--ore-neutral-text);
+  padding: 7px 9px;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  .studio-home-header
+  > .studio-menubar
+  > details
+  > summary:hover {
+  background: var(--ore-neutral-hover);
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-header > button {
+  order: 2;
+  min-height: 34px;
+  padding: 5px 10px 8px;
+  font: 14px/1.2 var(--ore-font);
+  white-space: nowrap;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-home-settings {
+  margin-left: auto;
+  min-width: 34px;
+  padding: 4px;
+  justify-content: center;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-content {
+  width: 94%;
+  max-width: 1420px;
+  margin: 22px auto 36px;
+  padding: 0;
+  grid-template-columns: clamp(245px, 21vw, 288px) minmax(0, 1fr);
+  gap: 18px;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 24px 30px;
+  box-shadow: inset 0 2px var(--ore-panel);
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-home-artwork {
+  display: flex;
+  grid-area: 1 / 2 / span 2;
+  align-items: center;
+  gap: 14px;
+  margin-inline: 20px;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-home-artwork > img {
+  inline-size: 54px;
+  block-size: 54px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-home-artwork > img:nth-child(2) {
+  inline-size: 82px;
+  block-size: 82px;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-home-artwork > img:not([src]) {
+  display: none;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-intro h1 {
+  font-size: clamp(24px, 2.35vw, 38px);
+  line-height: 1.2;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-intro p {
+  margin: 0;
+  color: var(--ore-text-muted);
+  line-height: 1.5;
+  font-family: var(--ore-font);
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  :is(.studio-home-actions, .studio-home-recent) {
+  background: var(--ore-surface);
+  box-shadow: inset 0 2px var(--ore-panel);
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-actions h2 {
+  padding: 3px 0;
+  font-size: 20px;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-actions > button {
+  justify-content: flex-start;
+  padding-inline: 12px;
+  min-height: 42px;
+  text-align: start;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  .studio-home-actions:first-child
+  > button:first-of-type {
+  justify-content: center;
+  min-height: 52px;
+  font-size: 20px;
+  text-transform: uppercase;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-actions:last-child > button {
+  background: var(--ore-panel);
+  --text: var(--ore-text);
+  color: var(--ore-text) !important;
+  box-shadow:
+    inset 0 2px #ffffff20,
+    inset 0 -4px var(--ore-border);
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  .studio-home-actions:last-child
+  > button
+  > :is(span, svg) {
+  color: inherit !important;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  .studio-home-actions:last-child
+  > button:hover {
+  background: var(--ore-panel-hover);
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-recent {
+  padding: 0;
+  grid-row: auto;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-recent-tools {
+  padding: 12px;
+  border-bottom: 2px solid var(--ore-border);
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  .studio-home-recent-tools
+  > :is(button, input) {
+  min-height: 44px;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-recent-heading > h2 {
+  margin: 0;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-recent-heading > span {
+  color: var(--ore-action-highlight);
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-cards {
+  margin: 0;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 10px;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-card {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 10px 14px;
+  border: 2px solid var(--ore-border) !important;
+  background: var(--ore-panel) !important;
+  box-shadow:
+    inset 0 2px #ffffff30,
+    inset 0 -4px var(--ore-border) !important;
+  min-width: 0;
+  min-height: 100%;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-card:hover {
+  background: var(--ore-panel-hover) !important;
+  outline: 2px solid var(--ore-focus);
+  outline-offset: -2px;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-recent-preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  min-width: 0;
+  overflow: hidden;
+  background: #1c2733;
+  border: 2px solid var(--ore-border);
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-recent-preview > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-recent-preview > svg {
+  width: 32px;
+  height: 32px;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-recent-meta {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  text-align: start;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-recent-meta > strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 15px/1.3 var(--ore-font);
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-recent-pack > :is(svg, img) {
+  width: 14px !important;
+  height: 14px !important;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-remove {
+  display: grid;
+  place-items: center;
+  top: 5px;
+  right: 5px;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 4px;
+  border: 2px solid var(--ore-border);
+  background: var(--ore-surface);
+  color: var(--ore-text);
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-remove:hover {
+  background: #ca3636;
+  color: white;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home.studio-home-list .studio-home-cards {
+  grid-template-columns: minmax(0, 1fr);
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home.studio-home-list .studio-home-card {
+  flex-direction: row;
+  align-items: center;
+  padding-right: 44px;
+  gap: 16px;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home.studio-home-list .ore-recent-preview {
+  flex: 0 0 min(140px, 32%);
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home.studio-home-list .ore-recent-meta {
+  flex: 1;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home.studio-home-list .studio-home-remove {
+  top: calc(50% - 14px);
+  right: 8px;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .ore-preview-caption .ore-preview-zoom {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 3px 4px;
+  min-height: 27px;
+  min-width: 45px;
+  color: inherit;
+  font: inherit;
+}
+body.studio-workspace[data-workspace-palette='ore'] .ore-preview-caption .ore-preview-zoom:hover {
+  background: var(--ore-panel-hover);
+}
+body.studio-workspace[data-workspace-palette='ore'] .ore-preview-zoom-dialog::backdrop {
+  background: #0004;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .ore-tool-dialog {
+  border: 0;
+  padding: 16px;
+  background: transparent;
+  box-shadow: none;
+  width: min(350px, 94vw);
+  overflow: visible;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .ore-tool-wheel {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: 4px;
+  aspect-ratio: 1;
+  touch-action: none;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .ore-tool-wheel > button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  color: var(--ore-text);
+  background: var(--ore-input);
+  border: 2px solid var(--ore-neutral-edge);
+  box-shadow:
+    inset 0 2px #ffffff30,
+    inset 0 -4px #151516;
+  min-width: 0;
+  padding: 5px;
+  overflow-wrap: anywhere;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] .ore-tool-wheel > button:is(:hover, .aimed) {
+  color: white;
+  background: var(--ore-green);
+}
+
+.ore-tool-select {
+  grid-area: 1 / 2;
+}
+.ore-tool-image {
+  grid-area: 2 / 3;
+}
+.ore-tool-label {
+  grid-area: 3 / 2;
+}
+.ore-tool-grid {
+  grid-area: 2 / 1;
+}
+.ore-tool-cancel {
+  grid-area: 2 / 2;
+}
+body.studio-workspace[data-workspace-palette='ore'] :is(.ore-preview-zoom-dialog, .ore-controls-dialog) {
+  width: min(520px, 92vw);
+  padding: 16px;
+  overflow: auto;
+}
+body.studio-workspace[data-workspace-palette='ore'] :is(.ore-preview-zoom-dialog, .ore-controls-dialog) h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  :is(.ore-preview-zoom-dialog, .ore-controls-dialog)
+  input[type='range'] {
+  width: 100%;
+}
+body.studio-workspace[data-workspace-palette='ore'] .ore-zoom-value,
+body.studio-workspace[data-workspace-palette='ore'] .ore-controls-dialog output {
+  display: block;
+  text-align: end;
+  color: var(--ore-action-highlight);
+}
+body.studio-workspace[data-workspace-palette='ore'] .ore-zoom-actions {
+  display: flex;
+  gap: 8px;
+}
+body.studio-workspace[data-workspace-palette='ore'] .ore-zoom-actions > button {
+  flex: 1;
+}
+body.studio-workspace[data-workspace-palette='ore'] .ore-controls-dialog fieldset {
+  margin: 12px 0;
+  padding: 6px;
+}
+body.studio-workspace[data-workspace-palette='ore'] .ore-controls-dialog fieldset > label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  min-height: 44px;
+  background: var(--ore-panel);
+}
+
+/* Solid, square slider grip. The editable value and keyboard interaction are native. */
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  input[type='range']:not(.monaco-editor *) {
+  min-height: 28px;
+  color: inherit;
+  opacity: 1;
+  --ore-range-rail: #8c8d90;
+  --ore-range-fill: #3c8527;
+  --ore-range-edge: #1e1e1f;
+  --ore-range-grip: #d0d1d4;
+  --ore-range-foot: #58585a;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  input[type='range']::-webkit-slider-runnable-track {
+  height: 11px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background:
+    repeating-linear-gradient(
+        to right,
+        transparent 0 calc(var(--ore-range-step, 100%) - 2px),
+        var(--ore-range-edge) calc(var(--ore-range-step, 100%) - 2px) var(--ore-range-step, 100%)
+      )
+      center / calc(100% - 32px) 7px no-repeat,
+    linear-gradient(
+        to right,
+        var(--ore-range-fill) 0 var(--range-fill, 0%),
+        var(--ore-range-rail) var(--range-fill, 0%) 100%
+      )
+      center / calc(100% - 32px) 7px no-repeat,
+    linear-gradient(var(--ore-range-edge), var(--ore-range-edge)) center / calc(100% - 28px) 11px no-repeat;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  input[type='range']::-webkit-slider-thumb,
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  input[type='range']:is(:hover, :active)::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+  margin-top: -8.5px;
+  border: 2px solid var(--ore-range-edge);
+  border-radius: 0;
+  background: var(--ore-range-grip);
+  box-shadow:
+    inset 2px 2px #ecedee,
+    inset 0 -4px var(--ore-range-foot),
+    inset -2px -6px #e3e3e5;
+}
+body.studio-workspace[data-workspace-palette='ore'] :is(#app, dialog) input[type='range']:focus-visible {
+  outline: 0;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app, dialog)
+  input[type='range']:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid white;
+}
+body.studio-workspace[data-workspace-palette='ore'] :is(#app, dialog) input[type='range']:disabled {
+  --ore-range-rail: #d0d1d4;
+  --ore-range-fill: #d0d1d4;
+  --ore-range-edge: #8c8d90;
+  --ore-range-foot: #b1b2b5;
+  cursor: default;
+}
+@media (min-width: 1450px) {
+  body.studio-workspace[data-workspace-palette='ore']
+    #workspace-home:not(.studio-home-list)
+    .studio-home-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-content {
+    width: 95%;
+    margin: 12px auto 28px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-header {
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  body.studio-workspace[data-workspace-palette='ore']
+    #workspace-home
+    .studio-home-header
+    > .ore-home-leading {
+    flex: 1 1 100%;
+    font-size: 16px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-intro {
+    padding: 17px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-intro h1 {
+    font-size: 24px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px;
+    gap: 6px;
+  }
+  body.studio-workspace[data-workspace-palette='ore']
+    #workspace-home
+    .studio-home-actions
+    > :is(h2, button:first-of-type) {
+    grid-column: 1/-1;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-actions > button {
+    white-space: normal;
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 7px;
+    gap: 6px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-card {
+    padding: 5px 5px 10px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-recent-meta > strong {
+    font-size: 13px;
+  }
+}
+@media (forced-colors: active) {
+  body.studio-workspace[data-workspace-palette='ore'] :is(#app, dialog) input[type='range'] {
+    appearance: auto;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] :is(#app, dialog) input[type='range']:focus-visible {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Measured V5 button families. Shared faces and bevels keep the icon, label and
+   focus outline in the same place during every state transition. */
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#workspace-home, #app, dialog)
+  :is(
+    button.primary,
+    button.danger,
+    .ore-header-save,
+    .ore-menu-current,
+    .studio-home-actions:first-child > button,
+    .studio-home-actions:last-child > button,
+    .studio-home-header > button,
+    .studio-home-recent-tools > button,
+    .ore-zoom-actions > button,
+    .new-pack-actions > button
+  ) {
+  --v5-face: #d0d1d4;
+  --v5-hover: #f4f6f9;
+  --v5-pressed: #b1b2b5;
+  --v5-foot: #58585a;
+  --v5-foreground: #1e1e1f;
+  --v5-light: #ffffff48;
+  --v5-lower: #ffffff22;
+  border: 2px solid #1e1e1f !important;
+  border-radius: 0;
+  color: var(--v5-foreground) !important;
+  background: var(--v5-face) !important;
+  box-shadow:
+    inset 0 2px var(--v5-light),
+    inset 0 -4px var(--v5-foot),
+    inset 0 -6px var(--v5-lower) !important;
+  align-items: center;
+  gap: 8px;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#workspace-home, #app, dialog)
+  :is(
+    button.primary,
+    .ore-header-save,
+    .ore-menu-current,
+    .studio-home-actions:first-child > button:first-of-type
+  ) {
+  --v5-face: #3c8527;
+  --v5-hover: #52a535;
+  --v5-pressed: #2a641c;
+  --v5-foot: #1d4d13;
+  --v5-foreground: white;
+}
+body.studio-workspace[data-workspace-palette='ore'] :is(#workspace-home, #app, dialog) button.danger {
+  --v5-face: #ca3636;
+  --v5-hover: #ff8080;
+  --v5-pressed: #c02d2d;
+  --v5-foot: #ad1d1d;
+  --v5-foreground: white;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#workspace-home, #app, dialog)
+  .studio-home-actions:last-child
+  > button {
+  --v5-face: #48494a;
+  --v5-hover: #58585a;
+  --v5-pressed: #313233;
+  --v5-foot: #242425;
+  --v5-foreground: white;
+  --v5-light: #ffffff26;
+  --v5-lower: transparent;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#workspace-home, #app, dialog)
+  :is(
+    button.primary,
+    button.danger,
+    .ore-header-save,
+    .ore-menu-current,
+    .studio-home-actions > button,
+    .studio-home-header > button,
+    .studio-home-recent-tools > button,
+    .ore-zoom-actions > button,
+    .new-pack-actions > button
+  ):enabled:hover {
+  background: var(--v5-hover) !important;
+  color: var(--v5-foreground) !important;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#workspace-home, #app, dialog)
+  :is(
+    button.primary,
+    button.danger,
+    .ore-header-save,
+    .ore-menu-current,
+    .studio-home-actions > button,
+    .studio-home-header > button,
+    .studio-home-recent-tools > button,
+    .ore-zoom-actions > button,
+    .new-pack-actions > button
+  ):enabled:active {
+  background: var(--v5-pressed) !important;
+  box-shadow:
+    inset 0 2px var(--v5-light),
+    inset 0 -2px var(--v5-lower) !important;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#workspace-home, #app, dialog)
+  :is(
+    button.primary,
+    button.danger,
+    .ore-header-save,
+    .ore-menu-current,
+    .studio-home-actions > button,
+    .studio-home-header > button,
+    .studio-home-recent-tools > button,
+    .ore-zoom-actions > button,
+    .new-pack-actions > button
+  ):disabled {
+  background: #d0d1d4 !important;
+  border-color: #8c8d90 !important;
+  color: #48494a !important;
+  box-shadow: inset 0 -4px #b1b2b5 !important;
+  opacity: 1;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#workspace-home, #app, dialog)
+  :is(
+    button.primary,
+    button.danger,
+    .ore-header-save,
+    .ore-menu-current,
+    .studio-home-actions > button,
+    .studio-home-header > button,
+    .studio-home-recent-tools > button,
+    .ore-zoom-actions > button,
+    .new-pack-actions > button
+  ):focus-visible {
+  outline: 2px solid var(--ore-focus);
+  outline-offset: 1px;
+}
+
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-actions > button {
+  padding: 9px 13px 13px;
+  min-height: 42px;
+  font: 14px/1.2 var(--ore-font);
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  .studio-home-actions
+  > button:enabled:active {
+  padding-block: 13px 9px;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  .studio-home-actions:first-child
+  > button:first-of-type {
+  min-height: 52px;
+  font: 20px/1 var(--ore-title-font);
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  .studio-home-actions:first-child
+  > button:first-of-type
+  svg {
+  width: 22px;
+  height: 22px;
+}
+body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-intro h1 {
+  font-family: var(--ore-title-font) !important;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #workspace-home
+  :is(.studio-home-actions h2, .studio-home-recent-tools h2) {
+  font: 20px/1.2 var(--ore-title-font) !important;
+  text-transform: uppercase;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  :is(#app .section-title, dialog > h2, dialog > header > h2, .ore-header-title) {
+  font-family: var(--ore-title-font) !important;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #app
+  .section-title
+  > :is(#filecount, #namespace, small, .section-count) {
+  font-family: var(--ore-font) !important;
+  text-transform: none;
+}
+body.studio-workspace[data-workspace-palette='ore'] #app .addon-file-row {
+  justify-content: flex-start;
+  text-align: start;
+  font: 13px/1.2 var(--ore-font);
+  height: 28px;
+  min-height: 28px;
+  padding-inline-start: calc(7px + var(--tree-depth, 0) * 14px);
+}
+body.studio-workspace[data-workspace-palette='ore'] #app .addon-file-row[aria-current='true'] {
+  color: white;
+  background: #346f24;
+  box-shadow: inset 3px 0 #9ee77e;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #app
+  :is(#visual, #split, #code, #design-tab, #animations-tab, #inspector-tab, #simulation-tab) {
+  min-height: 34px;
+  padding: 5px 10px 8px;
+  font: 14px/1.2 var(--ore-font);
+  border: 2px solid #1e1e1f !important;
+  background: #48494a !important;
+  color: white !important;
+  box-shadow:
+    inset 0 2px #ffffff26,
+    inset 0 -4px #313233 !important;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #app
+  :is(#visual, #split, #code):is(.active, [aria-pressed='true']) {
+  background: #3c8527 !important;
+  box-shadow:
+    inset 0 2px #639d52,
+    inset 0 -4px #1d4d13 !important;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #app
+  :is(#visual, #split, #code):is(.active, [aria-pressed='true']):enabled:hover {
+  background: #52a535 !important;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #app
+  :is(#visual, #split, #code):is(.active, [aria-pressed='true']):enabled:active {
+  background: #2a641c !important;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #app
+  :is(#design-tab, #animations-tab, #inspector-tab, #simulation-tab):is(
+    .active,
+    [aria-pressed='true'],
+    [aria-selected='true']
+  ) {
+  background: #252526 !important;
+  box-shadow: inset 0 -3px white !important;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #app
+  :is(#visual, #split, #code, #design-tab, #animations-tab, #inspector-tab, #simulation-tab):enabled:hover {
+  background: #58585a !important;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #app
+  :is(#visual, #split, #code, #design-tab, #animations-tab, #inspector-tab, #simulation-tab):enabled:active {
+  background: #242425 !important;
+  box-shadow: inset 0 2px #ffffff20 !important;
+}
+body.studio-workspace[data-workspace-palette='ore']
+  #app
+  :is(#visual, #split, #code, #design-tab, #animations-tab, #inspector-tab, #simulation-tab):disabled {
+  background: #d0d1d4 !important;
+  color: #48494a !important;
+  border-color: #8c8d90 !important;
+  opacity: 1;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  #app
+  :is(#design-tab, #animations-tab, #inspector-tab, #simulation-tab):is(
+    .active,
+    [aria-pressed='true'],
+    [aria-selected='true']
+  ):enabled:is(:hover, :active) {
+  background: #252526 !important;
+  box-shadow: inset 0 -3px white !important;
+}
+
+body.studio-workspace[data-workspace-palette='ore']
+  #app
+  :is(#visual, #split, #code, #design-tab, #animations-tab, #inspector-tab, #simulation-tab):focus-visible {
+  outline: 2px solid var(--ore-focus) !important;
+  outline-offset: 1px;
+}
+
+@media (min-width: 721px) and (min-height: 521px) {
+  body.studio-workspace[data-workspace-palette='ore']
+    #app
+    :is(#visual, #split, #code, #design-tab, #animations-tab, #inspector-tab, #simulation-tab) {
+    box-sizing: border-box;
+    min-height: 34px !important;
+    height: 34px;
+    align-self: center;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #app .inspector-tabs > button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1101px) {
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-header {
+    flex-wrap: nowrap;
+    min-height: 50px;
+    height: 50px;
+    padding-block: 5px;
+    box-sizing: border-box;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-header > .studio-menubar {
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 800px) {
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-intro {
+    display: block;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-home-artwork {
+    display: none;
+  }
+  body.studio-workspace[data-workspace-palette='ore']
+    #workspace-home
+    .studio-home-header
+    > .ore-home-leading {
+    flex: 1 1 auto;
+  }
+  body.studio-workspace[data-workspace-palette='ore']
+    #workspace-home
+    .studio-home-header
+    > .ore-home-leading
+    > div {
+    display: none;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .studio-home-actions > button {
+    padding: 7px 8px 11px;
+  }
+  body.studio-workspace[data-workspace-palette='ore']
+    #workspace-home
+    .studio-home-actions
+    > button:enabled:active {
+    padding-block: 11px 7px;
+  }
+}
+
+@media (max-width: 720px) {
+  body.studio-workspace[data-workspace-palette='ore']:has(#workspace-home:not([hidden]))
+    #mobile-panel-selector {
+    display: none !important;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-header-menu-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 6px;
+    list-style: none;
+    color: var(--ore-neutral-text);
+    font: 14px/1.2 var(--ore-font);
+    cursor: pointer;
+  }
+  body.studio-workspace[data-workspace-palette='ore']
+    #workspace-home
+    .ore-header-menu-button::-webkit-details-marker {
+    display: none;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-header-menu[open] > .ore-menu-hub {
+    position: fixed;
+    inset: 12px 12px auto;
+    z-index: 900;
+    max-height: calc(100dvh - 95px);
+    overflow: auto;
+    padding: 10px;
+    display: grid;
+    gap: 6px;
+    background: var(--ore-surface);
+    border: 2px solid var(--ore-border);
+    color: var(--ore-text);
+    box-shadow: 0 0 0 100vmax #0009;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-menu-hub h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 6px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-menu-hub .ore-menu-route {
+    min-height: 42px;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-menu-hub .ore-menu-route[hidden] {
+    display: none;
+  }
+  body.studio-workspace[data-workspace-palette='ore'] #workspace-home .ore-menu-hub .studio-menubar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  body.studio-workspace[data-workspace-palette='ore']
+    #workspace-home
+    .ore-menu-hub
+    .studio-command-menu
+    > summary {
+    color: var(--ore-text);
+  }
+}
+.ore-vanilla-destination {
+  min-inline-size: 0;
+}
+
+.ore-vanilla-destination p {
+  margin-block: 4px 8px;
+  overflow-wrap: anywhere;
+}
+
+.ore-vanilla-destination p[role='alert']:empty {
+  display: none;
+}
+
+.ore-vanilla-destination > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

@@ -1,0 +1,180 @@
+.texture-palette-grid {
+  grid-template-columns: repeat(auto-fill, minmax(var(--palette-swatch-size, 28px), 1fr));
+}
+.texture-editor .texture-palette-grid > button,
+.texture-palette-grid > button {
+  height: var(--palette-swatch-size, 28px) !important;
+}
+.texture-palette-dialog {
+  box-sizing: border-box;
+  width: min(540px, 92vw);
+  max-height: 85vh;
+  padding: 16px;
+  overflow: auto;
+}
+.texture-palette-dialog > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.texture-palette-dialog h3 {
+  margin: 0;
+  font:
+    600 15px Segoe UI,
+    sans-serif;
+}
+.texture-palette-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 5px;
+}
+.texture-palette-dialog svg {
+  width: 18px;
+  height: 18px;
+}
+.texture-palette-dialog input,
+.texture-palette-dialog select {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+.texture-palette-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.texture-palette-options label {
+  font-size: 12px;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.texture-palette-options input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+}
+.texture-palette-options input[type='color'] {
+  height: 32px;
+}
+.texture-palette-operation-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 14px;
+}
+.texture-palette-dialog p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.texture-palette-library {
+  max-height: 340px;
+  overflow: auto;
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+.texture-palette-library > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.texture-palette-library > div > button:first-child {
+  display: grid;
+  justify-content: stretch;
+  gap: 7px;
+  flex: 1;
+  height: auto;
+  min-height: 54px;
+  text-align: left;
+  padding: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+.texture-palette-library button:hover,
+.texture-palette-library button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.texture-palette-strip {
+  display: flex;
+  min-height: 12px;
+  overflow: hidden;
+}
+.texture-palette-strip i {
+  flex: 1;
+  min-width: 1px;
+}
+.texture-palette-grid > button:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.nine-view-controls input[aria-label='Zoom da prévia nine-slice'] {
+  width: 72px;
+}
+.nine-view-stage canvas {
+  max-width: none;
+  max-height: none;
+}
+.texture-palette-online {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.texture-palette-online input {
+  flex: 1;
+  min-width: 0;
+}
+.texture-palette-online + p:empty {
+  display: none;
+}
+.texture-editor-save-path {
+  width: min(520px, 92vw);
+  padding: 18px;
+  box-sizing: border-box;
+}
+.texture-editor-save-path h3 {
+  margin: 0 0 14px;
+  font:
+    600 15px Segoe UI,
+    sans-serif;
+}
+.texture-editor-save-path label {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+}
+.texture-editor-save-path input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.texture-editor-save-path p {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.texture-editor-save-path [role='alert'] {
+  color: var(--danger, #ff8c94);
+}
+.texture-editor-save-path [role='alert']:empty {
+  display: none;
+}
+.texture-editor-save-path button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 34px;
+  min-width: 36px;
+  padding: 6px;
+  margin-right: 6px;
+}
+.texture-editor-save-path svg {
+  width: 18px;
+  height: 18px;
+}

@@ -1,0 +1,113 @@
+dialog {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px;
+  width: 740px;
+  max-height: 85vh;
+  overflow: auto;
+  box-shadow: 0 25px 100px #0009;
+}
+dialog::backdrop {
+  background: #050b15bb;
+}
+.dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+dialog h2 {
+  font-size: 19px;
+  margin: 0;
+}
+dialog h3 {
+  font-size: 13px;
+  margin-top: 24px;
+  color: var(--accent);
+}
+dialog p {
+  line-height: 1.6;
+  color: var(--muted);
+  font-size: 11px;
+}
+.source-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px;
+  margin: 8px 0;
+}
+.source-row span {
+  flex: 1;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  line-height: 1.6;
+}
+#source-list {
+  max-height: 240px;
+  overflow: auto;
+}
+#locale {
+  max-width: 90px;
+}
+#preview-message {
+  position: absolute;
+  top: 70px;
+  left: 30px;
+  right: 30px;
+  padding: 18px;
+  background: #162333e8;
+  border: 1px solid #a6884c;
+  color: #e9cc91;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  pointer-events: none;
+}
+.commands {
+  flex-wrap: wrap;
+}
+.commands button {
+  padding: 6px 8px;
+}
+.commands #saveall {
+  display: none;
+}
+.explorer-reload {
+  padding: 0 4px;
+  min-width: 22px;
+  height: 22px;
+  line-height: 20px;
+  box-shadow: none;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.explorer-reload .studio-command-icon {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+#explorer-links {
+  display: block;
+  flex-shrink: 0;
+  width: calc(100% - 20px);
+  margin: 0 10px 8px;
+  padding: 5px 8px;
+  text-align: left;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: normal;
+}
+#explorer-links[hidden] {
+  display: none;
+}
+.source-links {
+  flex-basis: 100%;
+}
+.source-row:has(.source-links) {
+  flex-wrap: wrap;
+}

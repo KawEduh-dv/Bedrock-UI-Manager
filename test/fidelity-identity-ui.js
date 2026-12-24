@@ -1,0 +1,22 @@
+import {exportCopy,openPreviewTools} from './ui-commands.js';
+import {testResults} from './environment.js';
+import {_electron} from 'playwright';import fs from 'node:fs/promises';import os from 'node:os';import path from 'node:path';import assert from 'node:assert/strict';
+const temp=await fs.mkdtemp(path.join(os.tmpdir(),'studio-fidelity-')),env={...process.env,STUDIO_TEST:'1'};delete env.ELECTRON_RUN_AS_NODE;
+const app=await _electron.launch({executablePath:process.env.STUDIO_EXECUTABLE,args:[...(process.env.STUDIO_EXECUTABLE?[]:['.']),'--user-data-dir='+temp],env});
+try{const p=await app.firstWindow();await p.waitForFunction(()=>window.studioTest?.ready,null,{timeout:60000});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+const fixture=x=>JSON.stringify({namespace:'unknown',main:{type:'panel',size:[200,150],controls:[{icon:{type:'image',size:[12,12],offset:[x,3],texture:'textures/ui/plus'}}]}});
+const one=path.join(temp,'one','ui','anvil_screen.json'),two=path.join(temp,'two','ui','anvil_screen.json');for(const file of [one,two]){await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(path.join(path.dirname(path.dirname(file)),'manifest.json'),JSON.stringify({header:{name:file===one?'One':'Two',version:[1,0,0]}}));}await fs.writeFile(one,fixture(10));await fs.writeFile(two,fixture(50));
+await app.evaluate(({dialog},files)=>dialog.showOpenDialog=async()=>({canceled:false,filePaths:files}),[one,two]);
+const open=async index=>p.evaluate(async index=>{const files=await window.studio.open();window.studioTest.addDocument(files[index]);return window.studioTest.getScene().items.find(n=>n.runtimeName==='icon').x;},index);
+assert.equal(await open(0),await open(0));const x1=await open(0),x2=await open(1);assert.equal(x2-x1,40);
+await fs.writeFile(one,fixture(25));const updated=await open(0);assert.equal(updated-x1,15,'same-path reopen reused stale tab');
+const identity=await p.evaluate(()=>window.studioTest.documentIdentity());assert.equal(identity.memoryMatchesDisk,true);assert.equal(identity.pack.name,'One');assert.equal(identity.relative,'ui/anvil_screen.json');assert.equal(identity.diskSHA256.length,64);
+await p.evaluate(()=>{const t=window.studioTest;t.getDocument().edit(['main','controls',0,'icon','offset'],[70,3]);t.render();});await fs.writeFile(one,fixture(30));await open(0);const conflict=await p.evaluate(()=>window.studioTest.documentIdentity());assert.equal(conflict.dirty,true);assert.equal(conflict.memoryMatchesDisk,false);assert.equal(conflict.externalConflict,true);
+const verified=await p.evaluate(()=>window.studioTest.verifyFidelity());assert.equal(verified.comparison.consistent,true,JSON.stringify(verified.comparison));
+// Independent save/close/open from disk; old document and overrides are not reused.
+const copy=path.join(temp,'copy.json');await app.evaluate(({dialog},file)=>dialog.showSaveDialog=async()=>({canceled:false,filePath:file}),copy);await exportCopy(p);await p.evaluate(()=>{const t=window.studioTest;t.getDocument().saved=t.getDocument().text;t.closeTab(1);});
+await app.evaluate(({dialog},files)=>dialog.showOpenDialog=async()=>({canceled:false,filePaths:files}),[copy]);await open(0);const reopened=await p.evaluate(()=>window.studioTest.verifyFidelity());assert.equal(reopened.comparison.consistent,true);assert.equal(reopened.identity.memoryMatchesDisk,true);
+await p.evaluate(()=>{const t=window.studioTest;t.selectItem(t.getScene().items.find(n=>n.runtimeName==='icon'));});const trace=await p.evaluate(()=>window.studioTest.traceSelection());assert.equal(trace.control,'icon');assert.equal(trace.file,await fs.realpath(copy));
+await openPreviewTools(p);await p.getByRole('button',{name:'Rastrear origem da UI',exact:true}).click();await p.getByRole('dialog',{name:'Rastrear origem da UI'}).waitFor();await fs.mkdir(testResults+'critical',{recursive:true});await p.screenshot({path:testResults+'critical/fidelity-origin-0712.png'});await p.getByRole('button',{name:'Fechar',exact:true}).click();assert.deepEqual(errors,[]);
+await fs.writeFile(testResults+'critical/fidelity-identity-0712.json',JSON.stringify({identity,conflict,reopened,trace},null,2));console.log('PASS file identity, same-name isolation, external reopen refresh, dirty conflict, clean reconstruction, save/close/reopen and origin UI');
+}finally{await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().forEach(w=>w.destroy()));await app.close();await fs.rm(temp,{recursive:true,force:true,maxRetries:5});}

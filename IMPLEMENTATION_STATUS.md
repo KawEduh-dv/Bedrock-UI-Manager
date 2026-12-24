@@ -1,0 +1,102 @@
+## 05/11/2026 — R69 interna: autoria por propriedade, organização e curvas visuais
+
+- Prioridade humana foi design/organização e satisfação de criar animações. Progresso concreto nesta execução: grupos automáticos por instância de controle na timeline e barra lateral; recolhimento sincronizado, busca por controle/nome/tipo tolerante a caixa e acentos e resumo clicável de keyframes. Grupos são organização do editor, sem fundir definições nativas. Grupos personalizados entre controles e manipulação temporal conjunta ainda pendentes.
+- Removido corte silencioso de 64 faixas. Virtualização agora considera a altura de 42 px dos canais no tema Ore UI. Teste alcança a faixa 90 por scroll. Canal A passa a aparecer em RGBA. Mesmos nomes em instâncias distintas não são misturados.
+- Seleção visual de 31 curvas padrão por miniaturas, pelo menu de contexto do keyframe ou ícone junto a Easing no Inspector. Usa o mesmo interpolador da prévia. Selecionar easing no primeiro ponto afeta o primeiro intervalo real. Cancelar não grava alteração; Undo/Redo e JSON nativo conferidos. Spring original continua disponível/preservado no seletor técnico, sem miniatura inventada. Não é editor Bézier livre nem prova da forma nativa de cada curva.
+- Inclui ícones Animar por propriedade e correções anteriores da seleção no playhead e descoberta de segmentos de cadeias. Fonte/ASAR passaram em criação direta, Auto-key intermediário, reutilização sem duplicar ou alterar revisão, escolha entre faixas e reabertura.
+- Regressões: grupos/curvas/criação pelo Inspector passaram em fonte e ASAR. Seis canais, Auto-key desligado, foco numérico contínuo, salvar como referências nativas e workspace/retime/Undo passaram. Suíte completa: 582 total, 579 PASS, 2 FAIL conhecidos de fixtures locais da Torre, 1 SKIP. Logs negativos preservados. Não afirmar toda a suíte verde.
+- Portátil passou no smoke. 118344059 bytes; SHA256 47ddd8916628390687f1faaef42883e22ce52f3fe736640d8125afd463a849de; ASAR 208d3207e88055bd22ddc6f271bc0f4e062c25735b4ea3156fb1a707dcb02679; 50 arquivos críticos conferidos; Authenticode NotSigned. Capturas reais artifacts/v08-animation-groups.png e artifacts/v08-animation-curves.png. Pasta artifacts/internal-2026-11-05-r69; notas PT/EN locais. R68 e anteriores preservadas. Nenhum pack/mundo original editado. test/beacon-photo.js permanece com hash 264F7B9238B70A89393CEC0E271BC4567DE02C9CDF1E5114B65F3362CC715294.
+
+Próxima ação exata: integrar este fluxo de keyframes ao tutorial prático e à escolha visual de botão/evento/destino, reduzir a densidade do Inspector técnico e continuar grupos personalizados e edição gráfica temporal. Compilar/cachear cadeias nativas continua pendente. Tremor/escala e repetição/reset nativos exigem comparação Minecraft. Não declarar P0/0.8 concluídos; auditoria integral continua reprovada. Não desligar o PC.
+
+---
+
+## 05/11/2026 — R68 interna: design Ore UI e criação de animações
+
+- Pedido humano priorizou explicitamente aparência/organização e satisfação de criar animações, além das cinco camadas do motor. Anexo 51508517 é idêntico ao master Manager já preservado. Especificação/evidência de UX em ANIMATION_WORKFLOW_ORE.md; novos IDs ORE-WORKSPACE-SURFACES e ANIM-CREATION-WORKFLOW preservam os anteriores.
+- Implementada ore-workspace.css própria, compartilhando superfícies/estados do workspace, campos, ferramentas, Inspector, timeline, Home e diálogos, com variantes claro/escuro. Ícones de ferramentas transparentes, verde moderado, foco visível, tipografia consistente. Não declarar auditoria visual exaustiva ou redesign integral concluído.
+- Criação: alvo e propriedade primeiro, nome automático acompanha alvo/tipo e preserva edição manual, nome técnico/easing/eventos recolhidos. Extremos personalizados usam o valor atual, agulha vai ao frame final e Inspector abre propriedades visuais. Barra lateral de animações usa ícones com tooltips. Rascunho vazio não sobra após criação explícita.
+- Defeito reproduzido/corrigido: alpha sem propriedade explícita começava 0→1 em vez do valor atual 1→1. Primeira edição de faixa recém-criada podia gerar outra definição por ser confundida com definição compartilhada. A faixa nova agora mantém sua definição ao editar. Teste exige igualdade entre o valor visual e from/to do JSON.
+- GUI fonte/ASAR: fluxo alvo→alpha→frame final→edição no Inspector→scrub 0/1→Undo/Redo, temas claro/escuro e ausência de faixa extra passou. Seis canais/Auto-key/foco numérico, workspace/retime/salvar/reabrir, presets e Home passaram. Full unit 578 total / 575 PASS / 2 FAIL Torre fixture / 1 SKIP. Fonte e packs originais preservados.
+- R68 ASAR/50 arquivos verificados; portátil passou no smoke. 118340726 bytes, SHA256 bfedce24f9a42e58eaa871b168a30e54dc2bb2bfaebbdcb6b7bd587e680c9714, ASAR SHA256 e8a17a8465daffdf105b10b598d173462432e7fba9e403a99fc3060092d5e987, Authenticode NotSigned. R65/R66/R67 preservadas. Capturas v08-r68-ore-animation-{create,workspace}.png e v08-r68-ore-light.png. NOTEs PT/EN na pasta interna, sem envio externo. Não é release 0.8.
+
+Próxima ação exata: continuar o fluxo de autoria por ícone na propriedade e grupos/curvas de timeline, tutorial prático integrado e conexão de eventos com alvo visual. Completar revisão Ore UI dos módulos especializados. Compilação/cache das cadeias nativas permanece pendente e não teve alteração nesta fase. Tremor/escala e equivalência/reset no Minecraft seguem P0 abertos; HBUI/DDUI ainda sem editor integrado validado. Não desligar o PC.
+
+---
+
+## 05/11/2026 — R67 interna empacotada e verificada
+
+- R67 contém a primeira migração de keyframes da R66 e a correção posterior de clocks de eventos no In Game. ASAR e 50 arquivos críticos conferidos. Teste do aplicativo empacotado passou em dois eventos concorrentes, replay seletivo, limpar sessão ao sair/reabrir e trocar documento, estado inicial e preservação do JSON. Launcher portátil passou em parâmetros por estado, Undo/Redo, índice de variáveis e workspace integrado.
+- Regressão final: 578 testes, 575 PASS, 2 FAIL de fixtures locais da Torre, 1 SKIP. Logs negativos preservados. Medição e limites anteriores continuam válidos; não declarar tremor, escala automática ou equivalência Minecraft resolvidos.
+- Portátil 118336687 bytes, SHA256 f490bcf7ab7bb36694eec1cb8c980ff2c80761f2f9c1fd1ab0e501c3c418e1bb, Authenticode NotSigned. ASAR SHA256 fae5174a21ea179dc1f4ef678479fc940cbfced69192e7d73d5793b033bd9400. Pasta artifacts/internal-2026-11-05-r67. R65/R66 preservadas. Textos PT/EN para DC em NOTES_PT_EN.md, sem publicar externamente. Captura real v08-r67-independent-events.png. É build interna pré-0.8; auditoria integral continua reprovada.
+
+Próxima ação exata: compilar cadeias nativas em programa reutilizável para reduzir lookup/resolve por frame, mantendo cadeias avançadas originais, e continuar grupos/curvas/transições visuais e comparação nativa quando houver controle autorizado do Minecraft. Preservar as prioridades e módulos Manager/Ore UI já registrados. Não desligar o PC.
+
+---
+
+## 05/11/2026 — continuação pós-R66, clocks de eventos no In Game
+
+- R66 interna concluída e preservada. Testes do ASAR/unpacked passaram para alpha, contêiner e vínculo RP/BP. Launcher portátil passou em parâmetros por estado, Undo/Redo, variáveis e workspace de animação. Primeiras capturas em testes ocultos de contêiner/linker deram timeout; repetição com a janela própria visível passou. Evidências v08-r66-packaged-{alpha,container-visible,linker-visible}.log e v08-r66-portable-smoke.log.
+- Fonte posterior implementa transporte monotônico por sessão e ocorrências de eventos por documento. Um clique reinicia somente as animações do evento correspondente, preservando outras faixas. Reset explícito respeita ordem de ocorrência, sair/reabrir limpa histórico e novo documento recebe sessão própria. Propriedade animada explícita usa from antes do primeiro disparo. Design conserva playhead de autoria. JSON não recebe campos privados.
+- Corrigida regressão reproduzida no teste novo: ao repetir evento A, cache podia reutilizar cena antiga sem animação B ativa. Ocorrências agora entram na chave do cache. Prioridade por ocorrência mais recente em uma propriedade aplicada igualmente à composição completa, paint e projeção geométrica do simulador. Compatibilidade nativa dessa disputa ainda precisa ser comparada.
+- Testes dirigidos 16 PASS. GUI passou com offset/alpha simultâneos, replay seletivo, saída/reentrada, JSON preservado e troca de documento. Regressões botão→animação com mouse real, salvar/reabrir e Undo/Redo passaram; seis ciclos cenário/edição de animação passaram com originais intactos.
+- Suíte antes da última mudança do valor inicial: 578 testes / 575 PASS / 2 FAIL Torre fixture / 1 SKIP. Não apresentar toda suíte verde. Medição 509 controles/8 faixas p95 normal/In Game/timeline 6,4/5,3/6,6ms; zero full resolutions no In Game e timeline durante medição. Não demonstra correção do tremor humano ou ganho consistente versus R65.
+- Esta fonte é posterior à R66 já empacotada. Não sobrescrever ou anunciar o executável R66 como contendo estes clocks. HBUI/Ore UI HTML/CSS/JS ainda sem editor integrado. Mantidos os requisitos Manager e demais módulos.
+
+Próxima ação exata: concluir regressão final do estado inicial e medição de interações em sessão longa, compilar cadeia nativa em programa reutilizável, integrar organização de grupos e curvas visuais, comparar reset/repetição e escala no Minecraft quando o usuário retomar o computador. P0 e auditoria integral continuam abertos. Não desligar o PC.
+
+---
+
+## 05/11/2026 — R66 interna, primeira migração de animações e base Manager
+
+- Reestruturados dados, transporte, interpolação, controller e runtime em módulos próprios. Workspace usa cache de samplers e composição por propriedade. Alpha descendente e edição visual RGB/RGBA corrigidos. Controller tem clocks independentes, prioridade, pausa e transição com testes, mas dispatch do In Game ainda usa o relógio global anterior. Grupos/curvas visuais e validação nativa continuam abertos.
+- Contexto do arquivo humano data_driven_container fornece tamanho/linhas de slots e título por simulação. GUI com 3 e 36 slots mantém JSON/Undo. Não apresenta collection_panel como suporte integral.
+- CRLF: corrigido RangeError de seleção ao alternar documentos. Identidade visível Manager com appId/userData internos preservados. PackLinker resolve UUID/versão com candidatos limitados e análise somente estática do BP. Associações manuais e explorer unificado ainda pendentes.
+- Anexo Manager reenviado é idêntico ao UI_MANAGER_SOURCE.md preservado (SHA256 45ecda0e9cb5488c3b413d1cf09398a86e5b1048b9b66b5058b49c7aed5854e0). Arquivos deathdebug-pack, doom-rp, ore-ui-react-test e slash-ui-to-open-doom-bp inspecionados em leitura, sem execução. O BP não declara UUID dos RPs; não inventar vínculo. Samples preview 1.26.70.22 fornecidos disponíveis. Ore UI Customizer beta.32 consultado, licença MIT, sem copiar marcas ou recursos.
+- Suíte completa final: 575 testes, 572 PASS, 2 FAIL, 1 SKIP. Falhas addon-compat e tower-artifact-bindings esperam eternity_hud/ícones ausentes nos dados locais atuais da Torre. Originais e testes preservados. Direcionados de animação 47 PASS; GUI seis canais, alpha, salvar/reabrir, contexto de contêiner e vínculo RP/BP passaram.
+- Medição comparável de 509 controles/8 faixas. R65 p95 normal/In Game/timeline 5,7/5,3/7,0ms, R66 9,7/4,9/11,7ms. In Game sem resoluções completas nas duas versões. Não há ganho consistente nem evidência de correção do tremor em tela cheia. Primeira tentativa de baseline escondido foi inválida por throttling, substituída pelo teste visível.
+- R66 portátil 118335440 bytes, SHA256 10d337b4e5d13d75d6c13a2449b7a46321e668f752580c401d738a22a28772be, Authenticode NotSigned. ASAR 50 arquivos conferidos, SHA256 7d62dd42bd68c7089ee1d526a94b0d7f6633ec3b6f68413b86f46dad62fa7502. Não é release 0.8. R65 imutável.
+
+Próxima ação exata: substituir dispatch global do In Game por instâncias de evento por documento/controle, mantendo restarts e reset explícitos e testando dois eventos simultâneos, fechar/reabrir e Undo. Antes de ampliar o pacote, concluir smoke do executável R66 e atualizar evidência. Tremor humano e escala automática continuam P0 abertos. HBUI, DDUI e restante MANAGER ainda pendentes. Não desligar o PC.
+
+Evidências: artifacts/v08-r66-full-unit-final.log, v08-r66-animation-channels.log, v08-r66-workspace-ui.log, v08-r66-alpha-keyframes.log, v08-r66-container-context.log, v08-r66-linked-project.log, v08-r66-animation-runtime-performance.json, v08-r65-baseline-for-r66-performance.json e internal-2026-11-05-r66/asar-verification.json.
+
+---
+
+## 04/11/2026 — R65 interna: formulários separados, scroll e calibração
+
+- Assistente Action Form por título agora cria um conjunto não salvo: server_form.json, layouts separados por namespace e _ui_defs.json. Modelos Lista/Grade usam a estrutura do UI Tester fornecido. Roteamento exato mutuamente exclusivo, fallback normal, rota custom_form, form_buttons/collection_details, texto/ícones e IDs de resposta preservados. Modelo anterior de faixa lateral continua acessível.
+- Exportar a partir de qualquer layout inclui todos os membros do conjunto em nova pasta de RP, sem sobrescrever o pack aberto. Recuperação local conserva o conjunto inclusive quando o roteador já está salvo. Conjunto é metadata interna, não campos extras no JSON exportado. Integração/mesclagem de roteador arbitrário e validação nativa continuam pendentes.
+- In Game: roda rola scroll_view/contêiner com clipping sob cursor, mede extensão do conteúdo empilhado, encadeia scroll aninhado e consome limite sem zoom acidental. Design mantém Shift+roda para scroll. Câmera: somente botão do meio + arraste; direito somente menu. JSON e Undo não mudam.
+- Calibração física/GUI: diálogo lembra valores por documento na sessão, pré-calcula viewport lógica e recusa valores inválidos sem fechar/aplicar. Não apresenta esse cálculo explícito como algoritmo automático do Minecraft.
+- Unitários dirigidos: 19 PASS; calibração + overhaul: 11 PASS. Suíte completa anterior desta etapa: 563 total / 560 PASS / 2 FAIL / 1 SKIP / 48,24s. Falhas em addon-compat e tower-artifact-bindings procuram eternity_hud, ausente no hud_screen atual da Torre (agora contém hud_title_text, panel_to_add, root_panel). Não modificar originais, remover testes nem anunciar suíte toda verde. Testes novos de calibração posteriores passaram separadamente.
+- GUI em fonte e ASAR R65: criação pelo menu, títulos fnaf1cam/Shop/outro, grid sem duplicação, exportação iniciada na aba do layout, recuperação após reload; scroll por mouse, limite sem zoom, pan pelo meio/menu pelo direito; calibração com 1366x768/3, reabertura exata, erro com escala zero; regressão de opções da prévia passou. Regra de câmera existente exigiu assentamento de 350ms antes de medir; primeira medição teve preparação assíncrona pendente. Testes não enfraquecem exigência de layout estável.
+- Vite e pacote internos gerados. ASAR conferido contra dist e arquivos críticos. Executável portátil também passou no smoke de parâmetros por estado, Undo/Redo, índice de variáveis e workspace de animações (artifacts/v08-r65-portable-smoke.log). Artefato NotSigned; SHA-256 dd53d7ef2b4ce937e65a897dcf9cbe0ba372b3b28209ad9361d07e137d446fd3. R64 publicada não foi alterada.
+- Minecraft abriu após atualização; observado menu inicial v26.62. Uso do computador interrompido pelo Esc físico. Nenhum teste nativo novo concluído; não retomar controle automaticamente. REA já teve timeout nas duas tentativas documentadas; não repetir análise integral idêntica.
+- P0 continuam: tremor humano em tela cheia, escala automática/fidelidade por resolução, animações de entrada/saída/reset/repetição no Minecraft. Ore UI ainda não uniformizada em todos os módulos. Anexo Manager preservado integralmente, sem HBUI/DDUI declarado pronto.
+
+Próxima ação exata: R65 empacotada, ASAR e portátil testados, processos de teste próprios encerrados. Continuar R63-RESOLUTION/REAL-009 com arquivos reais e comparação nativa quando o usuário retomar o uso do computador. Usar docs/development/ACTION_FORMS_BY_TITLE.md para tutorial e integração, preservar packs/worlds, test/beacon-photo.js e todos os IDs. Auditoria 1027 IDs/38 grupos sem erro de metadados, reprovada para release final. Não desligar o PC.
+
+Evidências: artifacts/v08-r65-directed-unit.log; artifacts/v08-r65-calibration-unit.log; artifacts/v08-forms-scroll-full-unit.log; artifacts/v08-r65-packaged-{forms,scroll,calibration}-ui.log; artifacts/v08-r65-preview-options-ui.log; artifacts/v08-middle-pan-camera-regression-paced.log; artifacts/internal-2026-11-04-r65/asar-verification.json.
+
+---
+
+## 04/11/2026 — R64 interna: regressões reproduzidas e corrigidas
+
+- JSON: regra da câmera infinita com display:block!important impedia ocultar viewport no modo código. Regra específica corrigida; teste verifica editor visível com área útil e viewport oculta, em modo normal e maximizado.
+- Workspace: rail de atividades ocupava 42px sobre a área de trabalho quando painéis eram recolhidos/maximizados. Coluna agora reserva esse espaço, inclusive Inspector.
+- UI Tester RP / jsonui_infinity_template: R63 real gerou 18 células, grid h=36; corrigido gera 9 células, h=108, 3 linhas de 36. Evita geração dupla factory+grid_item_template, preserva altura do template e mede extensão do conteúdo. Teste em 480x270, 270x480 e 640x360; arquivo original SHA preservado. Capturas não são validação nativa de todos os grids.
+- Salvar HUD: reproduzido c.some is not a function em auditSceneGeometry com offset dinâmico não-array. Guard Array.isArray conserva a referência; teste de 12 edições/salvamentos/reparse em cópias de hud_screen, tower_hud e tower_of_eternity da Torre passou. Originais preservados. Primeiro ensaio pós-fix rápido foi cancelado por preparação concorrente; ensaio serial com assentamento e ASAR final passaram, sem ocultar o log negativo.
+- Unitários finais: 556 total, 555 PASS, 0 FAIL, 1 SKIP (52,87s). Execução anterior teve 552 PASS/2 FAIL/1 SKIP por fixtures Torre locais ausentes/alteradas; mesmas falhas no baseline sem correção; repetição posterior com dados disponíveis passou. Não remover testes para mascarar resultados.
+- In Game: 12 fases embutido/tela cheia em 4 escalas Electron, 360 amostras estáticas; zero redraw/resize ocioso, controles ancorados, input sem reconstrução completa. R63 e fonte corrigida: intervalo RAF p50=16,7ms/p95=16,9ms. Não houve melhoria medida neste cenário e o tremor humano não foi reproduzido; permanece P0 aberto.
+- R64 final testada via ASAR/unpacked: modo JSON/rail, grid real e 12 saves HUD; launcher portátil: smoke de parâmetros por estado, Undo/Redo, índice de variáveis e workspace de animações passou. Não é release 0.8 nem validação Minecraft.
+
+Matriz atual: 1024 IDs (737 originais + 287 adicionais), 38 grupos, auditoria sem erro de metadados e release reprovada. 19 requisitos MANAGER preservam integralmente UI_MANAGER_SOURCE.md; 8 relatos recentes rastreados separadamente. Strata UI é proposta de nome, ainda sem renomear produto/identificadores. DESIGN.md descreve integração, não afirma HBUI/DDUI implementados.
+
+Próxima ação exata: priorizar R63-RESOLUTION. Comparar o mesmo arquivo, fonte de dados, resolução física, DPI e GUI scale com Minecraft; gfx_guiscale_offset=-1 é offset automático, não fator -1. Não substituir fórmula nativa por fit do editor. Em paralelo read-only investigar R63-TOWER (tower_bars standalone versus hud_screen e contexto de #hud_title_text_string), cor vermelha/branca sem fonte do tester, e atualizar navegação de imagens/arquivos por UI, importação vanilla e sincronização externa com conflitos. Relatos completos em R63_TESTER_REPORTS_SOURCE.md. Não executar scripts de packs, alterar originais, nem desligar o PC.
+
+Ainda pendentes anteriores: native reset/repeat de botões/animações (mundo teste e fixture não validados pelo usuário); criar novo Action Form fnaf1cam em arquivo separado; auditoria integral, demais módulos e novo anexo Manager. Não declarar esses itens prontos por esta build.
+
+Evidências: artifacts/v08-r64-final-unit.log; artifacts/v08-r64-rail-bounds.log; artifacts/v08-r64-ui-tester-grid.log; artifacts/v08-r64-hud-save.log; artifacts/v08-r64-portable-smoke.log; artifacts/v08-r64-json-only.png; artifacts/v08-ui-tester-grid-480x270.png; artifacts/v08-r63-ui-tester-grid.json; artifacts/v08-nov4-fixed-game-transitions.json.
+
+

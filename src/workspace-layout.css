@@ -1,0 +1,265 @@
+main.workspace-managed {
+  position: relative;
+  grid-template-columns: var(--workspace-left, 250px) minmax(180px, 1fr) var(--workspace-right, 300px);
+  transition: grid-template-columns var(--motion-layout, 140ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.workspace-managed > .left {
+  resize: none;
+  min-width: 0;
+  overflow: hidden;
+}
+.workspace-managed > .right {
+  min-width: 0;
+  overflow: auto;
+}
+.workspace-managed .project {
+  height: var(--workspace-explorer, 200px);
+  min-height: 70px;
+  flex-shrink: 0;
+}
+.workspace-managed .hierarchy {
+  min-height: 70px;
+}
+.workspace-managed .diagnostics {
+  height: var(--workspace-bottom, 150px);
+  min-height: 0;
+  resize: none;
+  flex-shrink: 0;
+}
+.workspace-managed .views.split #viewport {
+  flex: 0 0 var(--workspace-split, 50%);
+}
+.workspace-managed .views.split #editor {
+  flex: 1;
+}
+.workspace-hide-left .left,
+.workspace-hide-right .right,
+.workspace-hide-bottom .diagnostics,
+.workspace-hide-top header,
+.workspace-hide-tools .viewbar,
+.workspace-hide-tools .animation-bar,
+.workspace-hide-inspector #inspector,
+.workspace-hide-assets #asset-preview {
+  display: none !important;
+}
+.workspace-hide-explorer .project {
+  height: 38px;
+  min-height: 38px;
+}
+.workspace-hide-explorer .project > :not(.section-title),
+.workspace-hide-hierarchy .hierarchy > :not(.section-title),
+.workspace-hide-library .library > :not(.section-title) {
+  display: none !important;
+}
+.workspace-hide-hierarchy .hierarchy {
+  flex: 0 0 38px;
+  min-height: 38px;
+}
+.workspace-hide-library .library {
+  height: 38px;
+  min-height: 38px;
+}
+.workspace-section-toggle {
+  padding: 0 5px;
+  min-width: 22px;
+  height: 22px;
+  line-height: 20px;
+  box-shadow: none;
+  font: 11px sans-serif;
+}
+.workspace-edge {
+  position: absolute;
+  z-index: 18;
+  padding: 1px 5px;
+  min-width: 23px;
+  height: 23px;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  font: 12px sans-serif;
+  opacity: 0.75;
+}
+.workspace-edge:hover,
+.workspace-edge:focus {
+  opacity: 1;
+}
+.edge-left,
+.edge-right {
+  top: 5px;
+}
+.edge-top {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.edge-bottom {
+  right: 26px;
+}
+.workspace-separator {
+  position: absolute;
+  z-index: 17;
+  touch-action: none;
+  background: transparent;
+}
+.workspace-separator:hover,
+.workspace-separator:focus-visible {
+  background: var(--accent);
+  opacity: 0.6;
+}
+.separator-left,
+.separator-right,
+.separator-split {
+  cursor: col-resize;
+}
+.separator-bottom,
+.separator-explorer {
+  cursor: row-resize;
+}
+.workspace-resizing * {
+  transition: none !important;
+  user-select: none;
+}
+.workspace-resizing main.workspace-managed {
+  transition: none;
+}
+#restore-workspace {
+  position: absolute;
+  right: 28px;
+  top: 2px;
+  z-index: 25;
+  padding: 4px 8px;
+}
+.workspace-max-inspector .work {
+  display: none;
+}
+.workspace-max-inspector main.workspace-managed {
+  grid-template-columns: var(--workspace-activity-width, 0px) 0 minmax(180px, 1fr);
+}
+.workspace-max-inspector .right {
+  grid-column: 3;
+}
+dialog.workspace-dialog-max {
+  width: calc(100vw - 24px) !important;
+  height: calc(100vh - 24px) !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+.dialog-maximize {
+  float: right;
+  position: relative;
+  z-index: 2;
+  padding: 4px 8px !important;
+}
+dialog[data-workspace-dialog] {
+  overflow: auto;
+  min-width: min(420px, 94vw);
+  min-height: 260px;
+}
+button {
+  transition:
+    border-color var(--motion-fast, 90ms),
+    color var(--motion-fast, 90ms),
+    background-color var(--motion-fast, 90ms);
+}
+dialog[open] {
+  animation: studio-dialog-in var(--motion-dialog, 120ms) ease-out;
+}
+@keyframes studio-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+body[data-motion='off'] {
+  --motion-layout: 0ms;
+  --motion-fast: 0ms;
+  --motion-dialog: 0ms;
+}
+body[data-motion='reduced'] {
+  --motion-layout: 0ms;
+  --motion-fast: 50ms;
+  --motion-dialog: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not([data-motion='on']) {
+    --motion-layout: 0ms;
+    --motion-fast: 0ms;
+    --motion-dialog: 0ms;
+  }
+}
+@media (max-width: 800px) {
+  main.workspace-managed {
+    grid-template-columns: var(--workspace-left, 180px) minmax(160px, 1fr) var(--workspace-right, 190px);
+  }
+  .workspace-menu {
+    min-width: 70px;
+  }
+  .workspace-edge {
+    opacity: 1;
+  }
+}
+
+.workspace-managed > .left {
+  grid-column: 1;
+  grid-row: 1;
+}
+.workspace-managed > .work {
+  grid-column: 2;
+  grid-row: 1;
+}
+.workspace-managed > .right {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+body[data-workspace-max='timeline'] .work > #views,
+body[data-workspace-max='timeline'] .work > .toolbar,
+body[data-workspace-max='timeline'] .work > .viewbar {
+  display: none !important;
+}
+body[data-workspace-max='timeline'] #animation-workspace {
+  flex: 1;
+  max-height: none;
+  height: auto !important;
+}
+body[data-workspace-max='preview'] #animation-workspace,
+body[data-workspace-max='workspace'] #animation-workspace {
+  display: none;
+}
+
+/* Reserve a title-row lane for panel controls rather than overlaying toolbars. */
+.workspace-managed .left .section-title,
+.workspace-managed .right > .inspector-tabs {
+  padding-right: 32px;
+  min-height: 32px;
+  box-sizing: border-box;
+}
+.workspace-edge {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  opacity: 1;
+  z-index: 19;
+}
+.edge-left,
+.edge-right {
+  top: 3px;
+}
+.edge-top {
+  left: auto;
+  right: 4px;
+  top: 34px;
+  transform: none;
+}
+.variable-studio nav button.active,
+.animation-list-entry.active {
+  background: #31561f !important;
+  color: #fff !important;
+  border-color: #8bcb65 !important;
+}
+[hidden] {
+  display: none !important;
+}

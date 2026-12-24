@@ -1,0 +1,771 @@
+body.studio-workspace {
+  --panel: #23282c;
+  --surface: #30363b;
+  --line: #41494e;
+  --muted: #a9b2b8;
+  --accent: #82bd58;
+  --text: #e5e9ec;
+  --bg: #171c20;
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.studio-workspace header {
+  min-height: 39px;
+  height: 39px;
+  gap: 12px;
+  padding: 3px 10px;
+  background: var(--panel);
+  flex-shrink: 0;
+}
+.studio-workspace .brand {
+  min-width: 160px;
+  gap: 6px;
+  font:
+    700 11px 'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.2px;
+}
+.studio-workspace .brand small {
+  display: none;
+}
+.studio-workspace .app-brand-icon {
+  width: 22px;
+  height: 22px;
+}
+.studio-menubar {
+  display: flex;
+  gap: 1px;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+.studio-command-menu {
+  position: static;
+}
+.studio-command-menu > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 7px 9px;
+  border-radius: 3px;
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+}
+.studio-command-menu > summary:hover,
+.studio-command-menu[open] > summary {
+  background: #ffffff10;
+  color: var(--text);
+}
+.studio-command-menu > summary::marker,
+.studio-preview-options > summary::marker {
+  content: '';
+}
+.studio-menu-panel {
+  position: fixed;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 310px;
+  max-width: calc(100vw - 12px);
+  max-height: 70vh;
+  overflow: auto;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  box-shadow: 0 8px 25px #0008;
+}
+.studio-menu-panel > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  min-height: 31px;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 3px;
+  background: transparent !important;
+  color: var(--text) !important;
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+}
+.studio-menu-panel > button:hover,
+.studio-menu-panel > button:focus-visible {
+  background: #ffffff12 !important;
+  outline: 1px solid var(--accent);
+}
+.studio-menu-panel > details {
+  padding: 5px;
+}
+.studio-menu-panel > details > button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  box-shadow: none;
+  white-space: normal;
+  margin: 2px 0;
+}
+.studio-menu-panel > details > summary {
+  padding: 6px;
+  cursor: pointer;
+}
+.studio-command-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.studio-icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 32px;
+  width: 32px;
+  height: 30px;
+  padding: 5px !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--text) !important;
+  border: 1px solid transparent !important;
+  font:
+    12px 'Segoe UI',
+    sans-serif !important;
+}
+.studio-icon-action:hover,
+.studio-icon-action:focus-visible {
+  background: #ffffff12 !important;
+  border-color: var(--line) !important;
+}
+.studio-icon-action.primary {
+  color: #9fd977 !important;
+}
+.studio-command-caption {
+  display: none;
+}
+.studio-tool-labels .studio-command-caption {
+  display: inline;
+}
+.studio-tool-labels .studio-icon-action {
+  width: auto;
+  max-width: 200px;
+  overflow: hidden;
+}
+.studio-toolstrip {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 5px 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  min-height: 39px;
+  flex-shrink: 0;
+}
+.studio-workspace .work > .toolbar {
+  padding: 5px 10px;
+  min-height: 40px;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+.studio-workspace .segmented {
+  flex-shrink: 0;
+}
+.studio-workspace .segmented > button {
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  box-shadow: none;
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+}
+.studio-workspace .segmented > button.active {
+  color: var(--text);
+  background: #82bd5820;
+  box-shadow: inset 0 -2px var(--accent);
+}
+.studio-workspace .toolbar > label {
+  max-width: 34%;
+  font:
+    11px 'Segoe UI',
+    sans-serif;
+}
+.studio-workspace #root {
+  max-width: 260px;
+  min-width: 85px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font:
+    11px 'Segoe UI',
+    sans-serif;
+}
+.studio-workspace #preview-quick-tools {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.studio-preview-options > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+.studio-preview-options > summary:hover {
+  background: #ffffff12;
+}
+.studio-preview-settings {
+  width: min(650px, calc(100vw - 12px));
+  right: 8px;
+  left: auto !important;
+}
+.studio-preview-settings > .viewbar {
+  display: flex !important;
+  flex-wrap: wrap;
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+  gap: 9px;
+  background: transparent;
+  border: 0;
+  padding: 7px;
+  min-height: 0;
+}
+.studio-preview-settings > .viewbar label {
+  font:
+    11px 'Segoe UI',
+    sans-serif;
+}
+.studio-workspace #viewport {
+  background-color: var(--bg);
+  padding: 42px 30px;
+}
+.studio-workspace .canvas-label {
+  font:
+    9px 'Segoe UI',
+    sans-serif;
+  letter-spacing: 1px;
+}
+.studio-workspace .section-title {
+  font:
+    600 10px 'Segoe UI',
+    sans-serif;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+.studio-workspace #tabs {
+  min-height: 32px;
+}
+.studio-workspace .tab {
+  padding: 7px 13px;
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+}
+.studio-workspace footer {
+  font:
+    10px 'Segoe UI',
+    sans-serif;
+}
+@media (max-width: 1050px) {
+  .studio-workspace .brand {
+    min-width: 25px;
+  }
+  .studio-workspace .brand > div {
+    display: none;
+  }
+  .studio-command-menu > summary {
+    padding: 7px 6px;
+  }
+  .studio-workspace .toolbar > label {
+    max-width: 28%;
+  }
+  .studio-workspace #root {
+    max-width: 140px;
+  }
+}
+@media (max-width: 760px) {
+  .studio-workspace .toolbar {
+    overflow: auto;
+  }
+  .studio-menubar {
+    overflow: visible;
+  }
+  .studio-command-menu > summary {
+    padding: 7px 4px;
+    font-size: 11px;
+  }
+}
+.studio-draw-tools {
+  display: flex;
+  gap: 3px;
+  border-left: 1px solid var(--line);
+  margin-left: 8px;
+  padding-left: 10px;
+}
+.studio-draw-tools > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 30px;
+  padding: 3px;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: var(--text);
+  border-radius: 3px;
+}
+.studio-draw-tools > button[aria-pressed='true'] {
+  background: #82bd5820;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.studio-draw-tools > button:hover {
+  background: #ffffff12;
+}
+.studio-draw-symbol {
+  font:
+    19px 'Segoe UI',
+    sans-serif;
+  line-height: 20px;
+}
+.studio-drawing-rect {
+  position: fixed;
+  z-index: 400;
+  pointer-events: none;
+  border: 1px solid #9ddd6a;
+  background: #82bd5830;
+  box-shadow: 0 0 0 1px #0008;
+}
+.studio-drawing-dimensions {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 4px);
+  padding: 3px 6px;
+  background: #23282c;
+  color: #e5e9ec;
+  border: 1px solid #82bd58;
+  white-space: nowrap;
+  font:
+    11px 'Segoe UI',
+    sans-serif;
+}
+.studio-activity-rail {
+  position: absolute;
+  z-index: 30;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 4px;
+  background: #1e2328;
+  border-right: 1px solid var(--line);
+}
+.studio-activity-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 38px;
+  min-height: 38px;
+  padding: 5px;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: #87919a;
+  box-shadow: none;
+}
+.studio-activity-button:hover {
+  color: var(--text);
+  background: #ffffff09;
+}
+.studio-activity-button[aria-pressed='true'] {
+  color: var(--text);
+  border-left-color: var(--accent);
+}
+.studio-activity-button:last-child {
+  margin-top: auto;
+}
+.studio-activity-button .studio-command-icon {
+  width: 21px;
+  height: 21px;
+}
+.workspace-managed > .left {
+  position: relative;
+  margin-left: 42px;
+  width: calc(100% - 42px);
+  min-width: 0;
+  padding-left: 0;
+}
+.workspace-managed .project {
+  min-width: 0;
+}
+.addon-source-heading {
+  height: 27px;
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  color: var(--muted);
+  font:
+    600 11px 'Segoe UI',
+    sans-serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.addon-file-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  height: 24px;
+  min-height: 24px;
+  padding: 2px 6px 2px calc(6px + var(--tree-depth, 0) * 14px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: none;
+  font:
+    11px 'Segoe UI',
+    sans-serif;
+}
+.addon-file-row:hover,
+.addon-file-row:focus-visible {
+  background: #ffffff0c;
+  color: var(--text);
+  outline: 0;
+}
+.addon-file-row.is-folder {
+  color: #d9dee2;
+}
+.addon-file-glyph {
+  flex: 0 0 19px;
+  width: 19px;
+  text-align: center;
+  color: #9ca8b2;
+  font:
+    10px Consolas,
+    monospace;
+}
+.addon-file-glyph.folder {
+  color: #d8b66c;
+  font-size: 12px;
+}
+.addon-file-glyph.image {
+  color: #77b9df;
+}
+.addon-file-row.is-file {
+  white-space: nowrap;
+}
+.addon-file-row.has-error {
+  color: #ff8c94;
+}
+.light .addon-file-row.has-error {
+  color: #a42232;
+}
+.addon-file-row.has-error::after {
+  content: '!';
+  margin-left: auto;
+  padding-right: 4px;
+  font-weight: 700;
+}
+.workspace-hide-left .studio-activity-rail {
+  display: flex;
+}
+body.workspace-hide-left .workspace-edge.edge-left {
+  left: 44px !important;
+}
+/* Sidebar restore buttons keep their own toolbar lanes, including when a sidebar
+   is collapsed. They never cover Explorer/Inspector headings or inputs. */
+.studio-workspace .studio-toolstrip {
+  padding-left: 42px;
+  padding-right: 78px;
+  overflow-x: auto;
+}
+.studio-workspace .workspace-edge.edge-left {
+  left: calc(var(--workspace-left, 250px) + 6px) !important;
+  top: 6px !important;
+}
+.studio-workspace .workspace-edge.edge-right {
+  right: calc(var(--workspace-right, 300px) + 6px) !important;
+  top: 6px !important;
+}
+.studio-workspace .workspace-edge.edge-top {
+  right: calc(var(--workspace-right, 300px) + 38px) !important;
+  top: 6px !important;
+}
+.studio-canvas-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.studio-canvas-workspace > .views {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.studio-tool-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 46px;
+  flex: 0 0 46px;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px 3px;
+  background: var(--panel);
+  border: 0;
+  border-right: 1px solid var(--line);
+}
+.studio-tool-rail > .section-title {
+  display: none;
+}
+.studio-tool-rail .studio-draw-tools {
+  flex-direction: column;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  gap: 5px;
+}
+.studio-tool-rail .studio-draw-tools > button,
+.studio-tool-rail > .studio-icon-action {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.studio-tool-rail > .studio-icon-action {
+  margin-top: 8px !important;
+}
+.studio-tool-labels .studio-tool-rail .studio-command-caption {
+  display: none;
+}
+.workspace-hide-library .studio-tool-rail {
+  display: none !important;
+}
+.studio-workspace .studio-toolstrip {
+  min-height: 37px;
+}
+.studio-command-menu details > button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.studio-tool-rail button[aria-pressed='true'] {
+  background: #82bd5820;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+#viewport.in-game-inline {
+  padding: 0 !important;
+  background: #14191b;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+.in-game-inline > .canvas-label,
+.in-game-inline > .viewport-resize-handle {
+  display: none;
+}
+.game-viewport-actions {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  z-index: 102;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.game-viewport-actions[hidden],
+#game-controls[hidden] {
+  display: none;
+}
+.game-viewport-actions button {
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+}
+.game-viewport-actions [aria-pressed='true'] {
+  border-color: var(--accent);
+}
+.in-game-inline > #game-controls {
+  top: 10px;
+  right: 10px;
+  max-width: calc(100% - 20px);
+  flex-wrap: wrap;
+  opacity: 1;
+}
+/* Preview commands stay compact even when labels are enabled elsewhere.
+   Localized titles and accessible names retain the command descriptions. */
+.studio-workspace #preview-quick-tools .studio-command-caption {
+  display: none;
+}
+.studio-workspace #preview-quick-tools .studio-icon-action {
+  width: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  flex-shrink: 0;
+}
+
+body > #game-controls {
+  position: fixed;
+  opacity: 1;
+  flex-wrap: wrap;
+}
+#viewport.in-game-inline > canvas {
+  flex: none;
+  max-width: none;
+  max-height: none;
+}
+
+.settings-maintenance-actions {
+  display: flex;
+  gap: 8px;
+}
+.settings-maintenance-actions button {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+}
+.settings-maintenance-actions svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.settings-maintenance-confirm {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.settings-maintenance-confirm button {
+  margin-right: 8px;
+}
+.studio-drawing-guide {
+  position: fixed;
+  z-index: 401;
+  pointer-events: none;
+  background: #60d9ee;
+  box-shadow: 0 0 0 1px #0006;
+}
+/* A group moved into a menu stays in the flow of the panel: ore.css places an open
+   .preview-tools-menu absolutely, which shrank the panel and covered the other items (UX-09). */
+.studio-menu-panel > details.preview-tools-menu[open] {
+  position: static;
+  box-shadow: none;
+}
+.studio-menu-panel > details.studio-menu-promoted {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+  background: transparent;
+}
+.studio-menu-panel > details.studio-menu-promoted > summary {
+  display: none;
+}
+.studio-menu-panel > details.studio-menu-promoted > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  min-height: 31px;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 3px;
+  background: transparent !important;
+  color: var(--text) !important;
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+}
+.studio-menu-panel > details.studio-menu-promoted > button:hover,
+.studio-menu-panel > details.studio-menu-promoted > button:focus-visible {
+  background: var(--surface) !important;
+  outline: 1px solid var(--accent);
+}
+.studio-menu-panel > details.studio-menu-promoted > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+}
+.studio-menu-shortcut {
+  margin-left: auto;
+  padding-left: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+#tabs .tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 6px;
+  border-radius: 3px;
+  color: var(--muted);
+  vertical-align: middle;
+  font-size: 14px;
+  line-height: 1;
+}
+#tabs .tab-close::before {
+  content: '×';
+}
+#tabs .tab-close:hover {
+  background: #ffffff24;
+  color: var(--text);
+}
+body.light #tabs .tab-close:hover {
+  background: #0000001a;
+}
+.studio-workspace .canvas-label {
+  font-size: 11px;
+}
+.studio-workspace footer,
+.studio-workspace #problem-count {
+  font-size: 11px;
+}
+/* UX-38: .field span (0,1,1) vencia .studio-command-caption (0,1,0) e mostrava a legenda de botões
+   de ícone dentro de campos. Esta regra (0,1,2) só passa a .field span; com os rótulos ligados,
+   .studio-tool-labels .studio-command-caption (0,2,0) continua vencendo. */
+:where(.field) button > span.studio-command-caption {
+  display: none;
+}

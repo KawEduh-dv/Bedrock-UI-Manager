@@ -1,0 +1,30 @@
+import {launchTestApp} from './launch-test-app.js';
+import fs from 'node:fs/promises';import path from 'node:path';import os from 'node:os';import assert from 'node:assert/strict';
+const temp=await fs.mkdtemp(path.join(os.tmpdir(),'manager-property-animation-'));
+const app=await launchTestApp({temp,env:{...process.env,STUDIO_TEST:'1'}});
+try{
+ const p=await app.firstWindow();await p.waitForFunction(()=>window.studioTest?.ready,null,{timeout:120000});await app.show();
+ await p.evaluate(()=>{const t=window.studioTest;t.settings.set('preload',false);t.settings.set('language','pt-BR');t.addDocument({name:'property-animation.json',text:JSON.stringify({namespace:'direct',main:{type:'panel',size:[320,180],controls:[{card:{type:'image',texture:'textures/ui/white',size:[100,60],alpha:.8}}]}})});t.selectItem(t.getScene().items.find(n=>n.runtimeName==='card'));});
+ const alphaButton=p.getByRole('button',{name:'Animar alpha',exact:true});
+ await alphaButton.click();
+ const state=await p.evaluate(()=>{const t=window.studioTest,a=t.animationTools;return {active:a.active,time:t.playback.time,size:a.tracks.size,name:a.track.name,points:a.track.model.points,native:t.getDocument().data.card_anim_alpha};});
+ assert.equal(state.active,true);assert.equal(state.time,1);assert.equal(state.size,1);assert.equal(state.name,'card_anim_alpha');assert.equal(state.native.from,.8);assert.equal(state.native.to,.8);
+ await p.evaluate(()=>window.studioTest.animationTools.scrub(.5));
+ const field=p.getByRole('spinbutton',{name:'Propriedade alpha',exact:true});await field.fill('.3');await field.press('Tab');
+ const before=await p.evaluate(()=>window.studioTest.getDocument().revision);
+ await p.getByRole('button',{name:'Animar alpha',exact:true}).click();
+ assert.deepEqual(await p.evaluate(()=>{const t=window.studioTest,a=t.animationTools;return {time:t.playback.time,size:a.tracks.size,selected:a.track.model.points.find(point=>a.selected.has(point.id))?.value,revision:t.getDocument().revision};}),{time:.5,size:1,selected:.3,revision:before});
+ await p.screenshot({path:'artifacts/v08-property-animation.png'});
+ await p.locator('#undo').click();assert.equal(await p.evaluate(()=>window.studioTest.getDocument().data.card_anim_alpha.to),.8);
+ await p.locator('#redo').click();
+ const saved=await p.evaluate(()=>window.studioTest.getDocument().text);
+ await p.evaluate(text=>{const t=window.studioTest;t.animationTools.close();t.addDocument({name:'reopened.json',text});const n=t.getScene().items.find(n=>n.runtimeName==='card');t.selectItem(n);t.animationTools.animateProperty(n,'alpha');},saved);
+ assert.equal(await p.evaluate(()=>window.studioTest.animationTools.tracks.size),1);
+ assert.equal(await p.evaluate(()=>window.studioTest.animationTools.track.model.points.some(point=>point.time===.5&&point.value===.3)),true);
+ await p.evaluate(()=>window.studioTest.animationTools.duplicateTrack());
+ await p.getByRole('button',{name:'Animar alpha',exact:true}).click();
+ const picker=p.getByRole('dialog',{name:'Escolher faixa de animação',exact:true});await picker.waitFor();
+ await picker.getByRole('button',{name:'card_anim_alpha',exact:true}).click();
+ assert.equal(await p.evaluate(()=>window.studioTest.animationTools.track.name),'card_anim_alpha');
+ console.log('PASS direct property icon: Design → animation channel, equal base values, Auto-key at playhead, reuse without mutation, Undo/Redo and reopen native keyframes.');
+}finally{await app.close();await fs.rm(temp,{recursive:true,force:true,maxRetries:5});}

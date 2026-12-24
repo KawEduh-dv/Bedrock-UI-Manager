@@ -1,0 +1,80 @@
+#game-fonts-warning {
+  align-self: center;
+  height: 20px;
+  padding: 0 8px;
+  margin: 0 8px;
+  border: 1px solid #a88b48;
+  border-radius: 2px;
+  background: #39352a;
+  color: #f1dfae;
+  font-size: 11px;
+  line-height: 18px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#game-fonts-warning:hover {
+  border-color: #e0bd63;
+}
+dialog.game-fonts-dialog {
+  width: min(520px, calc(100vw - 32px));
+  padding: 20px;
+}
+.game-fonts-dialog h2 {
+  margin-top: 0;
+}
+.game-fonts-dialog p {
+  line-height: 1.45;
+}
+.game-fonts-dialog ul {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.game-fonts-dialog li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.game-fonts-dialog li[data-state='missing'] span {
+  color: #e8c66e;
+}
+.game-fonts-dialog li[data-state='ok'] span {
+  color: var(--accent);
+}
+.game-fonts-status {
+  min-height: 18px;
+  margin: 8px 0;
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.game-fonts-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+dialog.third-party-notices {
+  width: min(760px, calc(100vw - 32px));
+  padding: 20px;
+}
+.third-party-notices h2 {
+  margin-top: 0;
+}
+.third-party-notices pre {
+  height: min(60vh, 520px);
+  overflow: auto;
+  padding: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font:
+    11px Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,14 @@
+import {requirePack,packPath,requireVanillaBase} from './environment.js';
+requirePack('OreUI_API_RP/ui/anvil_screen.json');
+const vanillaRoot=await requireVanillaBase();
+import {testResults} from './environment.js';
+// Diagnostic/test artifact only. Never writes the user's development pack.
+import fs from 'node:fs/promises';import path from 'node:path';import os from 'node:os';import {createHash} from 'node:crypto';import {Document,Registry,parseUI,chooseRoot} from '../src/model.js';import {layout} from '../src/layout.js';
+const source=packPath('OreUI_API_RP/ui/anvil_screen.json'),bytes=await fs.readFile(source),hash=createHash('sha256').update(bytes).digest('hex'),dir=path.join(vanillaRoot,'ui');
+await fs.mkdir(testResults+'backups',{recursive:true});const backup=path.resolve(testResults+'backups/anvil-user-'+hash.slice(0,12)+'.json');try{await fs.writeFile(backup,bytes,{flag:'wx'});}catch(e){if(e.code!=='EEXIST')throw e;}
+const refs=[];for(const f of await fs.readdir(dir))if(f.endsWith('.json')&&f!=='anvil_screen.json'){const d=parseUI(await fs.readFile(path.join(dir,f),'utf8')).data;if(d?.namespace)refs.push(d);}
+const doc=new Document({name:'anvil_screen.json',text:bytes.toString('utf8')}),original=doc.data,render=(data,w,h)=>{const r=new Registry();r.set([data,...refs]);return layout(data,chooseRoot(data,'anvil_screen.json',r),r,w,h);},base=render(original,480,270),node=base.items.find(n=>n.runtimeName==='plus'&&n.parent?.w===480&&n.value.anchor_from==='top_left');if(!node)throw Error('The known legacy screen-fixed panel was not found; no automatic repair attempted.');
+doc.editMany([{path:[...node.path,'anchor_from'],value:'center'},{path:[...node.path,'offset'],value:[node.x-node.parent.x-node.parent.w/2,node.y-node.parent.y-node.parent.h/2]}]);
+const destination=path.resolve('release/fidelity-test-0.7.11/ui/anvil_screen.json');await fs.mkdir(path.dirname(destination),{recursive:true});await fs.writeFile(destination,doc.text);
+const records=[];for(const [w,h]of [[480,270],[640,346.6667],[640,360]])for(const [kind,data]of [['original',original],['relative-variant',doc.data]])records.push({kind,viewport:[w,h],nodes:render(data,w,h).items.filter(n=>['plus_sign_icon','recipe_grid','arrow_icon','anvil_icon','title_label','text_edit_control','anvil_screen_inventory'].includes(n.runtimeName)).map(n=>({name:n.runtimeName,x:n.x,y:n.y,w:n.w,h:n.h,parent:n.parent?.runtimeName}))});
+await fs.writeFile(testResults+'critical/fidelity-user-0711.json',JSON.stringify({source,originalSHA256:hash,backup,variant:destination,referenceViewport:[480,270],note:'Legacy variant reanchors only the screen-fixed plus panel to the viewport center. Original authoring reference is assumed to be the Studio default 480x270. Original source unchanged.',records},null,2));console.log({backup,variant:destination,originalSHA256:hash});

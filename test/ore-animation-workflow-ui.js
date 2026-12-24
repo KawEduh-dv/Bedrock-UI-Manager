@@ -1,0 +1,32 @@
+import {launchTestApp} from './launch-test-app.js';
+import fs from 'node:fs/promises';import path from 'node:path';import os from 'node:os';import assert from 'node:assert/strict';
+const temp=await fs.mkdtemp(path.join(os.tmpdir(),'manager-ore-workflow-'));
+const app=await launchTestApp({temp,env:{...process.env,STUDIO_TEST:'1'}});
+try{
+ const p=await app.firstWindow();await p.waitForFunction(()=>window.studioTest?.ready,null,{timeout:120000});await app.show();
+ await p.evaluate(()=>{const t=window.studioTest;t.settings.set('preload',false);t.settings.set('language','pt-BR');t.addDocument({name:'ore-animation.json',text:JSON.stringify({namespace:'workflow',main:{type:'panel',size:[320,180],controls:[{card:{type:'image',texture:'textures/ui/white',size:[120,60],offset:[-30,0],color:[.4,.75,.25]}},{title:{type:'label',text:'Minha interface',size:[200,20],offset:[0,-65]}}]}})});t.selectItem(t.getScene().items.find(n=>n.runtimeName==='card'));t.animationTools.open();});
+ await p.getByRole('button',{name:'＋ Nova animação',exact:true}).click();
+ const dialog=p.getByRole('dialog',{name:'Nova animação',exact:true});
+ await p.waitForFunction(()=>getComputedStyle(document.querySelector('.animation-create-dialog')).opacity==='1');
+ assert.equal(await dialog.locator('details').evaluate(n=>n.open),false);
+ assert((await dialog.getByRole('combobox',{name:'Controle de destino',exact:true}).inputValue()).includes('card'));
+ await dialog.getByRole('combobox',{name:'Propriedade animada',exact:true}).selectOption('alpha');
+ assert.equal(await dialog.getByRole('textbox',{name:'Nome',exact:true,includeHidden:true}).inputValue(),'card_anim_alpha');
+ const box=await dialog.boundingBox();assert(box.x>=0&&box.y>=0&&box.x+box.width<=1536&&box.y+box.height<=960,JSON.stringify(box));
+ await p.screenshot({path:'artifacts/v08-r68-ore-animation-create.png'});
+ await dialog.getByRole('button',{name:'Criar e aplicar',exact:true}).click();
+ const state=await p.evaluate(()=>{const a=window.studioTest.animationTools;return {time:window.studioTest.playback.time,tab:a.inspectorTab,points:a.track.model.points,selected:[...a.selected]};});
+ assert.equal(state.time,1);assert.equal(state.tab,'control');assert.deepEqual([state.points[0].value,state.points[1].value],[0,1]);/* ANIM-26: opacidade sem preset nasce 0→1, não 1→1. */assert.deepEqual(state.selected,[state.points[1].id]);
+ assert.equal(await p.evaluate(()=>window.studioTest.animationTools.tracks.size),1,'unused opening draft should not clutter the new animation');
+ assert.equal(await p.locator('#animation-keyframe-inspector .control-properties').count(),1);
+ const alpha=p.getByRole('spinbutton',{name:'Propriedade alpha',exact:true});await alpha.fill('.4');await alpha.press('Tab');
+ const values=await p.evaluate(()=>{const t=window.studioTest,a=t.animationTools,native=t.getDocument().data.card_anim_alpha;a.scrub(0);const start=t.getScene().items.find(n=>n.runtimeName==='card').alpha;a.scrub(1);return {start,end:t.getScene().items.find(n=>n.runtimeName==='card').alpha,from:native.from,to:native.to};});
+ assert.deepEqual(values,{start:0,end:.4,from:0,to:.4});
+ await p.screenshot({path:'artifacts/v08-r68-ore-animation-workspace.png'});
+ await p.evaluate(()=>window.studioTest.settings.set('theme','light'));
+ await p.screenshot({path:'artifacts/v08-r68-ore-light.png'});
+ await p.locator('#undo').click();assert.equal(await p.evaluate(()=>window.studioTest.getDocument().data.card_anim_alpha.to),1);
+ await p.locator('#undo').click();assert.equal(await p.evaluate(()=>Object.hasOwn(window.studioTest.getDocument().data,'card_anim_alpha')),false);
+ await p.locator('#redo').click();await p.locator('#redo').click();assert.equal(await p.evaluate(()=>window.studioTest.getDocument().data.card_anim_alpha.to),.4);
+ console.log('PASS Ore animation flow: selected target → property → auto name → equal base keyframes → final playhead selection → visual Inspector; light/dark screenshots, Undo/Redo.');
+}finally{await app.close();await fs.rm(temp,{recursive:true,force:true,maxRetries:5});}

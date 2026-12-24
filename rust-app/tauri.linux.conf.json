@@ -1,0 +1,11 @@
+{
+  "bundle": {
+    "active": true,
+    "targets": ["deb"],
+    "icon": ["frontend/branding/icon-32.png", "frontend/branding/icon-128.png", "frontend/branding/icon-256.png"],
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../docs/distribution/": "documentos/"
+    }
+  }
+}

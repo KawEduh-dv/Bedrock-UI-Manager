@@ -1,0 +1,4 @@
+## Política humana mais recente de energia
+
+Usuário autorizou desligar quando restar menos de 9% de uso, mesmo com projeto incompleto. Monitor heartbeat desligar-pc-abaixo-de-9-de-uso-restante ativo a cada 5 minutos, usando menor saldo conhecido entre janela de 5h e semanal. Snapshot desta etapa: 44% restantes em ambas; nenhum desligamento iniciado. Limites são percentuais de uso da conta, não contagem exata de tokens. Ao limiar: salvar handoff, consultar novamente, desativar monitor, lançar scripts/shutdown-after-warning.ps1 oculto com observação recente. Aviso visível 60s com Cancelar; shutdown /s /t 0 sem /f. Dry-run e recusa no limiar 9 testados; aviso real e desligamento não executados. Cancelamento exige nova autorização. Nunca concluir/pausar a meta por desligamento; retomar deste ponto quando disponível. Esta instrução substitui a condição antiga de desligar só ao concluir tudo.
+

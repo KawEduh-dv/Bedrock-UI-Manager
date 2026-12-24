@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {rangeProgress} from '../src/range-progress.js';
+test('range paint handles decimal/negative ranges, clamps outliers and never changes native values',()=>{assert.equal(rangeProgress(.25,0,1),.25);assert.equal(rangeProgress(-25,-50,50),.25);assert.equal(rangeProgress(1600,30,1600),1);assert.equal(rangeProgress(4000,0,100),1);assert.equal(rangeProgress(-10,0,100),0);assert.equal(rangeProgress(3,10,10),0);assert.equal(rangeProgress(NaN,0,1),0);});

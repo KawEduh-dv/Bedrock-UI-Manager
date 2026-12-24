@@ -1,0 +1,25 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {Registry,attachNamespace,chooseRoot} from '../src/model.js';import {layout} from '../src/layout.js';import {Interactions} from '../src/interaction.js';import {controlValues} from '../src/reactive.js';
+test('a partial resource inherits its namespace and entry screen without changing its serialized source',()=>{
+ const base={namespace:'any',template:{type:'screen',size:[200,100]},'entry@any.template':{controls:[{body:{type:'panel',controls:[{title:{type:'label',text:'base'}}]}}]}},patch={'entry/body/title':{text:'custom',future_property:{kept:true}}},before=JSON.stringify(patch);attachNamespace(patch,base.namespace);const r=new Registry();r.set([patch,base]);const root=chooseRoot(patch,'arbitrary.json',r),scene=layout(patch,root,r,200,100);assert.equal(root,'entry@any.template');assert(scene.items.some(n=>n.value.text==='custom'));assert.equal(JSON.stringify(patch),before);const title=scene.items.find(n=>n.value.text==='custom');assert.equal(title.origins.text.data,patch);assert.deepEqual(title.origins.text.path,['entry/body/title','text']);
+});
+test('path overlays can insert declared controls in an inherited instance',()=>{
+ const base={namespace:'n',main:{type:'panel',controls:[{nested:{type:'panel',controls:[{old:{type:'label',text:'old'}}]}}]}},patch={namespace:'n','main/nested':{modifications:[{array_name:'controls',operation:'insert_back',value:{new:{type:'label',text:'new'}}}]}};const r=new Registry();r.set([JSON.parse(JSON.stringify(patch)),patch,base]);const scene=layout(base,'main',r,200,100);assert(scene.items.some(n=>n.value.text==='old'));assert.equal(scene.items.filter(n=>n.value.text==='new').length,1);assert.equal(base.main.controls[0].nested.controls.length,1);
+});
+test('declared toggle group indices remain exclusive when engine index variables are unavailable',()=>{
+ const i=new Interactions(),items=['one','two'].map((name,index)=>({key:name,runtimeName:name,raw:{},vars:{},value:{type:'toggle',toggle_name:'group',toggle_group_forced_index:'$index'+index}}));i.activate(items[0],items);i.activate(items[1],items);assert.equal(i.state('one').checked,false);assert.equal(i.state('two').checked,true);i.activate(items[1],items);assert.equal(i.state('two').checked,true);
+});
+test('warm cross-control bindings converge to the same scene as a cold evaluation after source changes',()=>{
+ const data={namespace:'n',main:{type:'panel',controls:[{a:{type:'label',text:'#message'}},{b:{type:'label',bindings:[{source_control_name:'a',source_property_name:'#text',target_property_name:'#text'}]}}]}},r=new Registry();r.set([data]);const initial=layout(data,'main',r,200,100,{}, {overrides:{'#message':'before'}}),options={overrides:{'#message':'after'}};const warm=layout(data,'main',r,200,100,{}, {...options,controlValues:controlValues(initial)}),cold=layout(data,'main',r,200,100,{},options);assert.deepEqual(warm.items.map(n=>n.value.text),cold.items.map(n=>n.value.text));
+});
+
+import {animationsActive,animationSnapshot,updatePaintAnimations} from '../src/animations.js';
+test('paint animations update alpha without invalidating layout or changing geometry',()=>{
+ const data={namespace:'paint',fade:{anim_type:'alpha',duration:1,from:0,to:1},main:{type:'panel',controls:[{image:{type:'image',size:[10,20],alpha:'@paint.fade'}}]}},r=new Registry();r.set([data]);const playback={enabled:true,time:.1,event:'screen.enter'},scene=layout(data,'main',r,100,100,{}, {playback}),image=scene.items.find(n=>n.name==='image'),before=animationSnapshot(scene,r,playback),bounds=[image.x,image.y,image.w,image.h];playback.time=.8;assert.deepEqual(animationSnapshot(scene,r,playback),before);assert(updatePaintAnimations(scene,r,playback));assert.equal(image.alpha,.8);assert.deepEqual([image.x,image.y,image.w,image.h],bounds);
+});
+test('animations in retained inactive button states do not keep the scene ticking',()=>{
+ const data={namespace:'paint',pulse:{anim_type:'alpha',duration:1,from:0,to:1,next:'@paint.pulse'},main:{type:'button',default_control:'normal',hover_control:'over',controls:[{normal:{type:'image'}},{over:{type:'image',alpha:'@paint.pulse'}}]}},r=new Registry(),interactions=new Interactions();r.set([data]);const playback={enabled:true,time:.1,event:'screen.enter'},scene=layout(data,'main',r,100,100,{}, {retainStates:true,interactions,playback});assert.equal(animationsActive(scene,r,playback),false);interactions.state(scene.items.find(n=>n.name==='main').key).hover=true;assert.equal(animationsActive(scene,r,playback),true);
+});
+test('an explicit property animation respects its declared play event',()=>{
+ const data={namespace:'paint',fade:{anim_type:'alpha',play_event:'scrollbar.released',duration:1,from:1,to:0,next:'@paint.fade'},main:{type:'image',alpha:'@paint.fade'}},r=new Registry();r.set([data]);const playback={enabled:true,time:.1,event:'button.menu_select'},scene=layout(data,'main',r,100,100,{}, {playback});assert.equal(animationsActive(scene,r,playback),false);assert.equal(scene.items[0].value.alpha,0);
+});

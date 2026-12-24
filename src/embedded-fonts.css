@@ -1,0 +1,16 @@
+/* Só entra no build com BEDROCK_UI_EMBED_FONTS=1, para uso pessoal. Veja src/fonts/README.md. */
+@font-face {
+  font-family: MinecraftTen;
+  src: url('./fonts/MinecraftTen.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: MinecraftSeven;
+  src: url('./fonts/Minecraft-Seven_v2.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: MinecraftFive;
+  src: url('./fonts/Minecraft-Fivev2.woff2') format('woff2');
+  font-display: swap;
+}

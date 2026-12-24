@@ -1,0 +1,250 @@
+/* Mobile is its own workspace mode: central editor + panel selector overlays. */
+#mobile-panel-selector,#mobile-panel-overlay,#mobile-menu-overlay,#mobile-json-editing{display:none}
+body.studio-workspace :is(button,input,select,textarea,dialog,.studio-menu-panel,.studio-home-card,.source-row,.sim-card,.learning-module,.node-row,.file,.toast,.workspace-edge,.workspace-separator){border-radius:0!important}
+body.studio-workspace button{box-sizing:border-box;vertical-align:middle}
+body.studio-workspace :is(button,.studio-command-menu>summary){display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+body.studio-workspace button>.studio-command-icon,body.studio-workspace button>svg{flex:0 0 auto;align-self:center}
+/* Text rows follow the reading edge. Icon rails and action buttons retain their centering. */
+body.studio-workspace :is(.studio-menu-panel,.mobile-menu-content,#issues) button,
+body.studio-workspace :is(.problem-row,.canvas-context) > button {
+  justify-content:flex-start;
+  text-align:start;
+}
+body.studio-workspace :is(.studio-menu-panel,.mobile-menu-content,#issues,.problem-row) {
+  text-align:start;
+}
+body.studio-workspace select {
+  text-align:start;
+  text-align-last:start;
+}
+@media(max-width:720px),(max-height:520px) and (pointer:coarse){
+ html,body{width:100%;height:100%;min-width:0;overflow:hidden;overscroll-behavior:none}
+ body{padding:0!important}
+ #app{height:100dvh!important;min-height:0!important;max-height:100dvh!important;overflow:hidden}
+ #app>header{height:46px;min-height:46px;flex:0 0 46px;box-sizing:border-box;padding:4px 8px;gap:7px;overflow:hidden}
+ #app>header .brand{width:30px;min-width:30px;max-width:30px;flex:0 0 30px;padding:0;letter-spacing:0}
+ #app>header .brand>div,#app>header .brand small,#app>header .commands,#app>header .studio-menubar{display:none!important}
+ #app>header .brand img{width:28px;height:28px;flex:0 0 28px}
+ #theme{width:38px;height:38px;min-width:38px;flex:0 0 38px;padding:4px!important}
+ #tabs{height:36px;min-height:36px;flex:0 0 36px;gap:2px;padding:0 5px;overflow-x:auto;scrollbar-width:none}
+ #tabs::-webkit-scrollbar{display:none}
+ #tabs>.tab{max-width:65vw;padding:7px 10px;white-space:nowrap}
+ main,body.studio-workspace main,main.workspace-managed{position:relative;display:block!important;flex:1;min-width:0;width:100%;height:auto;min-height:0;overflow:hidden;grid-template-columns:minmax(0,1fr)!important}
+ main>.left,main>.right,main>.work{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;resize:none!important;box-sizing:border-box}
+ main>.left,main>.right{display:none!important;overflow:hidden!important;padding:0!important}
+ main>.work{display:flex!important;overflow:hidden!important;padding:0 0 calc(48px + env(safe-area-inset-bottom))!important}
+ .studio-activity-rail,.workspace-edge,.workspace-separator{display:none!important}
+ .work>.toolbar{display:flex;position:relative;z-index:2;flex:0 0 auto;width:100%;min-height:42px!important;max-height:44px;padding:3px 5px!important;gap:3px!important;overflow-x:auto!important;overflow-y:hidden;flex-wrap:nowrap!important;scrollbar-width:none}
+ .work>.toolbar::-webkit-scrollbar{display:none}
+ .work>.toolbar>.segmented{position:sticky;left:0;z-index:3;display:flex;flex:0 0 auto;gap:1px;padding:2px;background:var(--panel)}
+ .work>.toolbar>.segmented button{min-width:42px;min-height:34px;padding:5px 8px!important;white-space:nowrap}
+ .work>.toolbar>button{min-width:36px;min-height:34px;padding:5px 7px!important;flex:0 0 auto;white-space:nowrap}
+ .work>.toolbar>.spacer,.work>.toolbar>label{display:none!important}
+ .work>.viewbar{display:none!important}
+ .work>#views,.work>.studio-canvas-workspace{display:flex!important;flex:1;min-width:0;min-height:0;overflow:hidden}
+ .studio-workspace .studio-canvas-workspace{flex-direction:column!important;min-width:0;min-height:0}
+ .studio-workspace .studio-tool-rail{display:flex!important;flex-direction:row!important;align-items:center;width:100%!important;height:42px;min-height:42px;max-height:42px;flex:0 0 42px!important;gap:4px;overflow-x:auto;overflow-y:hidden;padding:2px 5px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+ .studio-workspace .studio-tool-rail::-webkit-scrollbar{display:none}
+ .studio-workspace .studio-tool-rail>button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:36px;min-width:38px;min-height:36px;padding:4px}
+ .studio-workspace .studio-canvas-workspace>.views{display:flex!important;flex:1;min-width:0;min-height:0;overflow:hidden}
+ #views{display:flex!important;flex:1;min-width:0;min-height:0;overflow:hidden}
+ #views.split{flex-direction:column!important}
+ #views.split #viewport{flex:0 0 44%!important;min-height:0}
+ #views.split #editor{flex:1!important;min-height:0;border-left:0;border-top:1px solid var(--line)}
+ #viewport{position:relative;flex:1!important;min-width:0;min-height:0;padding:28px 6px 8px!important;overflow:auto!important;overscroll-behavior:contain;touch-action:pan-x pan-y;align-items:center!important;justify-content:center!important}
+ #viewport canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;touch-action:none}
+ .canvas-label{top:5px;left:7px;max-width:75%;font-size:9px;line-height:1.2;white-space:normal}
+ #editor{min-width:0;min-height:0;overflow:hidden}
+ .cm-editor{height:100%!important;min-height:0}
+ .work>.diagnostics{height:58px;min-height:38px;max-height:18dvh;flex:0 0 auto;resize:none;overflow:auto}
+ .diagnostics>.section-title{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:5px 8px;background:var(--panel);font-size:10px;line-height:1.2}
+ .diagnostics>.section-title>span:last-child{display:none}
+ #issues{max-height:calc(100% - 24px);overflow:auto;padding:0 7px 4px;font-size:10px}
+ #app>footer{display:none!important}
+ #mobile-panel-selector{position:fixed;z-index:140;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;min-height:calc(48px + env(safe-area-inset-bottom));padding:3px 4px calc(3px + env(safe-area-inset-bottom));box-sizing:border-box;background:var(--panel,#242425);border-top:1px solid var(--line,#171718)}
+ #mobile-panel-selector button{display:flex;min-width:0;min-height:42px;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 1px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:var(--muted,#aaa)!important;font-family:inherit;font-size:9px;font-weight:600;line-height:1.1;white-space:nowrap}
+ #mobile-panel-selector .mobile-nav-icon{font:16px/1 sans-serif;color:currentColor}
+ #mobile-panel-selector button[aria-pressed=true]{background:var(--ore-selected,#36553a)!important;color:var(--text,#fff)!important;box-shadow:inset 0 2px var(--ore-green-hover,#70b243)!important}
+ #mobile-panel-overlay,#mobile-menu-overlay{position:fixed;z-index:139;inset:0;display:none;align-items:flex-end;justify-content:center;background:#0009;padding:10px 8px calc(52px + env(safe-area-inset-bottom));box-sizing:border-box}
+ #mobile-panel-overlay[data-open=true],#mobile-menu-overlay[data-open=true]{display:flex}
+ .mobile-panel-sheet,.mobile-menu-sheet{display:flex;flex-direction:column;width:100%;max-height:min(82dvh,780px);min-height:0;overflow:hidden;padding:0;background:var(--panel,#242425);border:1px solid var(--line,#171718);box-shadow:0 5px #0007}
+ .mobile-panel-heading{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:46px;padding:5px 10px;background:var(--panel,#242425);border-bottom:1px solid var(--line,#171718)}
+ .mobile-panel-heading h2{min-width:0;margin:0;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+ .mobile-panel-heading button{min-height:36px;padding:5px 10px!important;flex:0 0 auto}
+ .mobile-panel-host,.mobile-menu-content{min-height:0;overflow:auto;overscroll-behavior:contain;padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+ .mobile-panel-content{display:flex!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;overflow:auto!important;resize:none!important;box-sizing:border-box}
+ .mobile-panel-content:is(.project,.hierarchy,.library,.right){flex-direction:column}
+ .mobile-panel-content .section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 5px;font-size:11px;line-height:1.25}
+ .mobile-panel-content :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;min-width:0;max-width:100%;font-size:14px}
+ .mobile-panel-content :is(button,summary,label,p,h1,h2,h3,.section-title,.node-row,.file,.hint,.property-editor-heading,.control-properties){min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:normal;line-height:1.3}
+ .mobile-panel-content :is(.node-row,.file){min-height:38px;padding:5px 3px}
+ .mobile-panel-content :is(.node-row small,.file small,.hint){font-size:10px}
+ .mobile-panel-content .tree-tools{display:flex;gap:4px;flex-wrap:wrap}
+ .mobile-panel-content .tree-tools button{min-width:38px;min-height:38px;padding:4px!important}
+ .mobile-panel-content #inspector{padding-bottom:8px}
+ .mobile-panel-content .section-title{font-size:11px}
+ #mobile-menu-overlay .mobile-actions-group{margin:12px 0 5px;color:var(--muted,#aaa);font-size:10px;font-weight:700;text-transform:uppercase}
+ #mobile-menu-overlay .mobile-actions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #mobile-menu-overlay .mobile-actions-grid button{display:flex;width:100%;min-width:0;min-height:42px;justify-content:flex-start;padding:7px!important;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:12px;line-height:1.25}
+ dialog{inset:auto 0 0!important;width:100%!important;max-width:100%!important;max-height:94dvh!important;margin:0!important;padding:10px!important;box-sizing:border-box;border-width:1px 0 0!important}
+ dialog::backdrop{background:#0009}
+ dialog :is(input,select,textarea,button){box-sizing:border-box;max-width:100%;min-width:0;min-height:40px;font-size:16px}
+ dialog label{min-width:0;overflow-wrap:anywhere}
+ .studio-menu-panel{max-width:calc(100vw - 16px);max-height:72dvh!important;overflow:auto}
+ .studio-workspace #workspace-home{overflow:auto}
+ .studio-workspace #workspace-home .studio-home-content{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:10px;min-width:0;width:100%;max-width:100%;padding:12px 10px;box-sizing:border-box}
+ .studio-workspace #workspace-home .studio-home-intro{grid-column:1/-1;min-width:0;margin:0;padding:4px 10px}
+ .studio-workspace #workspace-home .studio-home-intro h1{font-size:23px;line-height:1.25;overflow-wrap:normal}
+ .studio-workspace #workspace-home .studio-home-intro p{font-size:13px;line-height:1.4}
+ .studio-workspace #workspace-home .studio-home-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+ .studio-workspace #workspace-home .studio-home-recent{grid-column:1/-1;min-width:0}
+ .studio-workspace #workspace-home .studio-home-recent-tools{display:flex;flex-wrap:wrap;gap:5px}
+ .studio-workspace #workspace-home .studio-home-card{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .recipe-generator{width:100vw!important;max-width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:9px!important;border-width:0!important}
+ .recipe-generator-body{grid-template-columns:minmax(0,1fr)!important;gap:8px;overflow:auto;max-height:calc(100dvh - 100px)}
+ .recipe-generator-body>section:last-child{grid-column:auto}
+ .recipe-generator-items{max-height:24dvh}
+ #toast{left:50%!important;right:auto!important;top:auto!important;bottom:calc(52px + env(safe-area-inset-bottom))!important;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 20px);font-size:11px}
+}
+@media(max-width:380px){#mobile-panel-selector button{font-size:8px}.work>.toolbar>.segmented button{padding-inline:6px!important}#mobile-menu-overlay .mobile-actions-grid{grid-template-columns:1fr}.studio-workspace .studio-tool-rail>button{flex-basis:34px;width:34px;min-width:34px}}
+
+/* Android draws its system bars over the WebView. Keep actions clear of both bars. */
+#studio-mobile-header{display:none}
+@media(max-width:720px),(max-height:520px) and (pointer:coarse){
+ body.studio-android{
+   --android-top-inset:max(24px,env(safe-area-inset-top));
+   --android-bottom-inset:max(18px,env(safe-area-inset-bottom));
+   --android-action-height:52px;
+ }
+ body.studio-android #app{box-sizing:border-box;padding-top:var(--android-top-inset)}
+ body.studio-android #app>header{display:none!important}
+ body.studio-android #studio-mobile-header{
+   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;
+   box-sizing:border-box;min-height:var(--android-action-height);
+   flex:0 0 auto;padding:4px;background:var(--panel);
+ }
+ body.studio-android #studio-mobile-header>button{
+   min-width:0;min-height:44px;padding:4px;font-size:13px;overflow-wrap:anywhere;
+ }
+ body.studio-android #workspace-home{
+   inset:calc(var(--android-top-inset) + var(--android-action-height)) 0 calc(48px + var(--android-bottom-inset));
+   overflow-x:hidden;
+ }
+ body.studio-android #workspace-home :is(.studio-home-header,.studio-home-content,.studio-home-recent-search){min-width:0;max-width:100%}
+ body.studio-android .work>.diagnostics:not(.mobile-panel-content){display:none!important}
+ body.studio-android main>.work{padding-bottom:calc(48px + var(--android-bottom-inset))!important}
+ body.studio-android #mobile-panel-selector{
+   min-height:calc(48px + var(--android-bottom-inset));
+   padding-bottom:calc(3px + var(--android-bottom-inset));
+ }
+ body.studio-android :is(#mobile-panel-overlay,#mobile-menu-overlay){
+   padding-bottom:calc(52px + var(--android-bottom-inset));
+ }
+ body.studio-android dialog.vanilla-library-dialog{
+   inset:auto 0 var(--android-bottom-inset)!important;
+   width:100%!important;max-width:100%!important;
+   max-height:calc(100dvh - var(--android-top-inset) - var(--android-bottom-inset))!important;
+   padding-bottom:calc(10px + var(--android-bottom-inset))!important;
+ }
+ body.studio-android .vanilla-library-dialog .vanilla-library-icon{
+   min-height:44px;height:auto;white-space:normal;text-align:start;font-size:13px;
+ }
+ body.studio-android .vanilla-library-dialog .vanilla-library-toolbar{align-items:stretch}
+ body.studio-android .vanilla-library-dialog .vanilla-library-toolbar>.vanilla-library-action{
+   width:100%;min-width:0;justify-content:flex-start;
+ }
+ body.studio-android .vanilla-library-action span{min-width:0;overflow-wrap:anywhere}
+ body.studio-android .vanilla-library-footer{flex-wrap:wrap}
+ body.studio-android .vanilla-library-status{flex-basis:100%;font-size:12px}
+ body.studio-android .vanilla-library-nav [id$="-tab-1"],
+ body.studio-android .vanilla-library-nav [id$="-tab-3"],
+ body.studio-android .vanilla-library-content [id$="-panel-2"]>.vanilla-library-toolbar:first-of-type>button:nth-child(2){display:none!important}
+}
+
+@media (max-width:720px), (max-height:520px) and (pointer:coarse) {
+ body.studio-android dialog.texture-editor-mobile {
+   inset:var(--android-top-inset,24px) 0 var(--android-bottom-inset,18px)!important;
+   width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;
+   max-width:100%!important;padding:0!important;overflow:hidden;
+ }
+ .texture-editor-mobile > header {
+   padding:4px 8px!important;gap:6px;min-height:48px;
+ }
+ .texture-editor-mobile > header > h2 {
+   display:block!important;flex:1 1 auto;min-width:0;margin:0;font-size:14px;overflow-wrap:anywhere;
+ }
+ .texture-editor-mobile > header > .dialog-maximize { display:none!important; }
+ .texture-editor-mobile .texture-editor-body {
+   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+   padding:0;gap:0;position:relative;
+ }
+ .texture-editor-mobile .texture-editor-tools {
+   grid-row:2;flex-direction:row;justify-content:flex-start;gap:5px;border-right:0;
+   border-top:1px solid var(--line);padding:4px 6px;overflow:auto hidden;
+ }
+ .texture-editor-mobile .texture-editor-tools > hr { display:none; }
+ .texture-editor-mobile .texture-editor-viewport { grid-row:1;grid-column:1;min-width:0; }
+ .texture-editor-mobile .texture-editor-inspector { display:none; }
+ .texture-editor-mobile.texture-options-open .texture-editor-inspector {
+   display:flex;grid-row:1;grid-column:1;z-index:1;
+   overflow:auto;min-height:0;background:var(--panel,#242425);border:0;
+ }
+ .texture-editor-mobile .mobile-texture-drafts {
+   display:flex;align-items:center;flex-wrap:wrap;gap:5px;
+ }
+ .texture-editor-mobile .mobile-texture-drafts > select { flex:1 1 100%; }
+ .texture-editor-mobile > footer {
+   display:grid;grid-template-columns:auto minmax(60px,.5fr) minmax(0,1fr);
+   align-items:center;gap:5px;padding:4px 8px 7px!important;
+ }
+ .texture-editor-mobile > footer > output {
+   grid-column:1/-1;min-height:16px;margin:0;overflow-wrap:anywhere;line-height:1.2;font-size:11px;
+ }
+ .texture-editor-mobile :is(header,footer,.texture-editor-tools) button:not(.dialog-maximize) {
+   width:auto!important;min-width:42px;min-height:42px;line-height:1.15;
+ }
+ .texture-editor-mobile > footer .texture-mobile-apply {
+   gap:4px;background:var(--ore-primary,#376c30);color:#fff;
+ }
+ .texture-editor-mobile > footer .texture-mobile-apply:disabled {opacity:.55;}
+ .mobile-panel-content .texture-image-actions {gap:6px;}
+ .mobile-panel-content .texture-image-actions > button {min-width:42px;min-height:42px;}
+ .mobile-panel-content .texture-image-actions > .texture-import-action {gap:5px;padding-inline:8px!important;}
+ body.studio-android.studio-mobile-keyboard dialog.texture-editor-mobile {
+   inset:var(--mobile-visible-top,0px) 0 auto!important;
+   height:var(--mobile-visible-height,100dvh)!important;
+ }
+ body.studio-mobile-keyboard #app {
+   position:fixed;inset:var(--mobile-visible-top,0px) 0 auto;
+   height:var(--mobile-visible-height,100dvh)!important;
+   max-height:var(--mobile-visible-height,100dvh)!important;
+ }
+ body.studio-mobile-keyboard #mobile-panel-selector {display:none}
+ body.studio-mobile-keyboard main>.work {padding-bottom:0!important}
+ body.studio-mobile-keyboard :is(#mobile-panel-overlay,#mobile-menu-overlay) {
+   inset:var(--mobile-visible-top,0px) 0 auto;
+   height:var(--mobile-visible-height,100dvh);
+   padding:var(--android-top-inset,8px) 8px 4px;
+ }
+ body.studio-mobile-keyboard :is(.mobile-panel-sheet,.mobile-menu-sheet) {max-height:100%}
+ body.studio-mobile-keyboard dialog:modal {
+   inset:var(--mobile-visible-top,0px) 0 auto!important;
+   max-height:var(--mobile-visible-height,100dvh)!important;
+   overflow:auto;
+ }
+ body.studio-mobile-json-editing #app > :is(header,#studio-mobile-header,#tabs),
+ body.studio-mobile-json-editing .work > :is(.toolbar,.diagnostics),
+ body.studio-mobile-json-editing .studio-canvas-workspace > .studio-tool-rail,
+ body.studio-mobile-json-editing #views > #viewport {display:none!important}
+ body.studio-mobile-json-editing #views > #editor {
+   display:block!important;flex:1 1 auto!important;
+   width:100%!important;height:auto!important;min-height:0!important;
+   border:0;
+ }
+ body.studio-mobile-json-editing #mobile-json-editing:not([hidden]) {
+   display:flex;align-items:center;justify-content:space-between;gap:8px;
+   min-height:44px;flex:0 0 auto;padding:3px 8px;
+   background:var(--panel,#242425);border-bottom:1px solid var(--line,#171718);
+ }
+ #mobile-json-editing button {min-height:38px;padding:5px 10px!important}
+}

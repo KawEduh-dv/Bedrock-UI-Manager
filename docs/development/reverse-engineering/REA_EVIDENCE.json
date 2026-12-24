@@ -1,0 +1,228 @@
+{
+  "scope": "REA static PE resource evidence only; not rendering equivalence",
+  "reaEvidence": [
+    {
+      "evidence_id": "ev_3d010f21927c1f3875ef836a0260217f752511db35048792304e21ddae47bd19",
+      "subject": {
+        "name": "cohtml.WindowsDesktop.dll",
+        "digest": {
+          "sha256": "9ad9a26235c016e55fe68800cb3d00843a83840f9683cc478a2a6079d59b4669"
+        },
+        "local_path": "C:/Program Files/WindowsApps/Microsoft.MinecraftUWP_1.26.5203.0_x64__8wekyb3d8bbwe/cohtml.WindowsDesktop.dll",
+        "format": "pe",
+        "architecture": "x86_64"
+      },
+      "provider": {
+        "id": "rea-pe-resources",
+        "name": "REA PE resource parser",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.analysis",
+      "operation": "inspect_pe_resources",
+      "parameters": {
+        "path": "C:/Program Files/WindowsApps/Microsoft.MinecraftUWP_1.26.5203.0_x64__8wekyb3d8bbwe/cohtml.WindowsDesktop.dll",
+        "max_file_bytes": 10000000,
+        "max_entries": 16384
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "artifact": {
+          "path": "C:/Program Files/WindowsApps/Microsoft.MinecraftUWP_1.26.5203.0_x64__8wekyb3d8bbwe/cohtml.WindowsDesktop.dll",
+          "sha256": "9ad9a26235c016e55fe68800cb3d00843a83840f9683cc478a2a6079d59b4669",
+          "bytes": 7514576
+        },
+        "format": "pe32-plus",
+        "machine": 34404,
+        "directory": {
+          "rva": 7536640,
+          "location": {
+            "offset": 7482368,
+            "bytes": 1576
+          },
+          "data_directory_location": {
+            "offset": 440,
+            "bytes": 8
+          }
+        },
+        "directories": [
+          {
+            "location": {
+              "offset": 7482368,
+              "bytes": 32
+            },
+            "characteristics": 0,
+            "timestamp": 0,
+            "major_version": 0,
+            "minor_version": 0,
+            "named_entries": 0,
+            "id_entries": 2
+          },
+          {
+            "location": {
+              "offset": 7482400,
+              "bytes": 24
+            },
+            "characteristics": 0,
+            "timestamp": 0,
+            "major_version": 0,
+            "minor_version": 0,
+            "named_entries": 0,
+            "id_entries": 1
+          },
+          {
+            "location": {
+              "offset": 7482448,
+              "bytes": 24
+            },
+            "characteristics": 0,
+            "timestamp": 0,
+            "major_version": 0,
+            "minor_version": 0,
+            "named_entries": 0,
+            "id_entries": 1
+          },
+          {
+            "location": {
+              "offset": 7482424,
+              "bytes": 24
+            },
+            "characteristics": 0,
+            "timestamp": 0,
+            "major_version": 0,
+            "minor_version": 0,
+            "named_entries": 0,
+            "id_entries": 1
+          },
+          {
+            "location": {
+              "offset": 7482472,
+              "bytes": 24
+            },
+            "characteristics": 0,
+            "timestamp": 0,
+            "major_version": 0,
+            "minor_version": 0,
+            "named_entries": 0,
+            "id_entries": 1
+          }
+        ],
+        "resources": [
+          {
+            "index": 0,
+            "type": {
+              "kind": "id",
+              "id": 16
+            },
+            "name": {
+              "kind": "id",
+              "id": 1
+            },
+            "language": {
+              "kind": "id",
+              "id": 1026
+            },
+            "entry_locations": [
+              {
+                "offset": 7482384,
+                "bytes": 8
+              },
+              {
+                "offset": 7482416,
+                "bytes": 8
+              },
+              {
+                "offset": 7482464,
+                "bytes": 8
+              }
+            ],
+            "data_entry_location": {
+              "offset": 7482496,
+              "bytes": 16
+            },
+            "code_page": 0,
+            "reserved": 0,
+            "payload": {
+              "rva": 7536800,
+              "location": {
+                "offset": 7482528,
+                "bytes": 1032
+              },
+              "sha256": "44550e2b00a89542fa25cc8332862ea836969f7b30dc7c5d3863c8a53600d169"
+            }
+          },
+          {
+            "index": 1,
+            "type": {
+              "kind": "id",
+              "id": 24
+            },
+            "name": {
+              "kind": "id",
+              "id": 2
+            },
+            "language": {
+              "kind": "id",
+              "id": 1033
+            },
+            "entry_locations": [
+              {
+                "offset": 7482392,
+                "bytes": 8
+              },
+              {
+                "offset": 7482440,
+                "bytes": 8
+              },
+              {
+                "offset": 7482488,
+                "bytes": 8
+              }
+            ],
+            "data_entry_location": {
+              "offset": 7482512,
+              "bytes": 16
+            },
+            "code_page": 0,
+            "reserved": 0,
+            "payload": {
+              "rva": 7537832,
+              "location": {
+                "offset": 7483560,
+                "bytes": 381
+              },
+              "sha256": "4bb79dcea0a901f7d9eac5aa05728ae92acb42e0cb22e5dd14134f4421a3d8df"
+            }
+          }
+        ],
+        "icon_groups": [],
+        "coverage": {
+          "status": "complete",
+          "examined_entries": 6,
+          "resources": 2
+        },
+        "limitations": [
+          "Static PE32/PE32+ type/name/language resource inventory; payloads other than RT_GROUP_ICON remain opaque.",
+          "Icon candidates are resource-table relationships. Language fallback, image decoding and actual shell/window loading are not observed.",
+          "Exact shared byte ranges are retained; non-identical overlapping resource structures or payloads are rejected."
+        ]
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "Static PE32/PE32+ type/name/language resource inventory; payloads other than RT_GROUP_ICON remain opaque.",
+        "Icon candidates are resource-table relationships. Language fallback, image decoding and actual shell/window loading are not observed.",
+        "Exact shared byte ranges are retained; non-identical overlapping resource structures or payloads are rejected."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "C:/Program Files/WindowsApps/Microsoft.MinecraftUWP_1.26.5203.0_x64__8wekyb3d8bbwe/cohtml.WindowsDesktop.dll"
+        }
+      ],
+      "evidence_links": []
+    }
+  ]
+}

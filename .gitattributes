@@ -1,0 +1,31 @@
+# O repositório guarda texto com LF, em qualquer sistema. Sem esta regra, cada máquina decidia pelo
+# core.autocrlf dela e arquivos como src/app.js chegavam a misturar os dois finais de linha.
+* text=auto eol=lf
+
+# O cmd e o PowerShell do Windows esperam CRLF nos próprios scripts.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.tga binary
+*.webp binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.ogg binary
+*.wav binary
+*.fsb binary
+*.zip binary
+*.mcpack binary
+*.mcaddon binary
+*.rar binary
+*.exe binary
+# Verified upstream snapshots must retain their original bytes, including CRLF.
+rust-app/frontend-base/** -text -diff -whitespace
+rust-app/minecraft-api-types/*.d.ts -text -whitespace

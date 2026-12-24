@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {labelValue} from '../src/label-value.js';import {Document,Registry} from '../src/model.js';import {layout} from '../src/layout.js';import {refreshTextScene} from '../src/text-scene-update.js';
+import {evaluate} from '../src/expression.js';import {sectionTextRuns} from '../src/text.js';
+
+test('text prefixes and section color codes preserve digit strings; section zero consumes only its color pair',()=>{
+ for(const [expression,text,visible,color]of [["('sz' + '01')",'sz01','sz01',null],["('s' + '00')",'s00','s00',null],["('§e' + '00')",'§e00','00','#ffff55'],["('§0' + '0')",'§00','0','#000000'],["('§0' + '00')",'§000','00','#000000']]){const value=evaluate(expression,{});assert.equal(value,text);assert.equal(labelValue(value,true),text);const runs=sectionTextRuns(labelValue(value,true));assert.equal(runs.map(r=>r.text).join(''),visible);assert.equal(runs[0].color,color);}assert.equal(labelValue('00',true),'0');
+});
+test('numeric binding label display removes leading zeros without changing literal labels or file paths',()=>{
+ for(const [text,expected]of [['01','1'],['06','6'],['000','0'],['0012','12'],['0.5','0.5'],['Time: 06:00','Time: 06:00'],['01 item','01 item'],['textures/minute01','textures/minute01']]){assert.equal(labelValue(text,true),expected);assert.equal(labelValue(text,false),text);}
+});
+test('full and incremental label resolution agree and keep shared numeric text intact for texture bindings',()=>{
+ const data={namespace:'leading_zero',main:{type:'panel',size:[200,100],controls:[{literal:{type:'label',text:'01',size:[50,20]}},{direct:{type:'label',text:'#message',size:[50,20]}},{mapped:{type:'label',size:[50,20],bindings:[{binding_type:'view',source_property_name:'#message',target_property_name:'#text'}]}}]}},doc=new Document({text:JSON.stringify(data)}),registry=new Registry([data]),opts=overrides=>({overrides,translate:s=>s,retainStates:true}),scene=layout(data,'main',registry,200,100,{},opts({'#message':'01'}));
+ assert.equal(scene.items.find(n=>n.runtimeName==='literal').value.text,'01');for(const name of ['direct','mapped'])assert.equal(scene.items.find(n=>n.runtimeName===name).value.text,'1');assert.equal(scene.items.find(n=>n.runtimeName==='mapped').vars['#text'],'01');const next=refreshTextScene(scene,{'#message':'006'},opts({'#message':'006'}));assert(next);const full=layout(data,'main',registry,200,100,{},opts({'#message':'006'}));assert.deepEqual(next.items.map(n=>n.value.text),full.items.map(n=>n.value.text));assert.equal(next.items.find(n=>n.runtimeName==='direct').value.text,'6');assert.equal(doc.data.main.controls[0].literal.text,'01');
+});

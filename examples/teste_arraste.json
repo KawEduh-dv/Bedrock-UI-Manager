@@ -1,0 +1,33 @@
+{"namespace":"teste_arraste","main":{"type":"panel","size":[480,270],"controls":[{"action":{
+          "type": "button",
+          "size": [
+            149,
+            28
+          ],
+          "offset": [
+            25,
+            17
+          ],
+          "controls": [
+            {
+              "visual": {
+                "type": "image",
+                "texture": "textures/ui/button_borderless_light",
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            },
+            {
+              "caption": {
+                "type": "label",
+                "text": "Meu botão",
+                "size": [
+                  "100%",
+                  "100%"
+                ]
+              }
+            }
+          ]
+        }}]}}

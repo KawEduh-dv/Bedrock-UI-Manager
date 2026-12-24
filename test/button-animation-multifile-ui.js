@@ -1,0 +1,24 @@
+import {launchTestApp} from './launch-test-app.js';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+const temp=await fs.mkdtemp(path.join(os.tmpdir(),'studio-action-multifile-'));
+const app=await launchTestApp({temp,env:{...process.env,STUDIO_TEST:'1'}});
+try{
+ const p=await app.firstWindow(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.waitForFunction(()=>window.studioTest?.ready,null,{timeout:120000});
+ await app.app.evaluate(({BrowserWindow})=>{const w=BrowserWindow.getAllWindows()[0];w.show();w.webContents.setBackgroundThrottling(false);});
+ await p.evaluate(()=>{const t=window.studioTest;t.addDocument({name:'shared-actions.json',text:JSON.stringify({namespace:'shared_actions',motion:{anim_type:'offset',duration:1,from:[0,0],to:[80,0],play_event:'button.library_original'},fade:{anim_type:'alpha',duration:.2,from:0,to:1}})});t.addDocument({name:'screen-actions.json',text:JSON.stringify({namespace:'screen_pack',main:{type:'panel',size:[320,180],controls:[{trigger:{type:'button',size:[70,24],offset:[-80,-30]}},{target:{type:'panel',size:[100,60],offset:[0,0]}}]}})});t.selectItem(t.getScene().items.find(n=>n.runtimeName==='trigger'));});
+ const libraryBefore=await p.evaluate(()=>{const d=window.studioTest.registry.documents.find(d=>d.namespace==='shared_actions');return JSON.stringify(d);}),screenBefore=await p.evaluate(()=>window.studioTest.getDocument().text);
+ await p.locator('.live-actions-inspector>summary').click();await p.getByRole('button',{name:'Configurar novas ações e bindings',exact:true}).click();const dialog=p.getByRole('dialog',{name:'Interações e ações',exact:true});
+ const target=await p.evaluate(()=>window.studioTest.getScene().items.find(n=>n.runtimeName==='target').key);await dialog.getByRole('combobox',{name:'Controle de destino da ação',exact:true}).selectOption(target);await dialog.getByRole('combobox',{name:'Animação da ação',exact:true}).selectOption('shared_actions.motion');await dialog.getByRole('button',{name:'Preparar ação de animação',exact:true}).click();assert.equal(await p.evaluate(()=>window.studioTest.getDocument().text),screenBefore);await dialog.getByRole('button',{name:'Aplicar ações',exact:true}).click();
+ const applied=await p.evaluate(()=>{const d=window.studioTest.getDocument();return{text:d.text,data:structuredClone(d.data)};});assert.equal(applied.data.shared_actions,undefined);assert.equal(applied.data.motion,undefined);const generated=applied.data.button_action_trigger;assert(generated);assert.match(generated.play_event,/^button\.screen_pack\./);assert.equal(applied.data.main.controls[0].trigger.$pressed_button_name,generated.play_event);assert.deepEqual(applied.data.main.controls[1].target.anims,['@screen_pack.button_action_trigger']);assert.deepEqual(applied.data.main.controls[1].target.offset,[0,0]);assert.equal(await p.evaluate(()=>JSON.stringify(window.studioTest.registry.documents.find(d=>d.namespace==='shared_actions'))),libraryBefore);
+ await p.locator('#undo').click();assert.equal(await p.evaluate(()=>window.studioTest.getDocument().text),screenBefore);await p.locator('#redo').click();assert.equal(await p.evaluate(()=>window.studioTest.getDocument().text),applied.text);
+ const output=path.join(temp,'screen-actions.json');await app.app.evaluate(({dialog},file)=>{dialog.showSaveDialog=async()=>({canceled:false,filePath:file});},output);await p.evaluate(()=>window.studioTest.save());assert.deepEqual(JSON.parse(await fs.readFile(output,'utf8')),applied.data);await p.evaluate(async file=>{const t=window.studioTest;await t.prepareOpen(async()=>t.addDocument(await window.studio.read(file)));},output);assert.deepEqual(await p.evaluate(()=>window.studioTest.getDocument().data.main.controls[1].target.anims),['@screen_pack.button_action_trigger']);
+ await p.evaluate(()=>{document.getElementById('interact').checked=true;window.studioTest.draw();});const point=await p.evaluate(()=>{const t=window.studioTest,n=t.getScene().items.find(n=>n.runtimeName==='trigger');return t.getPreview().coordinates().toClient({x:n.x+n.w/2,y:n.y+n.h/2});});await p.mouse.click(point.x,point.y);await p.waitForFunction(event=>window.studioTest.playback.event===event,generated.play_event);assert.equal(await p.evaluate(()=>window.studioTest.getDocument().text),applied.text);assert.deepEqual(errors,[]);
+ console.log('PASS cross-file action: chose shared_actions.motion for screen_pack controls, cloned animation into the screen JSON, left library source untouched, Undo/Redo and save/reopen passed, preview event fired. Minecraft execution is not claimed.');
+}catch(error){const p=await app.firstWindow();console.log(await p.locator('#toast').innerText().catch(()=>''));throw error;}finally{await app.close();await fs.rm(temp,{recursive:true,force:true,maxRetries:5});}
+
+

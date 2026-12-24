@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {paintOutside} from '../src/paint-culling.js';
+const node=(type,extra={})=>({x:250,y:30,w:40,h:20,value:{type},...extra});
+test('paint culling respects canvas/clip rectangles without assuming custom renderer bounds',()=>{assert(paintOutside(node('image'),200,100));assert(paintOutside(node('label'),200,100));assert.equal(paintOutside(node('custom'),200,100),false);assert.equal(paintOutside(node('image',{x:190}),200,100),false);assert(paintOutside(node('custom',{clip:{x:0,y:0,w:0,h:10}}),200,100));assert(paintOutside(node('image',{x:10,clip:{x:210,y:0,w:40,h:10}}),200,100));});
+test('transformed image entering viewport cannot be culled using its untransformed node',()=>{const n=node('image',{x:205,y:20,w:10,h:30,value:{type:'image',_editorRotation:90}});assert.equal(paintOutside(n,200,100),false);assert(paintOutside({...n,x:300},200,100));});

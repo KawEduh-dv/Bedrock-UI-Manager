@@ -1,0 +1,11 @@
+Bedrock UI Manager
+Copyright (c) 2026 KawEduh-dv. Todos os direitos reservados.
+
+Este repositório não concede licença de uso, cópia, modificação ou distribuição do código, salvo
+autorização do autor.
+
+Os componentes de terceiros mantêm as próprias licenças. A lista e os textos completos ficam em
+licenses/THIRD_PARTY_NOTICES.txt, dentro do aplicativo, gerado por pnpm build.
+
+Este não é um produto oficial do Minecraft. Não é aprovado nem associado à Mojang ou à Microsoft.
+Minecraft é marca da Mojang AB. O aplicativo não inclui fontes, texturas, sons nem outros arquivos do jogo.

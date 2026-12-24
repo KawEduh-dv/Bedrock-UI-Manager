@@ -1,0 +1,630 @@
+.texture-editor {
+  width: min(1200px, 96vw) !important;
+  height: min(800px, 92vh);
+  max-width: 96vw;
+  max-height: 92vh;
+  padding: 0 !important;
+  overflow: hidden;
+  min-width: 320px !important;
+  color: var(--text);
+  background: var(--panel);
+}
+.texture-editor[open] {
+  display: flex;
+  flex-direction: column;
+}
+.texture-editor > header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 46px 12px 14px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.texture-editor > header > h2 {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 10px 0 0;
+}
+.texture-editor > header select {
+  min-width: 90px;
+  max-width: 270px;
+  flex: 1;
+}
+.texture-editor button:not(.texture-editor-layer button),
+.texture-editor-confirm button,
+.texture-editor-dimensions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  width: 34px;
+  height: 34px;
+  padding: 6px !important;
+  flex-shrink: 0;
+}
+.texture-editor svg,
+.texture-editor-confirm svg,
+.texture-editor-dimensions svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.texture-editor .dialog-maximize {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 5px !important;
+  top: 14px;
+  right: 10px;
+}
+.texture-editor-body {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 240px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.texture-editor-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 4px;
+  border-right: 1px solid var(--line);
+  overflow: auto;
+}
+.texture-editor-tools > hr {
+  width: 24px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 4px;
+}
+.texture-editor-tools > [aria-pressed='true'],
+.texture-editor-layer [aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, var(--panel));
+  outline: 1px solid var(--accent);
+}
+.texture-editor-tools input[type='color'] {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.texture-editor-viewport {
+  overflow: auto;
+  background: var(--bg);
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px;
+  overscroll-behavior: contain;
+  touch-action: none;
+}
+.texture-editor-viewport:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -2px;
+}
+.texture-editor-surface {
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px var(--line);
+  background: repeating-conic-gradient(#707477 0 25%, #919699 0 50%) 0/16px 16px;
+  cursor: crosshair;
+}
+.texture-editor-surface > canvas {
+  display: block;
+  max-width: none;
+  image-rendering: pixelated;
+}
+.texture-editor-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.texture-editor-overlay.pixel-grid {
+  background-image:
+    linear-gradient(to right, #0003 1px, transparent 1px),
+    linear-gradient(to bottom, #0003 1px, transparent 1px);
+}
+.texture-nine-guide {
+  position: absolute;
+  background: #f8cb4d;
+  box-shadow: 0 0 0 1px #0008;
+  z-index: 2;
+}
+.texture-nine-guide.vertical {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.texture-nine-guide.horizontal {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+.texture-editor-inspector {
+  overflow: auto;
+  border-left: 1px solid var(--line);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.texture-editor-layer-actions {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.texture-editor-layer-actions > h3 {
+  font-size: 12px;
+  flex: 1 1 100%;
+  margin: 0 0 3px;
+}
+.texture-editor-layer-actions button {
+  min-width: 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+.texture-editor-layers {
+  display: grid;
+  gap: 5px;
+  max-height: 190px;
+  overflow: auto;
+}
+.texture-editor-layer {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+}
+.texture-editor-layer button {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  padding: 6px;
+}
+.texture-editor-layer input {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.texture-editor-field {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 70px;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  margin: 0 !important;
+}
+.texture-editor-field > input {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+.texture-editor-inspector > input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.texture-editor-nine {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.texture-editor-nine summary {
+  cursor: pointer;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.texture-editor-nine > label:not(.texture-editor-field) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+.texture-editor-nine > .texture-editor-field {
+  margin: 6px 0 !important;
+}
+.texture-editor-nine-previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  background: repeating-conic-gradient(#707477 0 25%, #919699 0 50%) 0/12px 12px;
+  overflow: auto;
+}
+.texture-editor-nine-previews[hidden] {
+  display: none;
+}
+.texture-editor-nine-previews > canvas {
+  display: block;
+  image-rendering: pixelated;
+  max-width: 100%;
+  object-fit: contain;
+}
+.texture-editor > footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.texture-editor > footer > label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+.texture-editor > footer input[type='range'] {
+  width: 90px !important;
+  min-width: 60px;
+}
+.texture-editor > footer output {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  color: var(--muted);
+}
+.texture-editor-dimensions,
+.texture-editor-confirm {
+  width: min(400px, 90vw);
+  padding: 20px;
+}
+.texture-editor-dimensions > label {
+  margin: 12px 0 !important;
+}
+.texture-editor-confirm p {
+  font-size: 12px;
+}
+.texture-editor-confirm button,
+.texture-editor-dimensions button {
+  margin: 5px;
+}
+.dialog-maximize svg {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 760px) {
+  .texture-editor-body {
+    grid-template-columns: 42px minmax(0, 1fr) 180px;
+  }
+  .texture-editor > header h2 {
+    display: none;
+  }
+  .texture-editor-inspector {
+    padding: 7px;
+  }
+  .texture-editor > footer {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .texture-editor > footer output {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
+@media (max-width: 520px) {
+  .texture-editor-body {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .texture-editor-inspector {
+    max-height: 180px;
+    grid-column: 1/-1;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .texture-editor > header {
+    padding-left: 8px;
+    gap: 4px;
+  }
+}
+
+.texture-editor-inspector > * {
+  flex-shrink: 0;
+}
+.texture-editor-layers {
+  min-height: 36px;
+}
+.texture-editor-layer {
+  min-height: 30px;
+}
+
+.texture-editor > footer > input[aria-label] {
+  width: 220px;
+  min-width: 100px;
+  max-width: 30%;
+  font-size: 11px;
+  margin: 0;
+}
+.nine-slice-viewer {
+  width: min(850px, 94vw);
+  height: min(650px, 90vh);
+  padding: 12px;
+  overflow: hidden;
+}
+.nine-slice-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nine-slice-viewer > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nine-slice-viewer h2 {
+  font:
+    600 16px Segoe UI,
+    sans-serif;
+  margin: 0;
+}
+.nine-slice-viewer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  padding: 5px;
+}
+.nine-slice-viewer svg {
+  width: 18px;
+  height: 18px;
+}
+.nine-view-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+.nine-view-controls label {
+  font-size: 11px;
+}
+.nine-view-controls input {
+  display: block;
+  width: 85px;
+}
+.nine-view-stage {
+  flex: 1;
+  min-height: 100px;
+  overflow: auto;
+  padding: 28px;
+  background: repeating-conic-gradient(#707477 0 25%, #919699 0 50%) 0/16px 16px;
+}
+.nine-view-frame {
+  position: relative;
+  outline: 1px solid var(--accent);
+}
+.nine-view-frame canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+.nine-resize-handle {
+  position: absolute;
+  touch-action: none;
+  background: var(--panel);
+  border-color: var(--accent);
+}
+.nine-resize-handle.x {
+  right: -15px;
+  top: calc(50% - 15px);
+  cursor: ew-resize;
+}
+.nine-resize-handle.y {
+  bottom: -15px;
+  left: calc(50% - 15px);
+  cursor: ns-resize;
+}
+.nine-resize-handle.both {
+  right: -15px;
+  bottom: -15px;
+  cursor: nwse-resize;
+}
+
+.texture-editor-body {
+  grid-template-columns: 48px 124px minmax(0, 1fr) 240px;
+}
+.texture-editor-palette {
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  padding: 8px;
+  min-width: 0;
+}
+.texture-editor-palette h3 {
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+.texture-palette-tools {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.texture-palette-tools > button {
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  padding: 5px !important;
+}
+.texture-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+}
+.texture-palette-grid > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 22px !important;
+  padding: 0 !important;
+  border: 1px solid #7f838a;
+}
+.texture-palette-grid > [aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.texture-editor-palette p {
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+.texture-editor-palette p:empty {
+  display: none;
+}
+@media (max-width: 760px) {
+  .texture-editor-body {
+    grid-template-columns: 42px minmax(0, 1fr) 180px;
+  }
+  .texture-editor-palette {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .texture-editor-body {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+}
+
+.texture-pixel-selection {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px dashed white;
+  outline: 1px solid #111;
+  z-index: 3;
+  background: #71b83b0c;
+}
+.texture-selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 0;
+}
+.texture-selection-panel {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.texture-editor-body {
+  grid-template-columns: 48px 202px minmax(0, 1fr) 240px;
+}
+.texture-color-picker {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.texture-color-picker nav {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 7px;
+}
+.texture-color-picker nav [aria-pressed='true'] {
+  outline: 1px solid var(--accent);
+}
+.texture-color-picker canvas {
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  background: repeating-conic-gradient(#707477 0 25%, #919699 0 50%) 0/12px 12px;
+  cursor: crosshair;
+}
+.texture-color-picker input,
+.texture-color-picker select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 5px 0;
+  font-size: 11px;
+}
+.texture-color-components {
+  display: flex;
+  gap: 4px;
+}
+.texture-color-components input {
+  width: 33%;
+  padding: 3px;
+}
+.texture-color-sample {
+  display: block;
+  padding: 8px;
+  color: white;
+  text-shadow: 0 1px 2px black;
+  font-size: 11px;
+  border: 1px solid var(--line);
+}
+.texture-hue-range {
+  background: linear-gradient(to right, red, yellow, lime, cyan, blue, magenta, red) !important;
+}
+.texture-color-picker canvas:focus-visible {
+  outline: 2px solid var(--accent);
+}
+@media (max-width: 760px) {
+  .texture-editor-body {
+    grid-template-columns: 42px minmax(0, 1fr) 180px;
+  }
+  .texture-editor-palette {
+    display: none;
+  }
+}
+
+/* A camera moves the sheet; its finite pixel data never becomes a scroll area. */
+.texture-editor-viewport {
+  overflow: hidden;
+  padding: 0;
+  isolation: isolate;
+}
+.texture-editor-viewport > .texture-editor-surface {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.texture-editor-viewport.panning,
+.texture-editor-viewport.panning .texture-editor-surface {
+  cursor: grabbing;
+}
+
+.texture-editor .texture-editor-external {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.texture-editor-conflict {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
+  flex-shrink: 0;
+}
+.texture-editor-conflict[hidden] {
+  display: none;
+}
+.texture-editor-conflict > p {
+  flex: 1 1 280px;
+  margin: 0;
+  font-size: 12px;
+}
+.texture-editor .texture-editor-conflict > button {
+  width: auto !important;
+  padding: 6px 10px !important;
+  white-space: nowrap;
+}
+.texture-editor-viewport.temporary-picker .texture-editor-surface {
+  cursor: crosshair;
+  outline: 1px solid var(--accent);
+}

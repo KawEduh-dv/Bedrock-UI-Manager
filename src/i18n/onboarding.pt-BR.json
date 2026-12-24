@@ -1,0 +1,52 @@
+{
+  "welcome": "Bem-vindo ao Bedrock UI Manager — Private Beta",
+  "intro": "Edite JSON UI localmente. Você pode importar os recursos vanilla oficiais para melhorar a prévia, ou começar com seus próprios arquivos.",
+  "start": "Iniciar tutorial",
+  "skip": "Explorar sozinho",
+  "never": "Não mostrar novamente",
+  "next": "Próximo",
+  "back": "Voltar",
+  "finish": "Concluir",
+  "close": "Pular tutorial",
+  "install": "Instalar automaticamente",
+  "manual": "Importar manualmente",
+  "later": "Pular por enquanto",
+  "help": "Ajuda",
+  "again": "Iniciar tutorial novamente",
+  "show": "Mostrar boas-vindas na inicialização",
+  "feedback": "Reportar problema",
+  "report": "Revise o relatório antes de compartilhar",
+  "saveReport": "Baixar relatório",
+  "steps": [
+    [
+      "Abrir ou criar uma UI",
+      "Comece pela barra de ferramentas: Novo cria um documento, Abrir JSON abre um arquivo e Abrir pack abre a pasta de um resource pack. Abrir ZIP e as exportações ficam no menu Arquivo.",
+      ".studio-toolstrip"
+    ],
+    [
+      "Base vanilla (opcional)",
+      "Os recursos oficiais do jogo deixam a prévia mais fiel. Instale com um clique, importe uma pasta ou ZIP, ou pule esta etapa. Depois, eles ficam no menu Recursos.",
+      ".studio-menubar"
+    ],
+    [
+      "Desenhar um controle",
+      "Selecione um contêiner na Hierarquia, escolha uma ferramenta de desenho e arraste na prévia. O gesto define tamanho e posição; segure Shift para desligar o encaixe.",
+      ".studio-draw-tools"
+    ],
+    [
+      "Selecionar e ajustar",
+      "Clique num controle na prévia para selecioná-lo. Arraste para mover e use as alças para mudar o tamanho. Ctrl+Z desfaz o último passo.",
+      "#viewport"
+    ],
+    [
+      "Editar no Inspector",
+      "Com um controle selecionado, o Inspector mostra as propriedades dele: tamanho, âncoras, textura e interações. Cada campo tem ajuda no ícone ao lado.",
+      ".right"
+    ],
+    [
+      "Salvar e continuar",
+      "O ícone Salvar, na barra de ferramentas, grava o arquivo (Ctrl+S); na primeira vez você escolhe nome e pasta. Ao concluir, a Central de Aprendizado abre com exercícios guiados.",
+      ".studio-toolstrip"
+    ]
+  ]
+}
