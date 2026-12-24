@@ -5,8 +5,8 @@ body.studio-workspace[data-workspace-palette] dialog.ore-acervo {
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  max-width: none;
-  max-height: none;
+  max-width: none !important;
+  max-height: none !important;
   padding: 0;
   border: 0;
   overflow: hidden;
@@ -45,7 +45,7 @@ body.studio-workspace[data-workspace-palette] dialog.ore-acervo > header {
   text-align: center;
 }
 
-body.studio-workspace dialog.ore-acervo > header button {
+body.studio-workspace[data-workspace-palette] dialog.ore-acervo > header button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -57,7 +57,7 @@ body.studio-workspace dialog.ore-acervo > header button {
   border-color: transparent;
 }
 
-body.studio-workspace dialog.ore-acervo > header button:focus-visible {
+body.studio-workspace[data-workspace-palette] dialog.ore-acervo > header button:focus-visible {
   outline-color: var(--ore-neutral-text, #252526);
 }
 
@@ -74,7 +74,7 @@ body.studio-workspace dialog.ore-acervo > header button:focus-visible {
   height: 16px;
 }
 
-body.studio-workspace dialog.ore-acervo > header button:hover {
+body.studio-workspace[data-workspace-palette] dialog.ore-acervo > header button:hover {
   background: var(--ore-neutral-hover, #fff);
   color: var(--ore-neutral-text, #252526);
 }
@@ -149,7 +149,7 @@ body.studio-workspace .ore-acervo-tools :is(button, input, select) {
 
 .ore-acervo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
   gap: 10px;
 }
 
@@ -180,6 +180,8 @@ body.studio-workspace dialog.ore-acervo button.ore-acervo-card:is(:hover, :focus
 
 .ore-acervo-card-name {
   overflow-wrap: anywhere;
+  white-space: normal;
+  font-weight: normal;
   line-height: 1.15;
   font-size: 12px;
   max-height: 30px;
