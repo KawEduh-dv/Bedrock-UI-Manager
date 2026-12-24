@@ -1,5 +1,5 @@
 .texture-palette-grid {
-  grid-template-columns: repeat(auto-fill, minmax(var(--palette-swatch-size, 28px), 1fr));
+  grid-template-columns: repeat(auto-fill, var(--palette-swatch-size, 28px));
 }
 .texture-editor .texture-palette-disclosure > summary {
   display: none;

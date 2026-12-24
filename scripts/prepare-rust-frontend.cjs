@@ -107,13 +107,16 @@ for (const [family, fallback] of [['MinecraftSeven','StudioPixel'],['MinecraftTe
 }
 const graphMethod = /drawGraph\(\)\{[^\r\n]*?\blet ([\w$]+);try\{\1=([\w$]+)\([\w$]+\.model\.type,[\w$]+\)\}[^\r\n]*?\}(?=spriteInspector\()/g;
 if ([...code.matchAll(graphMethod)].length !== 1) throw Error('Contrato do gráfico de animação mudou.');
-code = 'import { drawAnimationGraph } from "../animation-graph.js";\nimport { installWorkspacePalettes } from "../workspace-palettes.js";\nimport { appendOreIcon } from "../ore-icons-v4.js";\nimport { installOreEditorLayout } from "../ore-editor-layout.js";\nimport { appendTextureFolders, textureImageCard } from "../texture-folders.js";\nimport { texturePalette } from "../texture-palette-panel.js";\n' +
+code = 'import { drawAnimationGraph } from "../animation-graph.js";\nimport { installWorkspacePalettes } from "../workspace-palettes.js";\nimport { appendOreIcon } from "../ore-icons-v4.js";\nimport { installOreEditorLayout } from "../ore-editor-layout.js";\nimport { appendTextureFolders, textureImageCard, updateTextureSelection } from "../texture-folders.js";\nimport { texturePalette } from "../texture-palette-panel.js";\n' +
   code.replace(graphMethod, (_, _sample, sampler) => `drawGraph(){drawAnimationGraph(this,${sampler})}`);
 const textureFolderPatches=[
- ['x.textContent=ge.length+" texturas · "+Math.min(H,ge.length)+" exibidas"','const folderRows=appendTextureFolders(m,u,()=>{H=72;ae()},ge,Boolean(ne));x.textContent=folderRows.length+" texturas · "+Math.min(H,folderRows.length)+" exibidas"'],
+ ['x.textContent=ge.length+" texturas · "+Math.min(H,ge.length)+" exibidas"','const folderRows=appendTextureFolders(m,u,()=>{H=72;ae()},ge,{searching:Boolean(ne||p.value),source:d.value,indexedFiles:this.assets.sources.get(d.value)?.files||this.assets.files});x.textContent=m.dataset.directories+" pastas · "+folderRows.length+" texturas"'],
  ['for(const me of ge.slice(0,H))','for(const me of folderRows.slice(0,H))'],
  ['Ie.prepend(Ne)','textureImageCard(Ie,Ne,me.reference)'],
- ['ce.hidden=ge.length<=H','ce.hidden=folderRows.length<=H'],
+ ['ce.hidden=ge.length<=H','updateTextureSelection(m,g.value);ce.hidden=folderRows.length<=H'],
+ ['const F=U=>(g.value=U,q=E.get(U),pe(U))','const F=U=>(updateTextureSelection(m,U),g.value=U,q=E.get(U),pe(U))'],
+ ['c.placeholder="Buscar nome, caminho ou origem",c.setAttribute("aria-label","Buscar texturas")','c.type="search",c.placeholder="Buscar nome, caminho ou origem",c.setAttribute("aria-label","Buscar texturas")'],
+ ['for(const U of[c,d,u,p])U.oninput=()=>{H=72,ae()}','d.addEventListener("input",()=>{u.value=""},{capture:true});for(const U of[c,d,u,p])U.oninput=()=>{H=72,ae()}'],
 ];
 for(const [before,after] of textureFolderPatches){
   if(code.split(before).length!==2)throw Error('Contrato da galeria de texturas mudou: '+before);

@@ -970,6 +970,36 @@ body.studio-workspace[data-workspace-palette='ore']
   gap: 6px;
 }
 
+body.studio-workspace[data-workspace-palette='ore'] dialog.texture-browser {
+  width: min(1440px, 96vw);
+  max-width: 96vw;
+}
+body.studio-workspace[data-workspace-palette='ore'] .texture-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 115px), 1fr));
+  height: clamp(235px, 49dvh, 630px);
+  gap: 8px;
+  padding: 6px;
+  background: var(--ore-inset, #212121);
+  border: 1px solid var(--line);
+}
+.ore-texture-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 6px 0;
+}
+.ore-texture-path > button {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ore-texture-path > button[aria-current='location'] {
+  box-shadow: inset 0 -2px var(--ore-accent, #9bd76e);
+}
 body.studio-workspace[data-workspace-palette='ore'] .texture-grid .ore-texture-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1019,6 +1049,10 @@ body.studio-workspace[data-workspace-palette='ore'] .texture-grid .ore-texture-c
 .texture-grid .ore-texture-card:focus-visible {
   outline: 2px solid #fff;
   outline-offset: -3px;
+}
+body.studio-workspace[data-workspace-palette='ore'] .texture-grid .ore-texture-card[aria-pressed='true'] {
+  border-color: var(--ore-accent, #9bd76e);
+  box-shadow: inset 0 -3px var(--ore-accent, #9bd76e);
 }
 
 body.studio-workspace .ore-header-icons {

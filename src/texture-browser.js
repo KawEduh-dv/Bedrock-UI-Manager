@@ -1,7 +1,7 @@
 import { commandIcon } from './workspace-chrome.js';
 import './texture-browser.css';
 import { readableError } from './texture-failure.js';
-import { appendTextureFolders, textureImageCard } from './texture-folders.js';
+import { appendTextureFolders, textureImageCard, updateTextureSelection } from './texture-folders.js';
 const preferences = 'bedrock-textures-v1';
 function saved() {
   try {
@@ -88,6 +88,7 @@ export class TextureBrowser {
       count = el('p'),
       all = el('input');
     search.placeholder = 'Buscar nome, caminho ou origem';
+    search.type = 'search';
     search.setAttribute('aria-label', 'Buscar texturas');
     source.setAttribute('aria-label', 'Fonte das texturas');
     folder.setAttribute('aria-label', 'Pasta das texturas');
@@ -205,6 +206,7 @@ export class TextureBrowser {
       currentRevision = null,
       sequence = 0;
     const inspect = ref => {
+      updateTextureSelection(list, ref);
       manual.value = ref;
       selected = byRef.get(ref);
       return show(ref);
@@ -283,9 +285,13 @@ export class TextureBrowser {
           refresh();
         },
         matches,
-        Boolean(query),
+        {
+          searching: Boolean(query || type.value),
+          source: source.value,
+          indexedFiles: this.assets.sources.get(source.value)?.files || this.assets.files,
+        },
       );
-      count.textContent = visible.length + ' texturas · ' + Math.min(limit, visible.length) + ' exibidas';
+      count.textContent = `${list.dataset.directories} pastas · ${visible.length} texturas`;
       suggestions.replaceChildren(...matches.slice(0, 100).map(r => new Option(r.reference, r.reference)));
       observer = new IntersectionObserver(
         entries => {
@@ -322,8 +328,16 @@ export class TextureBrowser {
         } else list.append(cell);
         observer.observe(cell);
       }
+      updateTextureSelection(list, manual.value);
       more.hidden = visible.length <= limit;
     };
+    source.addEventListener(
+      'input',
+      () => {
+        folder.value = '';
+      },
+      { capture: true },
+    );
     for (const field of [search, source, folder, type])
       field.oninput = () => {
         limit = 72;
