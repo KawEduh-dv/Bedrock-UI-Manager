@@ -1,0 +1,47 @@
+@font-face {
+  font-family: StudioPixel;
+  src: url('../public/fonts/PixelifySans.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: StudioDisplay;
+  src: url('../public/fonts/Jersey10.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+body.studio-workspace {
+  --ore-font: MinecraftSeven, StudioPixel, MinecraftNoto, sans-serif;
+  --ore-title-font: MinecraftTen, StudioDisplay, MinecraftNoto, sans-serif;
+  font-family: var(--ore-font);
+}
+
+body.studio-workspace
+  :is(
+    .studio-command-menu > summary,
+    .section-title,
+    .studio-home-card,
+    .settings-navigation-layout > nav button
+  ) {
+  font-family: var(--ore-font);
+}
+
+body.studio-workspace :is(dialog > h2, dialog > header h2, .studio-home-header h1, .crafting-heading h2) {
+  font: 400 26px/1.12 var(--ore-title-font);
+}
+
+body.studio-workspace :is(.monaco-editor, .cm-editor) {
+  font-family: Consolas, monospace;
+}
+
+body.studio-workspace.light[data-workspace-palette]:not([data-workspace-palette='ore'])
+  :is(
+    .node-row.active,
+    .node-row.active button,
+    .studio-activity-button.active,
+    .studio-activity-button[aria-pressed='true']
+  ) {
+  color: var(--ore-text) !important;
+}

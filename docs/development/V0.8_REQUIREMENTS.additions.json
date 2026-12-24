@@ -1,0 +1,2818 @@
+[
+  {
+    "id": "REAL-001",
+    "origin": "REAL_ADDON_SOURCE.md:27",
+    "description": "Inventário recursivo dos três packs e relatório persistente"
+  },
+  {
+    "id": "REAL-002",
+    "origin": "REAL_ADDON_SOURCE.md:86",
+    "description": "Correlacionar RP e BP por manifest e canais de entrega"
+  },
+  {
+    "id": "REAL-003",
+    "origin": "REAL_ADDON_SOURCE.md:123",
+    "description": "Descobrir protocolos estáticos sem executar scripts"
+  },
+  {
+    "id": "REAL-004",
+    "origin": "REAL_ADDON_SOURCE.md:177",
+    "description": "Cenários → Dados externos / BP"
+  },
+  {
+    "id": "REAL-005",
+    "origin": "REAL_ADDON_SOURCE.md:231",
+    "description": "Bindings, conversões e escopos coerentes com o runtime"
+  },
+  {
+    "id": "REAL-006",
+    "origin": "REAL_ADDON_SOURCE.md:276",
+    "description": "Bossbar e Raid com estruturas reais do HUD"
+  },
+  {
+    "id": "REAL-007",
+    "origin": "REAL_ADDON_SOURCE.md:317",
+    "description": "Corrigir inventário BR_RP no motor geral"
+  },
+  {
+    "id": "REAL-008",
+    "origin": "REAL_ADDON_SOURCE.md:370",
+    "description": "How to Play responsivo com texto resolvido"
+  },
+  {
+    "id": "REAL-009",
+    "origin": "REAL_ADDON_SOURCE.md:407",
+    "description": "Eliminar tremor reproduzível no In Game"
+  },
+  {
+    "id": "REAL-010",
+    "origin": "REAL_ADDON_SOURCE.md:463",
+    "description": "Edição estrutural de factories e controles dinâmicos reais"
+  },
+  {
+    "id": "REAL-011",
+    "origin": "REAL_ADDON_SOURCE.md:513",
+    "description": "Regressão de todos os presets com dependências"
+  },
+  {
+    "id": "REAL-012",
+    "origin": "REAL_ADDON_SOURCE.md:558",
+    "description": "Suíte permanente baseada nos três packs"
+  },
+  {
+    "id": "REAL-013",
+    "origin": "REAL_ADDON_SOURCE.md:611",
+    "description": "Fixtures equivalentes renomeadas contra hardcoding"
+  },
+  {
+    "id": "REAL-014",
+    "origin": "REAL_ADDON_SOURCE.md:651",
+    "description": "Análise responsiva, incremental e segura de packs grandes"
+  },
+  {
+    "id": "REAL-015",
+    "origin": "REAL_ADDON_SOURCE.md:680",
+    "description": "Gate da release inclui a suíte real e todos os adendos"
+  },
+  {
+    "id": "REAL-016",
+    "origin": "USER_IMPORT_FORMATS.md:1",
+    "description": "Importar MCPACK, MCADDON e ZIP pelo aplicativo, incluindo RP/BP e subpastas."
+  },
+  {
+    "id": "WORK-001",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:102",
+    "description": "Workspace centralizado no preview com menus funcionais e regiões redimensionáveis"
+  },
+  {
+    "id": "WORK-002",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:197",
+    "description": "Ícones, tooltips localizados e menus de contexto acessíveis"
+  },
+  {
+    "id": "WORK-003",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:258",
+    "description": "Home com criação, recentes pesquisáveis e abertura leve"
+  },
+  {
+    "id": "WORK-004",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:305",
+    "description": "Desenho de controles por arraste com parenting e layouts válidos"
+  },
+  {
+    "id": "WORK-005",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:391",
+    "description": "Grupos contextuais de ferramentas, favoritos e atalhos"
+  },
+  {
+    "id": "WORK-006",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:449",
+    "description": "Preview/In Game embutido, separado e maximizado com estado compartilhado"
+  },
+  {
+    "id": "WORK-007",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:498",
+    "description": "Desempenho e estabilidade do In Game durante digitação e resize"
+  },
+  {
+    "id": "WORK-008",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:585",
+    "description": "Monaco sob demanda com modelos estáveis e paridade do editor"
+  },
+  {
+    "id": "WORK-009",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:653",
+    "description": "Itens pesquisáveis e drag-and-drop para slots de cenário"
+  },
+  {
+    "id": "WORK-010",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:712",
+    "description": "Animações integradas à mesma organização e motor de edição"
+  },
+  {
+    "id": "WORK-011",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:752",
+    "description": "Painéis encaixáveis, layouts e perfis de workspace persistentes"
+  },
+  {
+    "id": "WORK-012",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:786",
+    "description": "Perfil e otimização do Electron sem reduzir isolamento"
+  },
+  {
+    "id": "WORK-013",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:837",
+    "description": "Onboarding único com idioma e instalação opcional dos Samples"
+  },
+  {
+    "id": "WORK-014",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:895",
+    "description": "Localização e acessibilidade completas das ferramentas"
+  },
+  {
+    "id": "WORK-015",
+    "origin": "WORKSPACE_REDESIGN_SOURCE.md:922",
+    "description": "Regressão funcional integral preservada após reformulação"
+  },
+  {
+    "id": "WORK-016",
+    "origin": "USER_WINDOWS_SECURITY.md:1",
+    "description": "Investigar bloqueio Windows e verificar assinatura real dos artefatos sem contornar proteção"
+  },
+  {
+    "id": "CTX-001",
+    "origin": "CONTEXT_SOURCE.md:65",
+    "description": "ANALISAR OS ADD-ONS REAIS"
+  },
+  {
+    "id": "CTX-002",
+    "origin": "CONTEXT_SOURCE.md:100",
+    "description": "CRIAR UM EDITOR VISUAL DE REGRAS"
+  },
+  {
+    "id": "CTX-003",
+    "origin": "CONTEXT_SOURCE.md:161",
+    "description": "EXEMPLO: ACTION FORM COM TÍTULOS DIFERENTES"
+  },
+  {
+    "id": "CTX-004",
+    "origin": "CONTEXT_SOURCE.md:218",
+    "description": "EXEMPLO: FURNACE PERSONALIZADA"
+  },
+  {
+    "id": "CTX-005",
+    "origin": "CONTEXT_SOURCE.md:255",
+    "description": "SISTEMA UNIVERSAL PARA QUALQUER CONTROLE"
+  },
+  {
+    "id": "CTX-006",
+    "origin": "CONTEXT_SOURCE.md:276",
+    "description": "GERENCIADOR DE VARIANTES POR CONTEXTO"
+  },
+  {
+    "id": "CTX-007",
+    "origin": "CONTEXT_SOURCE.md:325",
+    "description": "RESOLVER CONFLITOS ENTRE CONDIÇÕES"
+  },
+  {
+    "id": "CTX-008",
+    "origin": "CONTEXT_SOURCE.md:350",
+    "description": "DESCOBERTA AUTOMÁTICA DE CONTEXTOS"
+  },
+  {
+    "id": "CTX-009",
+    "origin": "CONTEXT_SOURCE.md:393",
+    "description": "VISUALIZADOR DE DEPENDÊNCIAS"
+  },
+  {
+    "id": "CTX-010",
+    "origin": "CONTEXT_SOURCE.md:427",
+    "description": "TESTAR CONTEXTOS PELO PREVIEW"
+  },
+  {
+    "id": "CTX-011",
+    "origin": "CONTEXT_SOURCE.md:470",
+    "description": "ANÁLISE CONJUNTA COM BEHAVIOR PACK"
+  },
+  {
+    "id": "CTX-012",
+    "origin": "CONTEXT_SOURCE.md:495",
+    "description": "NÃO CONFUNDIR CONTEXTO COM ABERTURA DE SCREEN"
+  },
+  {
+    "id": "CTX-013",
+    "origin": "CONTEXT_SOURCE.md:521",
+    "description": "PRESETS DE CONTEXTOS"
+  },
+  {
+    "id": "CTX-014",
+    "origin": "CONTEXT_SOURCE.md:553",
+    "description": "PERFORMANCE"
+  },
+  {
+    "id": "CTX-015",
+    "origin": "CONTEXT_SOURCE.md:576",
+    "description": "TESTES OBRIGATÓRIOS"
+  },
+  {
+    "id": "CTX-016",
+    "origin": "CONTEXT_SOURCE.md:631",
+    "description": "INTEGRAR À VERSÃO 0.8 BETA"
+  },
+  {
+    "id": "CTX-017",
+    "origin": "CONTEXT_SOURCE.md:654",
+    "description": "EXPLICAÇÃO FINAL PARA O USUÁRIO"
+  },
+  {
+    "id": "NAV-001",
+    "origin": "NAVIGATION_SOURCE.md:49",
+    "description": "INTERPRETAR CORRETAMENTE AS REFERÊNCIAS"
+  },
+  {
+    "id": "NAV-002",
+    "origin": "NAVIGATION_SOURCE.md:75",
+    "description": "CTRL + CLIQUE NO NOME ANTES DO @"
+  },
+  {
+    "id": "NAV-003",
+    "origin": "NAVIGATION_SOURCE.md:107",
+    "description": "CTRL + CLIQUE NO NAMESPACE"
+  },
+  {
+    "id": "NAV-004",
+    "origin": "NAVIGATION_SOURCE.md:136",
+    "description": "CTRL + CLIQUE NA DEFINIÇÃO APÓS O PONTO"
+  },
+  {
+    "id": "NAV-005",
+    "origin": "NAVIGATION_SOURCE.md:156",
+    "description": "NAVEGAÇÃO INVERSA — PRINCIPAL REQUISITO"
+  },
+  {
+    "id": "NAV-006",
+    "origin": "NAVIGATION_SOURCE.md:205",
+    "description": "MENU DE REFERÊNCIAS SEMELHANTE AO VS CODE"
+  },
+  {
+    "id": "NAV-007",
+    "origin": "NAVIGATION_SOURCE.md:232",
+    "description": "SUPORTE A VARIÁVEIS E OUTRAS REFERÊNCIAS"
+  },
+  {
+    "id": "NAV-008",
+    "origin": "NAVIGATION_SOURCE.md:259",
+    "description": "HISTÓRICO DE NAVEGAÇÃO"
+  },
+  {
+    "id": "NAV-009",
+    "origin": "NAVIGATION_SOURCE.md:289",
+    "description": "INTEGRAÇÃO COM HIERARQUIA E INSPECTOR"
+  },
+  {
+    "id": "NAV-010",
+    "origin": "NAVIGATION_SOURCE.md:322",
+    "description": "ÍNDICE DE SÍMBOLOS REAL"
+  },
+  {
+    "id": "NAV-011",
+    "origin": "NAVIGATION_SOURCE.md:354",
+    "description": "PACKS E NAMESPACES REPETIDOS"
+  },
+  {
+    "id": "NAV-012",
+    "origin": "NAVIGATION_SOURCE.md:380",
+    "description": "PERFORMANCE"
+  },
+  {
+    "id": "NAV-013",
+    "origin": "NAVIGATION_SOURCE.md:390",
+    "description": "TESTES OBRIGATÓRIOS"
+  },
+  {
+    "id": "NAV-014",
+    "origin": "NAVIGATION_SOURCE.md:438",
+    "description": "INTEGRAR AO V0.8_REQUIREMENTS"
+  },
+  {
+    "id": "WORK-017",
+    "origin": "WORKSPACE_FEEDBACK_2026-10-23.md",
+    "description": "Fontes recursivas de imagens e cópia aditiva para o pack ativo"
+  },
+  {
+    "id": "WORK-018",
+    "origin": "WORKSPACE_FEEDBACK_2026-10-23.md",
+    "description": "Descoberta estática automática de itens de add-ons com ícones e LANG"
+  },
+  {
+    "id": "WORK-019",
+    "origin": "WORKSPACE_FEEDBACK_2026-10-23.md",
+    "description": "Setas da Hierarquia alteram layer local com histórico"
+  },
+  {
+    "id": "WORK-020",
+    "origin": "WORKSPACE_FEEDBACK_2026-10-23.md",
+    "description": "Saída de Animações e ferramentas contextuais compactas"
+  },
+  {
+    "id": "UXFIX-001",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:28",
+    "description": "CORRIGIR URGENTEMENTE O RESULTADO NO MINECRAFT"
+  },
+  {
+    "id": "UXFIX-002",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:119",
+    "description": "SELECIONAR O ELEMENTO PAI FACILMENTE"
+  },
+  {
+    "id": "UXFIX-003",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:188",
+    "description": "BOTÕES DE LAYER PRECISAM FUNCIONAR"
+  },
+  {
+    "id": "UXFIX-004",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:227",
+    "description": "EDITOR VISUAL DE FUNÇÕES PARA BOTÕES"
+  },
+  {
+    "id": "UXFIX-005",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:321",
+    "description": "SAÍDA CLARA DO MODO DE EDIÇÃO DE ANIMAÇÕES"
+  },
+  {
+    "id": "UXFIX-006",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:369",
+    "description": "MINIATURAS AUTOMÁTICAS PARA INTERFACES RECENTES"
+  },
+  {
+    "id": "UXFIX-007",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:440",
+    "description": "CONTEXTOS JUNTO AOS CONTROLES DO PREVIEW"
+  },
+  {
+    "id": "UXFIX-008",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:478",
+    "description": "INVENTÁRIO DE TESTE COM ÍCONES, LANG E ITENS DE ADD-ONS"
+  },
+  {
+    "id": "UXFIX-009",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:545",
+    "description": "REVISAR TODAS AS ÁREAS NÃO RESPONSIVAS"
+  },
+  {
+    "id": "UXFIX-010",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:606",
+    "description": "CONTINUAR A REFORMULAÇÃO P0 DO WORKSPACE"
+  },
+  {
+    "id": "UXFIX-011",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:638",
+    "description": "TESTES DE REGRESSÃO OBRIGATÓRIOS"
+  },
+  {
+    "id": "UXFIX-012",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:724",
+    "description": "MATRIZ V0.8 E CONTINUIDADE"
+  },
+  {
+    "id": "UXFIX-013",
+    "origin": "WORKSPACE_CRITICAL_FIDELITY_SOURCE.md:753",
+    "description": "ENTREGA"
+  },
+  {
+    "id": "WORK-021",
+    "origin": "WORKSPACE_FEEDBACK_2026-10-23.md",
+    "description": "Movimento de offset pelas setas com unidade preservada"
+  },
+  {
+    "id": "WORK-022",
+    "origin": "WORKSPACE_FEEDBACK_2026-10-23.md",
+    "description": "Actionbar de HUD instanciada a partir de texto de cenário real"
+  },
+  {
+    "id": "WORK-023",
+    "origin": "ANIMATION_SELECTION_VISUAL_AUDIT_SOURCE.md",
+    "description": "Modos de animação: loop sincronizado, último frame e reversa espelhada"
+  },
+  {
+    "id": "WORK-024",
+    "origin": "ANIMATION_SELECTION_VISUAL_AUDIT_SOURCE.md",
+    "description": "Seleção inicial e persistente de grupos de botões/toggles"
+  },
+  {
+    "id": "WORK-025",
+    "origin": "ANIMATION_SELECTION_VISUAL_AUDIT_SOURCE.md",
+    "description": "Auditoria visual de todos os arquivos UI fornecidos"
+  },
+  {
+    "id": "WORK-026",
+    "origin": "PREVIEW_TEXTURE_EMPTY_SOURCE.md",
+    "description": "Corrigir imagens pretas/roxas e prévias vazias com diagnóstico de causa real"
+  },
+  {
+    "id": "FID-001",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Texto e tipografia visual de botões herdados"
+  },
+  {
+    "id": "FID-002",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Redimensionamento simétrico com Alt e proporção com Shift",
+    "section": "Fidelidade visual / redimensionamento",
+    "files": [
+      "src/drag.js",
+      "src/app.js",
+      "test/editor-tools.test.js"
+    ],
+    "acceptance": "Durante o arraste de qualquer handle, segurar Alt redimensiona pelo centro; manter sem Alt conserva o comportamento ancorado. Preservar razão de aspecto quando o controle exigir.",
+    "test": "Verificar handles leste, sul e canto sudeste com Alt, centro fixo, proporção opcional e funcionamento normal sem Alt.",
+    "status": "Testado",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P1",
+    "dependencies": "Modelo de geometria do preview e snapRect.",
+    "implementation": "dragRect recebe modo centrado e calcula ambos os limites a partir do centro original; o ponteiro Alt ativa-o no redimensionamento visual.",
+    "testResult": "PASS em 29/10/2026: node --test test/editor-tools.test.js, 14/14. Cobertura de handles leste, sul e sudeste, centro fixo e razão 2:1. pnpm build passou.",
+    "remaining": "Validar a fidelidade do resultado em telas reais exportadas e confirmar comportamento de cada tipo de controle/layout no Minecraft.",
+    "evidence": [
+      "test/editor-tools.test.js",
+      "artifacts/v08-alt-resize-unit.log",
+      "artifacts/v08-alt-resize-build.log"
+    ]
+  },
+  {
+    "id": "FID-003",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Scrubbing numérico universal por deslocamento do mouse",
+    "section": "Fidelidade visual / Inspector",
+    "files": [
+      "src/numeric-scrub.js",
+      "src/app.js"
+    ],
+    "acceptance": "Valores numéricos do Inspector podem ser ajustados arrastando horizontalmente; movimento pequeno resulta em ajuste pequeno, pausa interrompe a alteração e Shift/Alt ajustam sensibilidade.",
+    "test": "Verificar campos inteiros/decimais, limites, clique para edição textual, eventos de commit/Undo e pausa do ponteiro.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P1",
+    "dependencies": "Campos numéricos nativos do Inspector e ciclo de edição do Document.",
+    "implementation": "NumericScrub observa inputs type=number do Inspector; começa após limiar de movimento, acumula deslocamento horizontal por passo e emite input/change. Shift ajusta fino; Alt acelera.",
+    "testResult": "PASS parcial em 29/10/2026: test/numeric-scrub-ui.js ajusta campo numérico via arraste, emite commit, Undo restaura e clique normal mantém foco para edição. Build Vite passou. Campos/limites variados e modifiers ainda precisam de teste.",
+    "remaining": "Expandir GUI para tipos inteiros/decimais, min/max, Shift/Alt, pausa, vários campos e ciclos Undo/Redo.",
+    "evidence": [
+      "src/numeric-scrub.js",
+      "test/numeric-scrub-ui.js",
+      "artifacts/v08-numeric-scrub-build.log",
+      "artifacts/v08-numeric-scrub-ui.log"
+    ]
+  },
+  {
+    "id": "FID-004",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Ferramentas explícitas sem seleção involuntária durante desenho"
+  },
+  {
+    "id": "FID-005",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Fidelidade proporcional de imagem e 9-slice no Beacon"
+  },
+  {
+    "id": "FID-006",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Close Button nativo com posição estável e preset"
+  },
+  {
+    "id": "FID-007",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Exportação para Resource Pack existente e detecção de BP",
+    "section": "Fidelidade visual / exportação de add-ons",
+    "files": [
+      "src/folder-export-plan.js",
+      "folder-export.cjs",
+      "test/folder-export.test.js",
+      "test/folder-export-ui.js",
+      "test/folder-export-behavior-ui.js"
+    ],
+    "acceptance": "Exportar para cópia de Resource Pack existente preserva identidade do manifest e registra a nova UI. Rejeitar BP de forma explícita antes do seletor de destino.",
+    "test": "GUI no menu File contra RP temporário, verificar manifest/UUID original, _ui_defs e arquivos; GUI em BP deve explicar escolha de RP, não abrir destino nem alterar a origem.",
+    "status": "Testado",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P1",
+    "dependencies": "Origem do projeto e manifesto do pack.",
+    "implementation": "O plano da exportação lê o manifest da origem e recusa roots sem módulo resources, explicando que JSON UI deve ir ao Resource Pack. A exportação cria uma cópia dedicada, mantém manifest/UUID do RP, atualiza catálogo UI e inclui dependências.",
+    "testResult": "PASS: folder-export.test.js (5/5), folder-export-ui.js (export real pelo menu com UUID preservado, registro e cópia de textura) e folder-export-behavior-ui.js (BP rejeitado sem abrir destino ou alterar origem).",
+    "remaining": "Teste Minecraft de importação/ativação do pacote exportado continua pendente.",
+    "evidence": [
+      "src/folder-export-plan.js",
+      "folder-export.cjs",
+      "test/folder-export.test.js",
+      "test/folder-export-ui.js",
+      "test/folder-export-behavior-ui.js",
+      "artifacts/v08-folder-export-build.log",
+      "artifacts/v08-folder-export-bp-ui.log",
+      "artifacts/v08-folder-export-current.log"
+    ]
+  },
+  {
+    "id": "FID-008",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Exportação aditiva de texturas externas e metadados usados",
+    "section": "Fidelidade visual / exportação de add-ons",
+    "files": [
+      "src/folder-export-plan.js",
+      "folder-export.cjs",
+      "test/folder-export.test.js",
+      "test/folder-export-ui.js"
+    ],
+    "acceptance": "Incluir recursivamente texturas externas runtime referenciadas por expressões, sidecars/metadados usados e recursos associados, preservando os originais.",
+    "test": "Validar PNGs de família dinâmica, sidecar JSON, fontes/idiomas e hashes dos originais; testar a exportação pela GUI.",
+    "status": "Testado",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P1",
+    "dependencies": "Indexação de dependências UI e fontes externas montadas.",
+    "implementation": "O plano resolve dependências das definições e famílias com prefixo de textura; inclui PNGs, metadados JSON, idiomas e fontes necessários na cópia do pack.",
+    "testResult": "PASS: teste unitário de export inclui família computada, sidecar, idioma, font e preservação da fonte; GUI File-menu copia família externa runtime sem modificar o addon original.",
+    "remaining": "A importação do resultado no Minecraft não foi executada.",
+    "evidence": [
+      "src/folder-export-plan.js",
+      "folder-export.cjs",
+      "test/folder-export.test.js",
+      "test/folder-export-ui.js",
+      "artifacts/v08-folder-export-current.log"
+    ]
+  },
+  {
+    "id": "FID-009",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Validação transacional de compatibilidade antes de exportar"
+  },
+  {
+    "id": "FID-010",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Reorganização compacta de Inspector, inventário e áreas restantes"
+  },
+  {
+    "id": "FID-011",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Fluxo completo desenhar botão, configurar e exportar"
+  },
+  {
+    "id": "FID-012",
+    "origin": "WORKSPACE_DRAWING_FIDELITY_SOURCE.md",
+    "description": "Regressão de fidelidade em telas, layouts e perfis"
+  },
+  {
+    "id": "WORK-027",
+    "origin": "SPRITE_EMBEDDED_PLAYHEAD_SOURCE.md",
+    "description": "In Game embutido e tela cheia por ícone no canto inferior"
+  },
+  {
+    "id": "WORK-028",
+    "origin": "SPRITE_EMBEDDED_PLAYHEAD_SOURCE.md",
+    "description": "Editor simples de flipbook/Aseprite integrado ao Play"
+  },
+  {
+    "id": "WORK-029",
+    "origin": "SPRITE_EMBEDDED_PLAYHEAD_SOURCE.md",
+    "description": "Mover itens entre slots ativado por padrão"
+  },
+  {
+    "id": "WORK-030",
+    "origin": "SPRITE_EMBEDDED_PLAYHEAD_SOURCE.md",
+    "description": "Seleção por agulha e criação automática de keyframe ao editar"
+  },
+  {
+    "id": "WORK-031",
+    "origin": "SPRITE_EMBEDDED_PLAYHEAD_SOURCE.md",
+    "description": "Busca universal multilíngue e tolerante a erros"
+  },
+  {
+    "id": "REA-001",
+    "origin": "reverse-engineering/REA_SOURCE.md",
+    "description": "Catálogo de instalação com proveniência e recursos declarados/empacotados/resolvidos"
+  },
+  {
+    "id": "REA-002",
+    "origin": "reverse-engineering/REA_SOURCE.md",
+    "description": "Investigar ciclo de vida geral dos bindings sem presumir semântica de once"
+  },
+  {
+    "id": "REA-003",
+    "origin": "reverse-engineering/REA_SOURCE.md",
+    "description": "Tiling por eixo e seleção da região efetivamente pintada"
+  },
+  {
+    "id": "REA-004",
+    "origin": "reverse-engineering/REA_SOURCE.md",
+    "description": "Laboratório diferencial com controle de equivalência de contexto"
+  },
+  {
+    "id": "REA-005",
+    "origin": "reverse-engineering/REA_SOURCE.md",
+    "description": "Preservar comportamento ignored de bindings e segurança do fast path"
+  },
+  {
+    "id": "REA-006",
+    "origin": "reverse-engineering/REA_SOURCE.md",
+    "description": "Integração integral da investigação REA e regressão no escopo0.8"
+  },
+  {
+    "id": "LIVE-001",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Ícones e tooltips permanentes no transporte e nas ferramentas contextuais"
+  },
+  {
+    "id": "LIVE-002",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Fidelidade do live_horse_renderer, estados de entidade e acompanhamento do cursor via evidência nativa"
+  },
+  {
+    "id": "LIVE-003",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Biblioteca pessoal offline visual e interativa para controles, propriedades e exemplos"
+  },
+  {
+    "id": "LIVE-004",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Desagrupar em layouts automáticos com alteração de fluxo autorizada ou wrapper equivalente"
+  },
+  {
+    "id": "LIVE-005",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Inspector de propriedades integrado à edição de animação"
+  },
+  {
+    "id": "LIVE-006",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Home com miniatura, ícone, nome e origem do pack por UI recente"
+  },
+  {
+    "id": "LIVE-007",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Edição de definição herdada mantém arquivo, cursor, Undo e contexto durante renomeação"
+  },
+  {
+    "id": "LIVE-008",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Botão e toggle disparam animação de outro controle repetidamente por configuração visual"
+  },
+  {
+    "id": "LIVE-009",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Seleção no preview sincroniza destino e nomes novos usam prefixo do elemento"
+  },
+  {
+    "id": "LIVE-010",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Rolagem vertical estável na timeline virtualizada"
+  },
+  {
+    "id": "LIVE-011",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Keyframes com passo adequado e setas editam offset no playhead com Auto-key"
+  },
+  {
+    "id": "LIVE-012",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Categorias do inventário preservam estados e disparam animações corretas"
+  },
+  {
+    "id": "LIVE-013",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Sessões prolongadas de código, animação e In Game sem acúmulo de listeners ou lag"
+  },
+  {
+    "id": "LIVE-014",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Faixas recolhíveis e grupos persistentes combinando animações"
+  },
+  {
+    "id": "LIVE-015",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Diagnóstico de orientation incompatível no local exato sem alterar JSON"
+  },
+  {
+    "id": "LIVE-016",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Caminho de ancestrais e retorno ao contêiner no Inspector de animações"
+  },
+  {
+    "id": "LIVE-017",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Refinar todos os sliders do editor com identidade Ore UI, preenchimento e valor contextual, preservando eventos e acessibilidade"
+  },
+  {
+    "id": "LIVE-018",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Mover o controle por setas com unidades preservadas, atualização visual localizada e sem reconstruir o documento a cada repetição"
+  },
+  {
+    "id": "LIVE-019",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Não serializar caminhos internos de factory/preview ao desenhar ou editar descendentes gerados; oferecer template ou variante de contexto válida"
+  },
+  {
+    "id": "LIVE-020",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Fidelidade Action Form e códigos§ em texto direto, bindings e LANG"
+  },
+  {
+    "id": "LIVE-021",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Prioridade humana: Monaco principal, autocomplete completo e navegação previamente solicitada"
+  },
+  {
+    "id": "LIVE-022",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Reformular tema claro e oferecer temas adicionais a claro/escuro"
+  },
+  {
+    "id": "LIVE-023",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Repaginar LANG/UI Defs/globals/opções do preview e ampliar autoria visual sem código"
+  },
+  {
+    "id": "LIVE-024",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Seleção Ctrl aditiva, Shift no painel pai e combinação Ctrl+Shift"
+  },
+  {
+    "id": "LIVE-025",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Inspeção visual de camadas em 3D explodido"
+  },
+  {
+    "id": "LIVE-026",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Posicionamento e alinhamento inspirados no fluxo do Canva"
+  },
+  {
+    "id": "LIVE-027",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Restaurar Inspector em Animações e remover duplicação visual de ações/ícones"
+  },
+  {
+    "id": "LIVE-028",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Paridade do editor antigo no Monaco e documentação offline com exemplos práticos"
+  },
+  {
+    "id": "LIVE-029",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Presets de fechar UI e animações na build r25"
+  },
+  {
+    "id": "LIVE-030",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Autocomplete em aspas vazias e formas de valor após aceitar propriedade"
+  },
+  {
+    "id": "LIVE-031",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Prévia visual dos presets vanilla antes de inserir"
+  },
+  {
+    "id": "LIVE-032",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Navegação Monaco granular bidirecional e seleção de pai/preview obrigatórias"
+  },
+  {
+    "id": "LIVE-033",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Opções do preview minimalistas com ícones e tooltips"
+  },
+  {
+    "id": "LIVE-034",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Autocomplete de aspas completas, vírgulas, contraste e catálogo contextual da documentação"
+  },
+  {
+    "id": "LIVE-035",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Desenho não pode apagar irmãos ao inserir sob folha herdada"
+  },
+  {
+    "id": "LIVE-036",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Dropdown visual composto com múltiplas opções e estados"
+  },
+  {
+    "id": "LIVE-037",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Criar menu estilo How to Play sem código e ensinar no tutorial"
+  },
+  {
+    "id": "LIVE-038",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Diagnósticos Monaco sem destaques ou correções antigas sem origem"
+  },
+  {
+    "id": "LIVE-039",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Reprodução de animações responsiva e descoberta de animações existentes"
+  },
+  {
+    "id": "LIVE-040",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Exportar GIF animado e PNG somente do render da UI"
+  },
+  {
+    "id": "LIVE-041",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Diálogos de animação minimalistas com ícones e opções avançadas recolhidas"
+  },
+  {
+    "id": "LIVE-042",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Editor de pixel art integrado para criar e editar texturas"
+  },
+  {
+    "id": "LIVE-043",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Criador e visualizador interativo de nine-slice integrado às texturas"
+  },
+  {
+    "id": "LIVE-044",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Recriar experiência avançada do LibreSprite dentro do editor de texturas do Studio"
+  },
+  {
+    "id": "LIVE-045",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Acesso direto e não duplicado à edição de qualquer textura de botão, toggle e outros estados"
+  },
+  {
+    "id": "LIVE-046",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Nome e caminho escolhidos pelo usuário ao salvar imagem dentro do pack"
+  },
+  {
+    "id": "LIVE-047",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Viewer nine-slice com alças de redimensionamento e formatos variados"
+  },
+  {
+    "id": "LIVE-048",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Ações e transferência de dados em tempo real no Inspector e botão direito para controles compatíveis"
+  },
+  {
+    "id": "LIVE-049",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Mais explicações detalhadas e demonstração visual diferente para cada tópico da biblioteca offline"
+  },
+  {
+    "id": "LIVE-050",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Inspector organizado, pesquisável e com ações principalmente por ícones/tooltip"
+  },
+  {
+    "id": "LIVE-051",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Seleção retangular e transformações regionais no editor de texturas"
+  },
+  {
+    "id": "LIVE-052",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Gradientes de cor quadrado, círculo, triângulo e esfera"
+  },
+  {
+    "id": "LIVE-053",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Preset de Action Form inteiro por título usando somente lógica server_form do ZIP"
+  },
+  {
+    "id": "LIVE-054",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Assistente intuitivo de ações para botões/toggles/informadores"
+  },
+  {
+    "id": "LIVE-055",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Integração Git visual semelhante ao fluxo do VS Code"
+  },
+  {
+    "id": "LIVE-056",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Compatibilidade possível com extensões do VS Code"
+  },
+  {
+    "id": "LIVE-057",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Home com pack_icon e nome do manifest traduzido por LANG"
+  },
+  {
+    "id": "LIVE-058",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Ctrl+clique em valor de variável que referencia namespace.definição"
+  },
+  {
+    "id": "LIVE-059",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Ctrl+hover de textura no Monaco mostra miniatura"
+  },
+  {
+    "id": "LIVE-060",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Ctrl+Shift+clique e simulador por seleção/filhos/dependências"
+  },
+  {
+    "id": "LIVE-061",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Duplo clique em todo objeto JSON seleciona controle no preview"
+  },
+  {
+    "id": "LIVE-062",
+    "origin": "WORKSPACE_LIVE_FIDELITY_SOURCE.md",
+    "description": "Cenários continuam funcionais ao alternar Animações/edição na crafting table; bossbar deve seguir coleção nativa"
+  },
+  {
+    "id": "LIVE-063",
+    "origin": "WORKSPACE_TEXTURE_REFERENCES_R34.md",
+    "description": "Paleta avançada por referência funcional Aseprite/LibreSprite"
+  },
+  {
+    "id": "LIVE-064",
+    "origin": "WORKSPACE_TEXTURE_REFERENCES_R34.md",
+    "description": "Zoom controlável no viewer de nine-slice"
+  },
+  {
+    "id": "LIVE-065",
+    "origin": "WORKSPACE_TEXTURE_REFERENCES_R34.md",
+    "description": "Eliminar falso erro de UV parametrizado opcional em toggle"
+  },
+  {
+    "id": "LIVE-066",
+    "origin": "WORKSPACE_TEXTURE_REFERENCES_R34.md",
+    "description": "Viabilidade futura do Studio como site com arquivos locais"
+  },
+  {
+    "id": "LIVE-067",
+    "origin": "WORKSPACE_TEXTURE_REFERENCES_R34.md",
+    "description": "REA nativa configurada e análise efetiva da instalação Aseprite"
+  },
+  {
+    "id": "LIVE-068",
+    "origin": "WORKSPACE_TEXTURE_REFERENCES_R34.md",
+    "description": "Acesso Lospec e importar paleta por nome/link"
+  },
+  {
+    "id": "LIVE-069",
+    "origin": "WORKSPACE_TEXTURE_REFERENCES_R34.md",
+    "description": "Várias paletas gratuitas incluídas offline"
+  },
+  {
+    "id": "LIVE-070",
+    "origin": "WORKSPACE_TEXTURE_REFERENCES_R34.md",
+    "description": "Escolha explícita de nome/caminho da textura ao salvar sem UUID automático"
+  },
+  {
+    "id": "LIVE-071",
+    "origin": "docs/development/WORKSPACE_RUNTIME_BINDINGS_SOURCE.md",
+    "description": "Labels alimentados por bindings/expressões exibem números sem zeros à esquerda, preservando dados originais e caminhos de textura"
+  },
+  {
+    "id": "LIVE-072",
+    "origin": "docs/development/WORKSPACE_RUNTIME_BINDINGS_SOURCE.md",
+    "description": "Diagnosticar caminho de textura calculado por binding e demonstrar conversão numérica/caminho na biblioteca offline"
+  },
+  {
+    "id": "LIVE-073",
+    "origin": "docs/development/WORKSPACE_SAVE_PERFORMANCE_SOURCE.md",
+    "description": "Contornos tracejados em controles sem visual, inclusive sem seleção"
+  },
+  {
+    "id": "LIVE-074",
+    "origin": "docs/development/WORKSPACE_SAVE_PERFORMANCE_SOURCE.md",
+    "description": "Estabilizar controles do In Game fullscreen e medir render/input/animação"
+  },
+  {
+    "id": "LIVE-075",
+    "origin": "docs/development/WORKSPACE_SAVE_PERFORMANCE_SOURCE.md",
+    "description": "Ampliar qualidade, cores, resolução e quadros na exportação GIF"
+  },
+  {
+    "id": "LIVE-076",
+    "origin": "docs/development/WORKSPACE_SAVE_PERFORMANCE_SOURCE.md",
+    "description": "Autosave configurável de rascunhos e arquivos editáveis sem sobrescrever mudanças externas"
+  },
+  {
+    "id": "LIVE-077",
+    "origin": "docs/development/WORKSPACE_SAVE_PERFORMANCE_SOURCE.md",
+    "description": "Persistir histórico completo Ctrl+Z e Redo entre fechamento de abas e relançamento"
+  },
+  {
+    "id": "LIVE-078",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "Artefatos da Torre visíveis por bindings de textura no cenário do pack"
+  },
+  {
+    "id": "LIVE-079",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "Canvas infinito com pan direito, scroll-zoom e controles fixos no viewport"
+  },
+  {
+    "id": "LIVE-080",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "Layout limpo de todas áreas, laterais recolhíveis por Ctrl+B e modo Design/Animação"
+  },
+  {
+    "id": "LIVE-081",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "Ctrl+Shift+duplo clique seleciona controle no preview e duplo clique comum permanece no texto"
+  },
+  {
+    "id": "LIVE-082",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "Inventário de teste e dados dinâmicos em painéis compactos com avançado separado"
+  },
+  {
+    "id": "LIVE-083",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "Editor de código em janela separada sincronizada com workspace"
+  },
+  {
+    "id": "LIVE-084",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "Animações autoradas preservam categorias e repetem pelos eventos corretos sem código"
+  },
+  {
+    "id": "LIVE-085",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "Chest UI responsiva acompanha viewport sem clipping divergente do Minecraft"
+  },
+  {
+    "id": "LIVE-086",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "Action Form por título fiel e Modal Form editável sem código"
+  },
+  {
+    "id": "LIVE-087",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "Modelo do cavalo visível e fluxo intuitivo para modelo/textura/bbmodel"
+  },
+  {
+    "id": "LIVE-088",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "InGame como toggle persistente e acesso temporário Alt sem ação redundante"
+  },
+  {
+    "id": "LIVE-089",
+    "origin": "docs/development/WORKSPACE_CANVAS_ANIMATION_REVIEW_SOURCE.md",
+    "description": "Navegação de canvas infinito também no editor de pixel preservando dimensões da textura e ferramentas"
+  },
+  {
+    "id": "LIVE-090",
+    "origin": "docs/development/WORKSPACE_WEB_DOCUMENTATION_CONTEXTS_SOURCE.md",
+    "description": "Contexto crafting3x3 sobrevive a cliques de categorias e transições de modos"
+  },
+  {
+    "id": "LIVE-091",
+    "origin": "docs/development/WORKSPACE_WEB_DOCUMENTATION_CONTEXTS_SOURCE.md",
+    "description": "Publicação privada de versãoweb experimental para teste com arquivos locais autorizados"
+  },
+  {
+    "id": "LIVE-092",
+    "origin": "docs/development/WORKSPACE_WEB_DOCUMENTATION_CONTEXTS_SOURCE.md",
+    "description": "Documentaçãooffline e tutorial guiado mais claros, visuais e interativos"
+  },
+  {
+    "id": "LIVE-093",
+    "origin": "docs/development/WORKSPACE_WEB_DOCUMENTATION_CONTEXTS_SOURCE.md",
+    "description": "Animação do inventário repete ao entrar no modo de dois painéis"
+  },
+  {
+    "id": "LIVE-094",
+    "origin": "docs/development/WORKSPACE_CAMERA_ORE_SOURCE.md",
+    "description": "Editor externo de imagens com copia, caminho escolhido e referencia atualizada"
+  },
+  {
+    "id": "LIVE-095",
+    "origin": "docs/development/WORKSPACE_CAMERA_ORE_SOURCE.md",
+    "description": "Canvas infinito de pixel art sem scroll, right-drag e wheel sem Ctrl"
+  },
+  {
+    "id": "LIVE-096",
+    "origin": "docs/development/WORKSPACE_CAMERA_ORE_SOURCE.md",
+    "description": "Canvas UI sem scroll e Ctrl+wheel revela ou oculta camadas"
+  },
+  {
+    "id": "LIVE-097",
+    "origin": "docs/development/WORKSPACE_CAMERA_ORE_SOURCE.md",
+    "description": "Duplo clique seleciona controle vazio ou transparente e olho de guias"
+  },
+  {
+    "id": "LIVE-098",
+    "origin": "docs/development/WORKSPACE_CAMERA_ORE_SOURCE.md",
+    "description": "Ctrl+navegacao preserva composicao em vez de isolar origem por padrao"
+  },
+  {
+    "id": "LIVE-099",
+    "origin": "docs/development/WORKSPACE_CAMERA_ORE_SOURCE.md",
+    "description": "Reset de cache e do aplicativo acessivel nas configuracoes"
+  },
+  {
+    "id": "LIVE-100",
+    "origin": "docs/development/WORKSPACE_CAMERA_ORE_SOURCE.md",
+    "description": "Invertir eixos do mouse na inspecao3D e destacar Design/Animacao"
+  },
+  {
+    "id": "LIVE-101",
+    "origin": "docs/development/WORKSPACE_CAMERA_ORE_SOURCE.md",
+    "description": "Fidelidade Realms start_screen e botoes da enchant_table"
+  },
+  {
+    "id": "LIVE-102",
+    "origin": "docs/development/WORKSPACE_CAMERA_ORE_SOURCE.md",
+    "description": "Pesquisa Ore UI com proveniencia e estilo consistente"
+  },
+  {
+    "id": "LIVE-103",
+    "origin": "docs/development/WORKSPACE_MINUTE_BINDING_SOURCE.md",
+    "description": "Simulador de bindings usa selecao correta e atualiza resultados ao editar dados/codigo"
+  },
+  {
+    "id": "LIVE-104",
+    "origin": "docs/development/WORKSPACE_MINUTE_BINDING_SOURCE.md",
+    "description": "Texto prefixado e codigos de cor preservam zeros internos"
+  },
+  {
+    "id": "LIVE-105",
+    "origin": "docs/development/WORKSPACE_INSPECTOR_BINDINGS_R51_SOURCE.md",
+    "section": "P0 — edição de pixel art",
+    "description": "Alt ativa conta-gotas temporário e soltar restaura ferramenta anterior",
+    "files": [
+      "src/texture-editor.js",
+      "src/texture-editor.css",
+      "test/texture-alt-picker-ui.js",
+      "docs/development/WORKSPACE_INSPECTOR_BINDINGS_R51_SOURCE.md"
+    ],
+    "acceptance": "Segurar Alt fora de campos de texto amostra RGBA sem escrever pixels/histórico nem trocar ferramenta-base; keyup e blur restauram ferramenta; listeners descartados ao fechar.",
+    "test": "GUI com ferramentas distintas, transparência, campos de texto e blur; regressão de editor externo e conteúdo empacotado.",
+    "status": "Testado",
+    "functionalGroup": "LIVE-FIDELITY",
+    "dependencies": "P0 persistente; preservar features e fontes originais.",
+    "implementation": "Conta-gotas temporário com estado independente, atualização visual e descarte de listener.",
+    "testResult": "R51 fonte/ASAR PASS: brush,eraser,line,selection; RGBA com alpha128, pixels iguais, release/blur e campos preservados.",
+    "remaining": "Ampliar cobertura das demais ferramentas e validar experiência humana/browser.",
+    "evidence": [
+      "docs/development/WORKSPACE_INSPECTOR_BINDINGS_R51_SOURCE.md",
+      "artifacts/v08-r51-alt-picker-current-ui.log",
+      "artifacts/v08-r51-asar-alt-picker-ui.log"
+    ]
+  },
+  {
+    "id": "LIVE-106",
+    "origin": "docs/development/WORKSPACE_JSON_DIAGNOSTICS_R52_SOURCE.md",
+    "section": "P0 — feedback e precisão da edição",
+    "description": "Sinalizar vírgulas finais toleradas pelo parser e oferecer correção precisa",
+    "files": [
+      "src/diagnostic-engine.js",
+      "test/trailing-comma-diagnostic.test.js",
+      "test/trailing-comma-monaco-ui.js",
+      "docs/development/WORKSPACE_JSON_DIAGNOSTICS_R52_SOURCE.md"
+    ],
+    "acceptance": "Aviso em cada vírgula antes de ] ou }, ignorando comentários/strings; posição exata, Quick Fix sem editar automaticamente nem invalidar prévia JSONC.",
+    "test": "Unidade com posições/valores e GUI física; pacote verificado separadamente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "dependencies": "P0 persistente, preservar features/documentos e gate integral0.8.",
+    "implementation": "Implementado na fonte e build internaR52.",
+    "testResult": "R52 unidade e GUI Monaco PASS: duas vírgulas apontadas, fonte e prévia preservadas; Quick Fix e revisão obsoleta testados.",
+    "remaining": "Validar pacote e experiência humana; ampliar cenários. Não implica fidelidade nativa integral.",
+    "evidence": [
+      "docs/development/WORKSPACE_JSON_DIAGNOSTICS_R52_SOURCE.md",
+      "artifacts/v08-r52-comma-unit.log",
+      "artifacts/v08-r52-comma-monaco-ui.log"
+    ]
+  },
+  {
+    "id": "LIVE-107",
+    "origin": "docs/development/WORKSPACE_JSON_DIAGNOSTICS_R52_SOURCE.md",
+    "section": "P0 — feedback e precisão da edição",
+    "description": "Apresentação compacta de números nos campos de keyframe preserva precisão e histórico",
+    "files": [
+      "src/numeric-presentation.js",
+      "src/animation-workspace.js",
+      "test/numeric-presentation.test.js",
+      "test/animation-numeric-presentation-ui.js",
+      "docs/development/WORKSPACE_JSON_DIAGNOSTICS_R52_SOURCE.md"
+    ],
+    "acceptance": "Número longo compacto em repouso, exato no foco; foco/blur não editam documento nem Undo; edição explícita conserva precisão e Undo restaura valor original.",
+    "test": "Unidade com posições/valores e GUI física; pacote verificado separadamente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "dependencies": "P0 persistente, preservar features/documentos e gate integral0.8.",
+    "implementation": "Implementado na fonte e build internaR52.",
+    "testResult": "R52 unidade e GUI PASS com offset negativo longo,9casas explícitas, foco/blur sem mutação e Undo.",
+    "remaining": "Validar pacote e experiência humana; ampliar cenários. Não implica fidelidade nativa integral.",
+    "evidence": [
+      "docs/development/WORKSPACE_JSON_DIAGNOSTICS_R52_SOURCE.md",
+      "artifacts/v08-r52-numeric-unit.log",
+      "artifacts/v08-r52-numeric-ui.log"
+    ]
+  },
+  {
+    "id": "LIVE-108",
+    "origin": "docs/development/WORKSPACE_LIVE_REPAIRS_R56.md",
+    "description": "Visibilidade individual de elementos no simulador sem forçar #visible global"
+  },
+  {
+    "id": "LIVE-109",
+    "origin": "docs/development/WORKSPACE_LIVE_REPAIRS_R56.md",
+    "description": "Exportar UI para pasta não-addon com fechamento completo de dependências"
+  },
+  {
+    "id": "LIVE-110",
+    "origin": "docs/development/WORKSPACE_LIVE_REPAIRS_R56.md",
+    "description": "Navegação e seleção de palavras por Ctrl+setas no Monaco"
+  },
+  {
+    "id": "LIVE-111",
+    "origin": "docs/development/WORKSPACE_INSPECTOR_VISUAL_R57.md",
+    "description": "Inspector sem blocos JSON e sem dumps extensos de referências, preservando edição avançada separada"
+  },
+  {
+    "id": "ACT-001",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 1",
+    "description": "Auditar os motores existentes sem duplicar interações",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 1 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento.",
+    "testResult": "Validações dirigidas em andamento; Minecraft ainda não validado.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ]
+  },
+  {
+    "id": "ACT-002",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 2",
+    "description": "Documentação real e Samples por versão",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 2 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento.",
+    "testResult": "Validações dirigidas em andamento; Minecraft ainda não validado.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ]
+  },
+  {
+    "id": "ACT-003",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 3",
+    "description": "Botão inicia animação em destino com evento, anims e persistência",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 3 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento. Pós-R60: editor Nova conexão compartilha regra de anexação por evento do assistente, preservando base e ações opostas; ignora mappings desativados e aceita confirmação focused configurada.",
+    "testResult": "Unidade23PASS; suíte542/541PASS/1SKIP; GUI conexão com três ciclos preview/Undo/Redo/save/reopen PASS e assistente em dois documentos PASS. Ciclo nativo Minecraft ainda pendente.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md",
+      "test/connection-plan.test.js",
+      "test/connections-ui.js",
+      "artifacts/v08-r61-event-connection-unit.log",
+      "artifacts/v08-r61-connections-ui.log"
+    ]
+  },
+  {
+    "id": "ACT-004",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 4",
+    "description": "Toggle controla visibilidade por view binding",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 4 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento.",
+    "testResult": "Validações dirigidas em andamento; Minecraft ainda não validado.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ]
+  },
+  {
+    "id": "ACT-005",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 5",
+    "description": "Investigar transições on/off nativas e ensinar alternativa",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 5 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento.",
+    "testResult": "Validações dirigidas em andamento; Minecraft ainda não validado.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ]
+  },
+  {
+    "id": "ACT-006",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 6",
+    "description": "Editor visual de ações com origem, quando, destino e parâmetros",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 6 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento.",
+    "testResult": "Validações dirigidas em andamento; Minecraft ainda não validado.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ]
+  },
+  {
+    "id": "ACT-007",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 7",
+    "description": "Grafo de conexões reais e validação de vínculos",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md",
+      "src/binding-relation.js",
+      "src/binding-relation-dialog.js",
+      "src/action-debugger-model.js",
+      "test/binding-relation-ui.js"
+    ],
+    "acceptance": "Cumprir integralmente a seção 7 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Grafo com edição e remoção seletiva de bindings locais; leitura da declaração real para não achatar herança; Undo/Redo; detecção de eventos play/reset/end coincidentes. Pós-R60: editor Nova conexão compartilha regra de anexação por evento do assistente, preservando base e ações opostas; ignora mappings desativados e aceita confirmação focused configurada.",
+    "testResult": "Unidade23PASS; suíte542/541PASS/1SKIP; GUI conexão com três ciclos preview/Undo/Redo/save/reopen PASS e assistente em dois documentos PASS. Ciclo nativo Minecraft ainda pendente.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md",
+      "artifacts/v08-r59-binding-relation-ui.log",
+      "artifacts/v08-r59-binding-relations-unit.log",
+      "test/connection-plan.test.js",
+      "test/connections-ui.js",
+      "artifacts/v08-r61-event-connection-unit.log",
+      "artifacts/v08-r61-connections-ui.log"
+    ]
+  },
+  {
+    "id": "ACT-008",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 8",
+    "description": "Timeline integrada ao editor de ações nos dois sentidos",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md",
+      "src/animation-event-dialog.js",
+      "src/animation-workspace.js",
+      "src/animation-binding.js",
+      "test/timeline-event-connection-ui.js"
+    ],
+    "acceptance": "Cumprir integralmente a seção 8 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Timeline → Reproduzir por evento → escolher botão; caminho inverso Adicionar ação → Aplicar e editar timeline. Especialização seletiva preserva outros destinos e geometria; Undo/Redo atômico.",
+    "testResult": "GUI física nos dois caminhos, repetição, midpoint40, outros usos preservados, salvar/reabrir/exportação da fonte PASS. 517unitários/516PASS/1SKIP.",
+    "remaining": "Completar todos os modos/escopos e aulas; validação Minecraft e critérios integrais continuam pendentes.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md",
+      "artifacts/v08-r59-timeline-event-ui.log",
+      "artifacts/v08-r59-timeline-event-unit.log",
+      "docs/ACTIONS_TUTORIAL.md"
+    ]
+  },
+  {
+    "id": "ACT-009",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 9",
+    "description": "Múltiplas ações, repetição, reset, concorrência e conflitos",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 9 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento. Pós-R60: editor Nova conexão compartilha regra de anexação por evento do assistente, preservando base e ações opostas; ignora mappings desativados e aceita confirmação focused configurada.",
+    "testResult": "Unidade23PASS; suíte542/541PASS/1SKIP; GUI conexão com três ciclos preview/Undo/Redo/save/reopen PASS e assistente em dois documentos PASS. Ciclo nativo Minecraft ainda pendente.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md",
+      "test/connection-plan.test.js",
+      "test/connections-ui.js",
+      "artifacts/v08-r61-event-connection-unit.log",
+      "artifacts/v08-r61-connections-ui.log"
+    ]
+  },
+  {
+    "id": "ACT-010",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 10",
+    "description": "Presets de ações configuráveis com dependências",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 10 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento.",
+    "testResult": "Validações dirigidas em andamento; Minecraft ainda não validado.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ]
+  },
+  {
+    "id": "ACT-011",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 11",
+    "description": "Quatro aulas interativas em documentos temporários",
+    "files": [
+      "src/action-training.js",
+      "src/learning-center.js",
+      "src/learning-content.js",
+      "test/action-training.test.js",
+      "test/action-tutorial-ui.js",
+      "test/action-transitions-tutorial-ui.js",
+      "test/action-advanced-tutorial-ui.js"
+    ],
+    "acceptance": "Concluir quatro aulas interativas em documento temporário: botão e animação, toggle e visibilidade, transições de entrada/saída e conflitos/diagnóstico; progresso exige as operações reais no exercício e retorno preserva o documento original.",
+    "test": "Executar testes GUI das três jornadas UI que cobrem as quatro aulas, mais testes unitários do modelo; verificar completar, reiniciar quando aplicável, retorno ao documento anterior e ausência de erros de página.",
+    "status": "Testado",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Quatro lições de ações integradas ao Learning Center. Os exercícios temporários verificam conexões aplicadas, ciclo toggle, animações opostas, canais compatíveis, conflito recusado, Undo/Redo e receptores no depurador.",
+    "testResult": "PASS em 2026-10-29: action-training.test.js (5/5), action-tutorial-ui.js, action-transitions-tutorial-ui.js e action-advanced-tutorial-ui.js. Cobrem quatro aulas e restauram o documento original. Nenhum teste Minecraft executado.",
+    "remaining": "Validação no Minecraft dos eventos de transição, ciclo nativo de tela, variante criativo e empacotamento final continuam pendentes; simulação do Studio não prova runtime do jogo.",
+    "evidence": [
+      "test/action-training.test.js",
+      "test/action-tutorial-ui.js",
+      "test/action-transitions-tutorial-ui.js",
+      "test/action-advanced-tutorial-ui.js",
+      "artifacts/v08-r61-action-tutorial.png",
+      "artifacts/v08-r61-toggle-tutorial.png",
+      "artifacts/v08-r62-transitions-tutorial.png",
+      "artifacts/v08-post-r62-advanced-tutorial.png",
+      "artifacts/v08-post-r62-advanced-debug.png"
+    ]
+  },
+  {
+    "id": "ACT-012",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 12",
+    "description": "Exemplos abríveis com preview e indicação de validação",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 12 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento.",
+    "testResult": "Validações dirigidas em andamento; Minecraft ainda não validado.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ]
+  },
+  {
+    "id": "ACT-013",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 13",
+    "description": "Depurador de eventos e diagnósticos localizados",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 13 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Depurador de eventos/receptores e divergência de IDs; indexação de emissores até10000 separada do recorte de2000relações, evitando falsos avisos de emissor posterior.",
+    "testResult": "Validações dirigidas em andamento; Minecraft ainda não validado.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md",
+      "test/action-debugger.test.js",
+      "artifacts/v08-r59-action-debugger-ui.log"
+    ]
+  },
+  {
+    "id": "ACT-014",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 14",
+    "description": "Entradas mouse, teclado, foco e gamepad quando disponível",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 14 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento.",
+    "testResult": "Validações dirigidas em andamento; Minecraft ainda não validado.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ]
+  },
+  {
+    "id": "ACT-015",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 15",
+    "description": "Medir desempenho com ações, toggles, factories e animações",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 15 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento.",
+    "testResult": "Validações dirigidas em andamento; Minecraft ainda não validado.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ]
+  },
+  {
+    "id": "ACT-016",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 16",
+    "description": "Aceitação A–L incluindo herança, múltiplos arquivos e Minecraft",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/animation-binding.js",
+      "test/button-animation-connection.test.js",
+      "test/button-animation-multifile-ui.js",
+      "test/button-animation-inherited-ui.js",
+      "test/toggle-animation-connection-ui.js",
+      "test/timeline-event-connection-ui.js",
+      "test/action-transitions-tutorial-ui.js"
+    ],
+    "acceptance": "Executar aceitação A–L do anexo. Inclui botão e animação de outro arquivo, herança, persistência/exportação, Undo/Redo, conflito, tutorial e comparação no Minecraft, sem misturar validação do Studio com runtime.",
+    "test": "Validar testes A–L por critérios distintos; para H abrir dois documentos, aplicar ação com animação compartilhada, verificar definição local resolvida, fonte compartilhada intocada, Undo/Redo, salvar/reabrir e preview. Registrar lacunas de Minecraft separadamente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "A conexão aceita animação descoberta no Registry de outro documento e materializa no arquivo da tela a cadeia e o evento especializado, sem alterar a biblioteca. A aceitação H recebeu cobertura unitária e GUI de dois documentos.",
+    "testResult": "PASS em 29/10/2026: test/button-animation-connection.test.js verifica cadeia cross-namespace sem mutar a origem; test/button-animation-multifile-ui.js escolhe shared_actions.motion em screen_pack, aplica, verifica Undo/Redo, salva e reabre o JSON e confirma evento no preview. Runtime Minecraft continua sem evidência. Cobertura adicional E em 29/10/2026: botão herdado recebe mapping específico na instância com evento novo; template/button_base e button_close permanecem inalterados; Undo/Redo, salvar/reabrir e evento no preview passam. Evidência: artifacts/v08-inherited-action-unit.log (14/14) e artifacts/v08-inherited-action-ui.log. Ainda não valida exportação completa nem Minecraft. Cobertura D repetida em 29/10/2026: `test/toggle-animation-connection-ui.js` passou para on e off, três ciclos físicos por estado no preview, preservação de mapping/toggle IDs, Undo/Redo e save. Eventos do preview não provam emissão nativa pelo Minecraft. Mojang Samples confirma os campos `toggle_on_button`/`toggle_off_button` e encaminhamento direcional condicionado no `common.toggle`; runtime ainda requer teste no jogo. Cobertura A/H ponta a ponta em 29/10/2026: `test/timeline-event-connection-ui.js` escolhe o botão no preview, conecta pelo fluxo atual, verifica evento focado sem trocar ação pressed, Undo/Redo, save/reopen e exportação de pasta com JSON idêntico; diálogo de compatibilidade 0 erros/0 avisos. Reexecução no Studio, não Minecraft. Cobertura F/G reexecutada em 29/10/2026: `test/action-transitions-tutorial-ui.js` conecta dois botões a animações de offset opostas no painel selecionado, verifica destino correto, dois ciclos abrir/fechar, geometria/clip e documento de simulação inalterado. Isso é preview do Studio, sem afirmar emissão nativa de toggle ou ciclo Minecraft.",
+    "remaining": "Critérios A–K possuem implementações/testes parciais no Studio; ainda é necessária uma reconciliação linha a linha do anexo e execução de L no Minecraft. Exportação contextual completa e comportamento nativo seguem sem validação Minecraft.",
+    "evidence": [
+      "test/button-animation-connection.test.js",
+      "test/button-animation-multifile-ui.js",
+      "artifacts/v08-multifile-action-unit.log",
+      "artifacts/v08-multifile-action-ui.log",
+      "test/button-animation-inherited-ui.js",
+      "artifacts/v08-inherited-action-unit.log",
+      "artifacts/v08-inherited-action-ui.log",
+      "test/toggle-animation-connection-ui.js",
+      "artifacts/v08-toggle-animation-connection-current.log",
+      "test/timeline-event-connection-ui.js",
+      "artifacts/v08-timeline-event-connection-current.log",
+      "test/action-transitions-tutorial-ui.js",
+      "artifacts/v08-action-transitions-current.log"
+    ]
+  },
+  {
+    "id": "ACT-017",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 17",
+    "description": "Tutoriais escritos A–C com menus reais e exportação",
+    "files": [
+      "src/action-assistant.js",
+      "src/button-animation-connection.js",
+      "src/action-training.js",
+      "src/learning-center.js",
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ],
+    "acceptance": "Cumprir integralmente a seção 17 do anexo, preservando as funcionalidades anteriores; distinguir teste do Studio e evidência nativa.",
+    "test": "Aplicar critérios e casos da seção correspondente, testar persistência/exportação e registrar explicitamente validação nativa pendente.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Auditoria das implementações existentes iniciada; novas ações com anims aditivo, presets e exercícios em desenvolvimento.",
+    "testResult": "Validações dirigidas em andamento; Minecraft ainda não validado.",
+    "remaining": "Concluir todos os critérios específicos da seção, regressão e validação nativa exigida.",
+    "evidence": [
+      "docs/development/ACTIONS_EVENTS_SOURCE.md"
+    ]
+  },
+  {
+    "id": "ACT-018",
+    "origin": "docs/development/ACTIONS_EVENTS_SOURCE.md",
+    "section": "P0 — Ações e eventos / seção 18",
+    "description": "Build interna após validação e gate integral da 0.8 preservado",
+    "files": [
+      "package.json",
+      "build-portable.cjs",
+      "scripts/release-gate.cjs",
+      "artifacts/internal-2026-10-29-r63/windows/Bedrock-UI-Studio-0.7.14-beta.3-internal-r63-windows-x64.exe",
+      "artifacts/internal-2026-10-29-r63/windows/win-unpacked/Bedrock UI Studio.exe"
+    ],
+    "acceptance": "Depois das validações do módulo, produzir e verificar um build interno versionado com o estado real do projeto, mantendo a auditoria geral da 0.8 como gate da release final.",
+    "test": "Executar suíte unitária e build Vite antes do empacotamento; verificar inicialização portátil e fluxo de ações no app empacotado; confirmar que a versão permanece 0.7.14-beta.3 e que o gate de release 0.8 continua ativo.",
+    "status": "Testado",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Implementações existentes de interações, bindings, timeline, presets, exportação e tutorial; preservar todos os IDs anteriores.",
+    "implementation": "Build Vite e pacote interno R63 Windows x64 produzidos em diretório separado. O portable launcher e win-unpacked foram verificados. R62 preservado. O empacotador oficial de release 0.8 e sua auditoria não foram alterados.",
+    "testResult": "PASS: pnpm test 548/549 (1 skip, 0 fail); pnpm build; electron-builder Windows portable; test/packaged-beta-ui.js no portable R63; test/action-advanced-tutorial-ui.js no win-unpacked R63 (screenshots desabilitados apenas nessa execução empacotada). R63 portátil 93,714,578 bytes, SHA-256 d5c3eb38895647d52ba5a79645b0175671ec5b6caaa3b88ff002842b87ee16d6; Authenticode NotSigned. R63 x64 app 234,328,064 bytes, SHA-256 43375bff37d53508f95828f20c68407f13a9a5ba4c9107cf30d558dd0778716e. A validação de runtime dentro do Minecraft permanece ausente.",
+    "remaining": "R63 é build interno 0.7.14-beta.3, não release 0.8. Não houve teste Minecraft nem distribuição/assinatura; continuam abertos todos os grupos e requisitos não verificados.",
+    "evidence": [
+      "artifacts/v08-r63-portable-smoke.log",
+      "artifacts/v08-r63-packaged-action-tutorial.log",
+      "artifacts/internal-2026-10-29-r63/windows/Bedrock-UI-Studio-0.7.14-beta.3-internal-r63-windows-x64.exe.security.json",
+      "artifacts/internal-2026-10-29-r63/windows/Bedrock-UI-Studio-0.7.14-beta.3-internal-r63-windows-x64.exe.sha256",
+      "artifacts/internal-2026-10-29-r63/windows/win-unpacked/Bedrock UI Studio.exe.security.json"
+    ]
+  },
+  {
+    "id": "LIVE-112",
+    "origin": "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+    "section": "Pedidos humanos R59",
+    "description": "Biblioteca offline organizada por bindings, animações e exemplos interativos legíveis",
+    "files": [
+      "src/reference-book.js",
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ],
+    "acceptance": "Biblioteca offline organizada por bindings, animações e exemplos interativos legíveis; preservar recursos existentes, informar incerteza e não apresentar simulação como prova nativa.",
+    "test": "Teste dirigido de UI/estado e regressão; para atualizações verificar versões/canais e fluxo offline/falha sem substituir projetos.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "implementation": "Em desenvolvimento nesta árvore.",
+    "testResult": "Verificação dirigida em andamento.",
+    "remaining": "Concluir implementação/validação no escopo completo e registrar evidências.",
+    "evidence": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ]
+  },
+  {
+    "id": "LIVE-113",
+    "origin": "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+    "section": "Pedidos humanos R59",
+    "description": "Exemplos da biblioteca usam texturas locais dos Samples/packs quando disponíveis, com alternativa explícita",
+    "files": [
+      "src/reference-book.js",
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ],
+    "acceptance": "Exemplos da biblioteca usam texturas locais dos Samples/packs quando disponíveis, com alternativa explícita; preservar recursos existentes, informar incerteza e não apresentar simulação como prova nativa.",
+    "test": "Teste dirigido de UI/estado e regressão; para atualizações verificar versões/canais e fluxo offline/falha sem substituir projetos.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "implementation": "Em desenvolvimento nesta árvore.",
+    "testResult": "Verificação dirigida em andamento.",
+    "remaining": "Concluir implementação/validação no escopo completo e registrar evidências.",
+    "evidence": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ]
+  },
+  {
+    "id": "LIVE-114",
+    "origin": "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+    "section": "Pedidos humanos R59",
+    "description": "Inversão X/Y ativada por padrão no visualizador de camadas 3D e preferência persistida",
+    "files": [
+      "src/layer-view.js",
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ],
+    "acceptance": "Inversão X/Y ativada por padrão no visualizador de camadas 3D e preferência persistida; preservar recursos existentes, informar incerteza e não apresentar simulação como prova nativa.",
+    "test": "Teste dirigido de UI/estado e regressão; para atualizações verificar versões/canais e fluxo offline/falha sem substituir projetos.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "implementation": "Em desenvolvimento nesta árvore.",
+    "testResult": "Verificação dirigida em andamento.",
+    "remaining": "Concluir implementação/validação no escopo completo e registrar evidências.",
+    "evidence": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ]
+  },
+  {
+    "id": "LIVE-115",
+    "origin": "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+    "section": "Pedidos humanos R59",
+    "description": "Atualizar Samples automaticamente quando houver nova versão e avisar progresso, sucesso ou falha",
+    "files": [
+      "src/vanilla-library.js",
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ],
+    "acceptance": "Atualizar Samples automaticamente quando houver nova versão e avisar progresso, sucesso ou falha; preservar recursos existentes, informar incerteza e não apresentar simulação como prova nativa.",
+    "test": "Teste dirigido de UI/estado e regressão; para atualizações verificar versões/canais e fluxo offline/falha sem substituir projetos.",
+    "status": "Pendente",
+    "functionalGroup": "LIVE-FIDELITY",
+    "implementation": "Pedido registrado; o verificador manual existente ainda não satisfaz o requisito.",
+    "testResult": "Verificação dirigida em andamento.",
+    "remaining": "Concluir implementação/validação no escopo completo e registrar evidências.",
+    "evidence": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ]
+  },
+  {
+    "id": "LIVE-116",
+    "origin": "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+    "section": "Pedidos humanos R59",
+    "description": "Detectar versão do Minecraft Bedrock instalada e avisar atualização disponível com fonte oficial e canal correto",
+    "files": [
+      "main.cjs",
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ],
+    "acceptance": "Detectar versão do Minecraft Bedrock instalada e avisar atualização disponível com fonte oficial e canal correto; preservar recursos existentes, informar incerteza e não apresentar simulação como prova nativa.",
+    "test": "Teste dirigido de UI/estado e regressão; para atualizações verificar versões/canais e fluxo offline/falha sem substituir projetos.",
+    "status": "Pendente",
+    "functionalGroup": "LIVE-FIDELITY",
+    "implementation": "Pedido registrado; o verificador manual existente ainda não satisfaz o requisito.",
+    "testResult": "Verificação dirigida em andamento.",
+    "remaining": "Concluir implementação/validação no escopo completo e registrar evidências.",
+    "evidence": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ]
+  },
+  {
+    "id": "LIVE-117",
+    "origin": "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+    "section": "Pedidos humanos R59",
+    "description": "Abrir UIs vanilla na Home após instalar Samples",
+    "files": [
+      "src/workspace-home.js",
+      "test/home-vanilla-ui.js"
+    ],
+    "acceptance": "Abrir UIs vanilla na Home após instalar Samples; preservar dados originais e separar teste do Studio de validação Minecraft.",
+    "test": "Verificar abrir uis vanilla na home após instalar samples com evidência reproduzível, limites e arquivos preservados.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "implementation": "Home com pesquisa e paginação limitada; abertura como referência protegida, sem editar pack.",
+    "testResult": "Home com pesquisa e paginação limitada; abertura como referência protegida, sem editar pack.",
+    "remaining": "Validação do escopo integral, regressão em build e comparação Minecraft quando aplicável.",
+    "evidence": [
+      "artifacts/v08-r59-home-vanilla-ui.log"
+    ]
+  },
+  {
+    "id": "LIVE-118",
+    "origin": "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+    "section": "Pedidos humanos R59",
+    "description": "Conter Inspector e separadores ao redimensionar a janela do Studio",
+    "files": [
+      "src/workspace-layout.js",
+      "test/workspace-resize-boundaries-ui.js"
+    ],
+    "acceptance": "Conter Inspector e separadores ao redimensionar a janela do Studio; preservar dados originais e separar teste do Studio de validação Minecraft.",
+    "test": "Verificar conter inspector e separadores ao redimensionar a janela do studio com evidência reproduzível, limites e arquivos preservados.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "implementation": "Reproduzido antes; ajuste de larguras, limites/separadores e limpeza de arraste; GUI1500/960/760/1500 aprovada.",
+    "testResult": "Reproduzido antes; ajuste de larguras, limites/separadores e limpeza de arraste; GUI1500/960/760/1500 aprovada.",
+    "remaining": "Validação do escopo integral, regressão em build e comparação Minecraft quando aplicável.",
+    "evidence": [
+      "artifacts/v08-r59-workspace-resize-ui.log"
+    ]
+  },
+  {
+    "id": "LIVE-119",
+    "origin": "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+    "section": "Pedidos humanos R59",
+    "description": "Comparar adaptação da UI ao tamanho da janela com Minecraft usando mesma composição e escala GUI",
+    "files": [
+      "src/viewport-model.js",
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ],
+    "acceptance": "Comparar adaptação da UI ao tamanho da janela com Minecraft usando mesma composição e escala GUI; preservar dados originais e separar teste do Studio de validação Minecraft.",
+    "test": "Verificar comparar adaptação da ui ao tamanho da janela com minecraft usando mesma composição e escala gui com evidência reproduzível, limites e arquivos preservados.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "implementation": "Relato humano registrado; resize do workspace é um problema separado e não comprova fidelidade nativa.",
+    "testResult": "Relato humano registrado; resize do workspace é um problema separado e não comprova fidelidade nativa.",
+    "remaining": "Validação do escopo integral, regressão em build e comparação Minecraft quando aplicável.",
+    "evidence": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ]
+  },
+  {
+    "id": "ACT-019",
+    "origin": "Pedido humano direto — ações e reset R59",
+    "section": "P0 — Ações e eventos",
+    "description": "Escolher origem/destino no preview e mapear pressed/focused preservando ações existentes",
+    "files": [
+      "src/preview-control-picker.js",
+      "src/animation-event-dialog.js",
+      "test/timeline-event-connection-ui.js"
+    ],
+    "acceptance": "Escolher origem/destino no preview e mapear pressed/focused preservando ações existentes; persistir JSON nativo, preservar outras ações e Undo/Redo; confirmar no Minecraft.",
+    "test": "Unidade, fluxo GUI, salvar/reabrir/exportar e confirmação nativa.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Composição resolvida, eventos e bindings reais do contexto.",
+    "implementation": "Implementado em fonte R59, com guardas e preservação de estruturas existentes.",
+    "testResult": "Testes dirigidos e GUI PASS; Minecraft ainda pendente.",
+    "remaining": "Validação Minecraft e regressão em distribuição interna.",
+    "evidence": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ]
+  },
+  {
+    "id": "ACT-020",
+    "origin": "Pedido humano direto — ações e reset R59",
+    "section": "P0 — Ações e eventos",
+    "description": "Controlar visibilidade por toggle visualmente com inversão e composição da condição existente",
+    "files": [
+      "src/connection-plan.js",
+      "src/action-assistant.js",
+      "test/toggle-visibility-pick-ui.js"
+    ],
+    "acceptance": "Controlar visibilidade por toggle visualmente com inversão e composição da condição existente; persistir JSON nativo, preservar outras ações e Undo/Redo; confirmar no Minecraft.",
+    "test": "Unidade, fluxo GUI, salvar/reabrir/exportar e confirmação nativa.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Composição resolvida, eventos e bindings reais do contexto.",
+    "implementation": "Implementado em fonte R59, com guardas e preservação de estruturas existentes.",
+    "testResult": "Testes dirigidos e GUI PASS; Minecraft ainda pendente.",
+    "remaining": "Validação Minecraft e regressão em distribuição interna.",
+    "evidence": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ]
+  },
+  {
+    "id": "ACT-021",
+    "origin": "Pedido humano direto — ações e reset R59",
+    "section": "P0 — Ações e eventos",
+    "description": "Reiniciar animações novas por padrão e configurar evento real de reset para fechar/reabrir/repetir",
+    "files": [
+      "src/animations.js",
+      "src/button-animation-connection.js",
+      "src/animation-event-dialog.js",
+      "test/animation-reset.test.js",
+      "src/animation-reset-policy.js",
+      "test/animation-reset-policy.test.js"
+    ],
+    "acceptance": "Reiniciar animações novas por padrão e configurar evento real de reset para fechar/reabrir/repetir; persistir JSON nativo, preservar outras ações e Undo/Redo; confirmar no Minecraft.",
+    "test": "Unidade, fluxo GUI, salvar/reabrir/exportar e confirmação nativa.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "dependencies": "Composição resolvida, eventos e bindings reais do contexto.",
+    "implementation": "Implementado em fonte R59, com guardas e preservação de estruturas existentes. R60 corrige escolha explícita de retirar reset_event na cópia local; não equivale a corrigir reset de ciclo nativo.",
+    "testResult": "Teste humano no Minecraft falhou: primeiro clique toca; fechar/reabrir não reseta e novo clique não repete. Teste do Studio passou, mas não prova comportamento nativo.",
+    "remaining": "Investigar e corrigir reset nativo; confirmar ciclo no jogo após recarga, sem mascarar o resultado com simulação.",
+    "evidence": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+      "test/animation-reset-choice-ui.js",
+      "artifacts/v08-r60-packaged-reset-choice-ui.log"
+    ]
+  },
+  {
+    "id": "ACT-022",
+    "origin": "Pedido humano direto e atualização instalada26.60,28/10/2026",
+    "section": "Revisão R59",
+    "description": "Criar animações personalizadas com endpoints no offset atual do Design, sem deslocamento inventado",
+    "files": [
+      "src/timeline.js",
+      "src/action-assistant.js",
+      "src/animation-workspace.js",
+      "test/animation-design-default.test.js"
+    ],
+    "acceptance": "Criar animações personalizadas com endpoints no offset atual do Design, sem deslocamento inventado; preservar documentos anteriores e verificar no contexto nativo.",
+    "test": "Unidade, GUI e comparação nativa/documentação oficial da versão.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "implementation": "ACT-022 implementado em fonte com regressão; LIVE-120 investigação e delta oficial registrados, integração pendente.",
+    "testResult": "Ver checkpoint R59; reset nativo humano falhou e suporte novo não é presumido.",
+    "remaining": "Validação nativa e integração integral dos recursos específicos da versão.",
+    "evidence": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md"
+    ]
+  },
+  {
+    "id": "LIVE-120",
+    "origin": "Pedido humano direto e atualização instalada26.60,28/10/2026",
+    "section": "Revisão R59",
+    "description": "Revisar compatibilidade26.60: metadados bitmap, clip_offset dos Samples novos e content errors de expressões",
+    "files": [
+      "src/text.js",
+      "src/layout.js",
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+      "brarchive.cjs",
+      "vanilla-worker.cjs",
+      "test/brarchive.test.js"
+    ],
+    "acceptance": "Revisar compatibilidade26.60: metadados bitmap, clip_offset dos Samples novos e content errors de expressões; preservar documentos anteriores e verificar no contexto nativo.",
+    "test": "Unidade, GUI e comparação nativa/documentação oficial da versão.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "priority": "P0",
+    "implementation": "ACT-022 implementado em fonte com regressão; LIVE-120 investigação e delta oficial registrados, integração pendente. Pós-R59: leitura de recursos brarchive v1 no importador de pasta; instalação real ui.brarchive183 entradas examinada. Metadados bitmap/clip_offset continuam pendentes. R60: leitura sob demanda de contêineres grandes, deduplicação idêntica/recusa de conflitos e biblioteca instalada importada com 206 UIs/4.123 imagens.",
+    "testResult": "5 testes brarchive PASS; importação real e GUI do R60 empacotado PASS, fontes preservadas. Metadados bitmap/clip_offset e validação nativa integral ainda pendentes.",
+    "remaining": "Validação nativa e integração integral dos recursos específicos da versão.",
+    "evidence": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+      "artifacts/v08-r60-installed-library-review.json",
+      "artifacts/v08-r60-packaged-installed-library-ui.log"
+    ]
+  },
+  {
+    "id": "ACT-023",
+    "origin": "Pedidos humanos diretos no chat em28/10/2026; GIF ui-render e IntegratedStorage1.2.8",
+    "section": "Foco vigente inventário/crafting",
+    "description": "Painel lateral de inventário/crafting com entrada/saída repetíveis, tamanho para criativo e edição visual reutilizável em outras UIs",
+    "files": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+      "scripts/review-integrated-storage.mjs"
+    ],
+    "acceptance": "Painel lateral de inventário/crafting com entrada/saída repetíveis, tamanho para criativo e edição visual reutilizável em outras UIs; salvar, reabrir, exportar e comparar no Minecraft, sem sobrescrever originais ou remover categorias.",
+    "test": "Testar repetição ativar/desativar, fechar/reabrir, criativo/sobrevivência e bancada; validação visual e nativa.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "implementation": "Investigação somente leitura iniciada. Inventário OreUI_API_RP usa menu_select simultaneamente em play/reset/end. IntegratedStorage possui24 documentos UI legíveis; análise de terminais com includeHidden alcança teto5000.",
+    "testResult": "Relatório estático em artifacts/v08-r59-integrated-storage-review.json; não comprova fidelidade ou funcionamento no jogo.",
+    "remaining": "Corrigir fluxo nativo repetível, oferecer configuração sem código e validar telas grandes/fidelidade/persistência.",
+    "evidence": [
+      "artifacts/v08-r59-integrated-storage-review.json"
+    ]
+  },
+  {
+    "id": "LIVE-121",
+    "origin": "Pedidos humanos diretos no chat em28/10/2026; GIF ui-render e IntegratedStorage1.2.8",
+    "section": "Foco vigente inventário/crafting",
+    "description": "Compatibilidade e criação sem código de UIs equivalentes ao IntegratedStorage1.2.8, preservando coleções, bindings, slots e entradas",
+    "files": [
+      "docs/development/WORKSPACE_LIBRARY_ACTIONS_R59.md",
+      "scripts/review-integrated-storage.mjs"
+    ],
+    "acceptance": "Compatibilidade e criação sem código de UIs equivalentes ao IntegratedStorage1.2.8, preservando coleções, bindings, slots e entradas; salvar, reabrir, exportar e comparar no Minecraft, sem sobrescrever originais ou remover categorias.",
+    "test": "Testar repetição ativar/desativar, fechar/reabrir, criativo/sobrevivência e bancada; validação visual e nativa.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "priority": "P0",
+    "implementation": "Investigação somente leitura iniciada. Inventário OreUI_API_RP usa menu_select simultaneamente em play/reset/end. IntegratedStorage possui24 documentos UI legíveis; análise de terminais com includeHidden alcança teto5000.",
+    "testResult": "Relatório estático em artifacts/v08-r59-integrated-storage-review.json; não comprova fidelidade ou funcionamento no jogo.",
+    "remaining": "Corrigir fluxo nativo repetível, oferecer configuração sem código e validar telas grandes/fidelidade/persistência.",
+    "evidence": [
+      "artifacts/v08-r59-integrated-storage-review.json"
+    ]
+  },
+  {
+    "id": "ACT-024",
+    "origin": "docs/development/LATEST_VISUAL_WORKFLOW_SOURCE.md",
+    "section": "Complementos humanos de fluxo visual",
+    "description": "Preset visual de pesquisa com compatibilidade explícita para baú/Action Form/Modal Form",
+    "files": [
+      "docs/development/LATEST_VISUAL_WORKFLOW_SOURCE.md",
+      "src/workspace-home.js",
+      "src/learning-center.js",
+      "src/settings.js"
+    ],
+    "acceptance": "Preset visual de pesquisa com compatibilidade explícita para baú/Action Form/Modal Form; interface Ore UI, ícones/tooltips e testes do fluxo real; preservar recursos existentes e distinguir suporte de contexto.",
+    "test": "Verificar entrada principal automática, revisão de aulas e edição/persistência/exportação; não presumir filtragem nativa de toda coleção.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "implementation": "Recursos existentes identificados: Home.openVanilla, Central de Aprendizado e restauração de preferências/layout. Revisão integral dos novos pedidos pendente.",
+    "remaining": "Implementar/revisar os fluxos solicitados e testar com arquivos reais.",
+    "testResult": "Nenhuma validação integral desses novos critérios nesta etapa.",
+    "evidence": [
+      "docs/development/LATEST_VISUAL_WORKFLOW_SOURCE.md"
+    ]
+  },
+  {
+    "id": "ACT-025",
+    "origin": "docs/development/LATEST_VISUAL_WORKFLOW_SOURCE.md",
+    "section": "Complementos humanos de fluxo visual",
+    "description": "Tutoriais revisitáveis de Modal Form/dropdown/pesquisa mantendo onboarding principal automático",
+    "files": [
+      "docs/development/LATEST_VISUAL_WORKFLOW_SOURCE.md",
+      "src/workspace-home.js",
+      "src/learning-center.js",
+      "src/settings.js"
+    ],
+    "acceptance": "Tutoriais revisitáveis de Modal Form/dropdown/pesquisa mantendo onboarding principal automático; interface Ore UI, ícones/tooltips e testes do fluxo real; preservar recursos existentes e distinguir suporte de contexto.",
+    "test": "Verificar entrada principal automática, revisão de aulas e edição/persistência/exportação; não presumir filtragem nativa de toda coleção.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "ACT-EVENTS",
+    "priority": "P0",
+    "implementation": "Recursos existentes identificados: Home.openVanilla, Central de Aprendizado e restauração de preferências/layout. Revisão integral dos novos pedidos pendente.",
+    "remaining": "Implementar/revisar os fluxos solicitados e testar com arquivos reais.",
+    "testResult": "Nenhuma validação integral desses novos critérios nesta etapa.",
+    "evidence": [
+      "docs/development/LATEST_VISUAL_WORKFLOW_SOURCE.md"
+    ]
+  },
+  {
+    "id": "LIVE-122",
+    "origin": "docs/development/LATEST_VISUAL_WORKFLOW_SOURCE.md",
+    "section": "Complementos humanos de fluxo visual",
+    "description": "Home com Samples, versão e atualização verificável, restauração de fábrica explícita e fonte futura de recursos próprios",
+    "files": [
+      "docs/development/LATEST_VISUAL_WORKFLOW_SOURCE.md",
+      "src/workspace-home.js",
+      "src/learning-center.js",
+      "src/settings.js"
+    ],
+    "acceptance": "Home com Samples, versão e atualização verificável, restauração de fábrica explícita e fonte futura de recursos próprios; interface Ore UI, ícones/tooltips e testes do fluxo real; preservar recursos existentes e distinguir suporte de contexto.",
+    "test": "Verificar entrada principal automática, revisão de aulas e edição/persistência/exportação; não presumir filtragem nativa de toda coleção.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "priority": "P0",
+    "implementation": "Recursos existentes identificados: Home.openVanilla, Central de Aprendizado e restauração de preferências/layout. Revisão integral dos novos pedidos pendente. Home: pesquisa de UIs da biblioteca local importada validada no R60. Proveniência/versão e demais critérios continuam abertos.",
+    "remaining": "Implementar/revisar os fluxos solicitados e testar com arquivos reais.",
+    "testResult": "Nenhuma validação integral desses novos critérios nesta etapa.",
+    "evidence": [
+      "docs/development/LATEST_VISUAL_WORKFLOW_SOURCE.md",
+      "artifacts/v08-r60-home-installed-ui.png",
+      "artifacts/v08-r60-packaged-installed-library-ui.log"
+    ]
+  },
+  {
+    "id": "LIVE-123",
+    "origin": "docs/development/BUILD_COMMUNICATION.md",
+    "section": "Entrega de cada build",
+    "description": "Capturas reais de adições funcionando e anúncio em português/inglês para Discord a cada build",
+    "files": [
+      "docs/development/BUILD_COMMUNICATION.md",
+      "docs/builds/R59_DISCORD.pt-BR.md",
+      "docs/builds/R59_DISCORD.en.md",
+      "docs/builds/R60_DISCORD.pt-BR.md",
+      "docs/builds/R60_DISCORD.en.md"
+    ],
+    "acceptance": "Cada nova build entregue tem capturas inspecionadas do artefato real e textos PT-BR/EN fiéis ao conteúdo empacotado e à validação nativa disponível.",
+    "test": "Executar fluxo no portátil com perfil temporário, conferir imagens e comparar anúncio com testes e arquivos ASAR.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "priority": "P0",
+    "implementation": "Checklist permanente; R59 e R60 com anúncios PT-BR/EN e capturas reais do executável empacotado inspecionadas.",
+    "testResult": "R60 PORTABLE e ASAR verificado PASS; screenshots de importação, Home e escolha de reset capturadas em win-unpacked do mesmo ASAR, inspecionadas. Sem envio ao Discord.",
+    "remaining": "Aplicar este critério a todas as builds futuras, preservando honestidade de escopo e validação.",
+    "evidence": [
+      "docs/development/BUILD_COMMUNICATION.md",
+      "artifacts/v08-r60-asar-verification.json",
+      "artifacts/v08-r60-packaged-reset-choice-ui.log",
+      "artifacts/v08-r60-packaged-installed-library-ui.log"
+    ]
+  },
+  {
+    "id": "LIVE-124",
+    "origin": "Conversa 29/10/2026 — Biblioteca Vanilla minimalista",
+    "section": "Workspace e recursos",
+    "description": "Reorganizar Biblioteca Vanilla com ícones, tooltips, seções e progresso contextual sem remover importação, versões, reparo ou instalação.",
+    "files": [
+      "src/vanilla-library.js",
+      "src/vanilla-library.css",
+      "src/i18n/app.en.json",
+      "test/vanilla-library-layout-ui.js",
+      "test/vanilla-library-ui.js"
+    ],
+    "acceptance": "Resumo inicial limpo, detalhes recolhidos, quatro seções por teclado, todos os comandos existentes preservados; cancelar só durante operação; layout estreito e temas/idioma legíveis.",
+    "test": "GUI em 420/900px, ações por transporte simulado, ZIP real com worker/cache e pasta instalada somente leitura; screenshots do pacote antes da entrega.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "priority": "P0",
+    "implementation": "Interface nova em fonte com quatro abas verticais por ícone, cartão da biblioteca ativa, ações por ícones e detalhe recolhido. Teste GUI de layout/dispatch PASS; importações e pacote final em verificação.",
+    "remaining": "Concluir verificação dos fluxos reais e pacote atualizado antes da entrega.",
+    "evidence": [
+      "artifacts/v08-r61-library-layout-ui.log"
+    ]
+  },
+  {
+    "id": "LIVE-125",
+    "origin": "Conversa 29/10/2026 — DJStompZone/MCBE-JSON-UI-Schemas",
+    "section": "Vocabulário e documentação JSON UI",
+    "description": "Analisar a nova referência de esquemas e incorporar propriedades úteis com proveniência, contexto correto e sem diagnósticos falsos por versão.",
+    "files": [
+      "src/supplemental-ui-catalog.js",
+      "src/ui-schema.js",
+      "src/completion.js",
+      "test/supplemental-ui-catalog.test.js",
+      "docs/development/SCHEMA_REFERENCE_REVIEW.md"
+    ],
+    "acceptance": "Comparação fixada em commit, campos históricos separados, somente fatos conferidos incorporados, tipos/contextos/snippets coerentes, nenhuma garantia nativa inventada.",
+    "test": "Comparar catálogo e esquema, conferir estrutura nos recursos locais, testar sugestões em flipbook versus offset/image/bindings e valores booleanos.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "LIVE-FIDELITY",
+    "priority": "P0",
+    "implementation": "323 propriedades revisadas por comparação; 54 candidatas anteriores. Três propriedades confirmadas em recursos locais adicionadas com descrições próprias e proveniência; 5 testes dirigidos PASS. Esquema não redistribuído.",
+    "remaining": "Revisar estruturalmente as demais candidatas e versões; execução nativa dos novos campos não validada.",
+    "evidence": [
+      "docs/development/SCHEMA_REFERENCE_REVIEW.md",
+      "artifacts/v08-r61-schema-catalog-unit.log"
+    ]
+  },
+  {
+    "id": "UI-EXPLORER-001",
+    "origin": "Pedido do usuário em 29/10/2026; captura do VS Code anexada",
+    "section": "Workspace e navegação de addons",
+    "description": "Oferecer barra lateral de atividades e árvore hierárquica navegável dos arquivos do addon no workspace.",
+    "files": [
+      "src/app.js",
+      "src/workspace-chrome.js",
+      "src/workspace-chrome.css"
+    ],
+    "acceptance": "Após abrir um pack, navegar por pastas e arquivos em árvore, pesquisar caminhos, abrir JSON/idiomas, visualizar texturas e acessar as atividades laterais existentes.",
+    "test": "Executar o harness Electron com cópia real de BR_RP e pack temporário de textura/idioma; conferir alterações, recolhimento/reabertura do painel, janela estreita e tema claro.",
+    "status": "Testado",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P1",
+    "implementation": "Árvore hierárquica de arquivos de addon, busca e abertura de JSON/LANG/texturas; barra de atividades Início, Explorer, Search, Alterações, Aprendizado e Biblioteca integrada às telas existentes.",
+    "remaining": "Validar no beta distribuível e ampliar cobertura de pastas grandes e navegação por teclado. Esta evidência não valida a release v0.8 completa.",
+    "evidence": [
+      "test/workspace-chrome-ui.js",
+      "artifacts/v08-workspace-chrome-ui.png"
+    ],
+    "testResult": "PASS node test/workspace-chrome-ui.js em 2026-10-29; abre cópia BR_RP, pesquisa/abre beacon_screen.json, acompanha alteração, recupera Explorer recolhido, mostra textura e idioma, e verifica viewport estreita e tema claro."
+  },
+  {
+    "id": "MANAGER-001",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Auditoria e arquitetura incremental",
+    "description": "Auditoria e arquitetura incremental",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Inventariar módulos atuais e escrever DESIGN.md, sem substituir stack, renderizador JSON UI ou preferências.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Inventariar módulos atuais e escrever DESIGN.md, sem substituir stack, renderizador JSON UI ou preferências.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-002",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Identidade e migração do produto",
+    "description": "Identidade e migração do produto",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Aplicar nome aprovado (proposta Strata UI) nas superfícies públicas, preservando appId, userData, UUIDs e projetos.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Aplicar nome aprovado (proposta Strata UI) nas superfícies públicas, preservando appId, userData, UUIDs e projetos.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-003",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Workspace RP e BP / PackLinker",
+    "description": "Workspace RP e BP / PackLinker",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Resolver dependências UUID/versões e associações manuais; candidatos próximos limitados; não associar por nome com UUID incompatível.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Resolver dependências UUID/versões e associações manuais; candidatos próximos limitados; não associar por nome com UUID incompatível.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-004",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Explorer unificado RP e BP",
+    "description": "Explorer unificado RP e BP",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Preservar árvores por pack, identificar HTML/CSS/JS e formulários sem executar scripts; origem e navegação claras.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Preservar árvores por pack, identificar HTML/CSS/JS e formulários sem executar scripts; origem e navegação claras.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-005",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "HBUI e dependências",
+    "description": "HBUI e dependências",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Reconhecer HTML/bundles/CSS/mídia/fontes e navegar referências; edição e preview isolados com diagnósticos.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Reconhecer HTML/bundles/CSS/mídia/fontes e navegar referências; edição e preview isolados com diagnósticos.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-006",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Preview HBUI isolado",
+    "description": "Preview HBUI isolado",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Recursos locais e interações em ambiente sem acesso irrestrito a disco/rede/processos; hot reload; diferenciar Chromium de Gameface.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Recursos locais e interações em ambiente sem acesso irrestrito a disco/rede/processos; hot reload; diferenciar Chromium de Gameface.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-007",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Perfil Gameface por versão",
+    "description": "Perfil Gameface por versão",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Avisos configuráveis CSS/eventos/fontes com origem da evidência; não prometer compatibilidade nativa nem bloquear recursos apenas por hipótese.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Avisos configuráveis CSS/eventos/fontes com origem da evidência; não prometer compatibilidade nativa nem bloquear recursos apenas por hipótese.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-008",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Rotas Ore UI",
+    "description": "Rotas Ore UI",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Extrair rotas/scope/metadados e referências estruturais; não usar somente pathname nem inventar rotas universais.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Extrair rotas/scope/metadados e referências estruturais; não usar somente pathname nem inventar rotas universais.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-009",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Vanilla HBUI e hashes",
+    "description": "Vanilla HBUI e hashes",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Descobrir instalações conhecidas, versão/bundles/hashes em leitura; atualização assistida com diff/backup/Undo, sem sobrescrita silenciosa.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Descobrir instalações conhecidas, versão/bundles/hashes em leitura; atualização assistida com diff/backup/Undo, sem sobrescrita silenciosa.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-010",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "ScriptUIParser AST",
+    "description": "ScriptUIParser AST",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Reconhecer imports, aliases, chamadas de construção/show, valores estáticos/dinâmicos e posições; Action/Modal/Message/Custom/DDUI conforme versões reais.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Reconhecer imports, aliases, chamadas de construção/show, valores estáticos/dinâmicos e posições; Action/Modal/Message/Custom/DDUI conforme versões reais.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-011",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Preview de formulários Script API",
+    "description": "Preview de formulários Script API",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Menu interativo ligado ao código; valores desconhecidos configuráveis, sem executar add-on ou inventar resultados de callbacks.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Menu interativo ligado ao código; valores desconhecidos configuráveis, sem executar add-on ou inventar resultados de callbacks.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-012",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Bridge DDUI",
+    "description": "Bridge DDUI",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Inspecionar subscriptions, tipos, data stores, commands e paths; simular eventos em isolamento, separar logs reais de mocks.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Inspecionar subscriptions, tipos, data stores, commands e paths; simular eventos em isolamento, separar logs reais de mocks.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-013",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Composição JSON UI e HBUI",
+    "description": "Composição JSON UI e HBUI",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Workspace compartilhado e overlay experimental com camadas/input/opacidade; preservar JSON UI e declarar limites nativos.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Workspace compartilhado e overlay experimental com camadas/input/opacidade; preservar JSON UI e declarar limites nativos.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-014",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Abas e sincronização",
+    "description": "Abas e sincronização",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Múltiplos arquivos e origem por pack; hot reload incremental, histórico e resolução de conflitos externos sem perda de rascunhos.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Múltiplos arquivos e origem por pack; hot reload incremental, histórico e resolução de conflitos externos sem perda de rascunhos.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-015",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Editor externo",
+    "description": "Editor externo",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Configurar VS Code/Insiders/VSCodium/Sublime/Notepad++/custom, argumentos e Ctrl+E; linha/coluna e monitoramento com conflitos.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Configurar VS Code/Insiders/VSCodium/Sublime/Notepad++/custom, argumentos e Ctrl+E; linha/coluna e monitoramento com conflitos.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-016",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Pack Builder",
+    "description": "Pack Builder",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Criar RP/BP/combinação, manifests com UUIDs e dependências; importar/exportar/reabrir mcpack/mcaddon/pasta com validação e dry run.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Criar RP/BP/combinação, manifests com UUIDs e dependências; importar/exportar/reabrir mcpack/mcaddon/pasta com validação e dry run.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-017",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "content.zipe experimental",
+    "description": "content.zipe experimental",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Somente opção explícita, zero bytes e raiz correta; diagnosticar posicionamento e versão, sem tratar mecanismo observado como API garantida.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Somente opção explícita, zero bytes e raiz correta; diagnosticar posicionamento e versão, sem tratar mecanismo observado como API garantida.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-018",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Testes completos do novo workspace",
+    "description": "Testes completos do novo workspace",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Executar os 14 fluxos do anexo incluindo doom-rp se disponível e bundles grandes; preservar desempenho e módulos anteriores.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Executar os 14 fluxos do anexo incluindo doom-rp se disponível e bundles grandes; preservar desempenho e módulos anteriores.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "MANAGER-019",
+    "origin": "UI_MANAGER_SOURCE.md — anexo integral recebido em 04/11/2026",
+    "section": "Identidade Ore UI da aplicação",
+    "description": "Identidade Ore UI da aplicação",
+    "files": [
+      "docs/development/UI_MANAGER_SOURCE.md"
+    ],
+    "acceptance": "Consultar referências fornecidas, controles consistentes, ícones com tooltips, estados legíveis, temas e painéis limpos sem remover ferramentas.",
+    "test": "Validar o fluxo com fixtures temporárias, arquivos reais fornecidos, comparação antes/depois, exportação/reabertura e regressão dos recursos existentes conforme a seção correspondente do anexo.",
+    "status": "Pendente",
+    "functionalGroup": "MANAGER",
+    "priority": "P1",
+    "implementation": "Requisito incorporado; ainda não implementado integralmente.",
+    "remaining": "Consultar referências fornecidas, controles consistentes, ícones com tooltips, estados legíveis, temas e painéis limpos sem remover ferramentas.",
+    "evidence": [],
+    "testResult": "Pendente; não equivale a suporte nativo comprovado."
+  },
+  {
+    "id": "R63-JSON",
+    "origin": "R63_TESTER_REPORTS_SOURCE.md",
+    "section": "Regressões e fidelidade P0",
+    "description": "Modo JSON ocupa a área correta e rail não encobre painéis",
+    "files": [
+      "src/preview-camera.css",
+      "src/workspace-layout.js",
+      "src/workspace-layout.css",
+      "src/workspace-chrome.js"
+    ],
+    "acceptance": "Ocultar preview no modo JSON, reservar rail com painéis recolhidos e maximização de JSON/Inspector; editor legível e utilizável.",
+    "test": "node test/activity-rail-bounds-ui.js",
+    "status": "Testado",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P0",
+    "implementation": "Correção e ensaio restrito conforme evidências.",
+    "remaining": "Regressão integrada e validação humana/nativa do escopo completo; não fecha 0.8.",
+    "evidence": [
+      "artifacts/v08-r64-rail-bounds.log"
+    ],
+    "testResult": "PASS no escopo dos logs indicados."
+  },
+  {
+    "id": "R63-GRID",
+    "origin": "R63_TESTER_REPORTS_SOURCE.md",
+    "section": "Regressões e fidelidade P0",
+    "description": "Grid com factory e template preserva células e altura de conteúdo",
+    "files": [
+      "src/layout.js"
+    ],
+    "acceptance": "UI Tester RP gera 9 células, 3 linhas de 36, altura 108 e larguras proporcionais em 480x270, 270x480 e 640x360, sem alterar original.",
+    "test": "node test/ui-tester-grid-ui.js; node --test test/grid-content-template.test.js",
+    "status": "Testado",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P0",
+    "implementation": "Correção e ensaio restrito conforme evidências.",
+    "remaining": "Regressão integrada e validação humana/nativa do escopo completo; não fecha 0.8.",
+    "evidence": [
+      "artifacts/v08-r64-ui-tester-grid.log",
+      "artifacts/v08-ui-tester-grid.json"
+    ],
+    "testResult": "PASS no escopo dos logs indicados."
+  },
+  {
+    "id": "R63-HUDSAVE",
+    "origin": "R63_TESTER_REPORTS_SOURCE.md",
+    "section": "Regressões e fidelidade P0",
+    "description": "Salvar HUD com offset dinâmico sem exceção de array",
+    "files": [
+      "src/reparent-geometry.js"
+    ],
+    "acceptance": "Diagnóstico aceita offsets dinâmicos e arrays; 12 edições/salvamentos/reaberturas em 3 HUDs copiados preservam originais.",
+    "test": "node test/hud-save-probe-ui.js; node --test test/reparent-fidelity.test.js",
+    "status": "Testado",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P0",
+    "implementation": "Correção e ensaio restrito conforme evidências.",
+    "remaining": "Regressão integrada e validação humana/nativa do escopo completo; não fecha 0.8.",
+    "evidence": [
+      "artifacts/v08-hud-save-probe-fixed-paced.log",
+      "artifacts/v08-hud-save-guard-unit.log"
+    ],
+    "testResult": "PASS no escopo dos logs indicados."
+  },
+  {
+    "id": "R63-RESOLUTION",
+    "origin": "R63_TESTER_REPORTS_SOURCE.md",
+    "section": "Regressões e fidelidade P0",
+    "description": "Calibrar escala por resolução e eliminar tremor relatado",
+    "files": [
+      "src/viewport-model.js",
+      "src/app.js"
+    ],
+    "acceptance": "Comparar resoluções físicas, GUI scale, DPI e composição real em Desktop/Pocket; reproduzir e corrigir tremor humano, sem confundir fit/zoom do editor com escala nativa.",
+    "test": "Comparar bounding boxes com capturas Minecraft equivalentes; repetir transições, input e animações nas resoluções físicas registradas.",
+    "status": "Em desenvolvimento",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P0",
+    "implementation": "Investigação/implementação ainda aberta.",
+    "remaining": "Comparar resoluções físicas, GUI scale, DPI e composição real em Desktop/Pocket; reproduzir e corrigir tremor humano, sem confundir fit/zoom do editor com escala nativa.",
+    "evidence": [
+      "artifacts/v08-r63-measured-game-transitions.json",
+      "artifacts/v08-nov4-fixed-game-transitions.json"
+    ],
+    "testResult": "Não concluído; não declarar fidelidade nativa."
+  },
+  {
+    "id": "R63-TINT",
+    "origin": "R63_TESTER_REPORTS_SOURCE.md",
+    "section": "Regressões e fidelidade P0",
+    "description": "Cor de background igual no preview e no jogo",
+    "files": [
+      "src/renderer.js"
+    ],
+    "acceptance": "Reproduzir UI do tester com background branco tingido de vermelho e conferir parâmetros efetivos/escopo/textura com captura nativa.",
+    "test": "Fixture e captura nativa equivalentes; arquivo do caso ainda não identificado.",
+    "status": "Pendente",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P0",
+    "implementation": "Investigação/implementação ainda aberta.",
+    "remaining": "Reproduzir UI do tester com background branco tingido de vermelho e conferir parâmetros efetivos/escopo/textura com captura nativa.",
+    "evidence": [],
+    "testResult": "Não concluído; não declarar fidelidade nativa."
+  },
+  {
+    "id": "R63-TOWER",
+    "origin": "R63_TESTER_REPORTS_SOURCE.md",
+    "section": "Regressões e fidelidade P0",
+    "description": "Abrir composição externa do HUD com contexto explicado",
+    "files": [
+      "src/screen-contents.js",
+      "src/addon-scenarios.js"
+    ],
+    "acceptance": "Conferir tower_hud isolado versus hud_screen, bindings/fontes herdados e oferecer navegação/contexto sem forçar visibilidade nem fabricar dados reais.",
+    "test": "Abrir ambos os arquivos reais e comparar árvore efetiva e valores de entrada iguais.",
+    "status": "Pendente",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P0",
+    "implementation": "Investigação/implementação ainda aberta.",
+    "remaining": "Conferir tower_hud isolado versus hud_screen, bindings/fontes herdados e oferecer navegação/contexto sem forçar visibilidade nem fabricar dados reais.",
+    "evidence": [],
+    "testResult": "Não concluído; não declarar fidelidade nativa."
+  },
+  {
+    "id": "MEDIA-WORKSPACE",
+    "origin": "R63_TESTER_REPORTS_SOURCE.md",
+    "section": "Regressões e fidelidade P0",
+    "description": "Navegação por UI, importação vanilla e edição externa de imagens",
+    "files": [
+      "src/app.js",
+      "src/texture-browser.js"
+    ],
+    "acceptance": "Organizar arquivos e imagens por UI, importar UI vanilla com dependências e sincronizar edições externas de código/textura com rascunhos e conflitos preservados.",
+    "test": "Abrir projeto real, importar vanilla, editar código e imagem em paralelo e verificar recarga, Undo/conflitos e exportação.",
+    "status": "Pendente",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P0",
+    "implementation": "Investigação/implementação ainda aberta.",
+    "remaining": "Organizar arquivos e imagens por UI, importar UI vanilla com dependências e sincronizar edições externas de código/textura com rascunhos e conflitos preservados.",
+    "evidence": [],
+    "testResult": "Não concluído; não declarar fidelidade nativa."
+  },
+  {
+    "id": "TESTER-STATES",
+    "origin": "R63_TESTER_REPORTS_SOURCE.md",
+    "section": "Regressões e fidelidade P0",
+    "description": "Estados e bordas de botão compreensíveis visualmente",
+    "files": [
+      "src/texture-states.js",
+      "src/learning-center.js"
+    ],
+    "acceptance": "Explicar e pré-visualizar estados normal/hover/pressed e borda, incluindo textura compartilhada e modelos de condição sem escrita manual.",
+    "test": "Tester percorre tutorial e altera borda/estados pelo Inspector com preview e exportação nativa consistente.",
+    "status": "Pendente",
+    "functionalGroup": "P0-WORKSPACE",
+    "priority": "P0",
+    "implementation": "Investigação/implementação ainda aberta.",
+    "remaining": "Explicar e pré-visualizar estados normal/hover/pressed e borda, incluindo textura compartilhada e modelos de condição sem escrita manual.",
+    "evidence": [],
+    "testResult": "Não concluído; não declarar fidelidade nativa."
+  },
+  {
+    "id": "FORMS-MULTIFILE",
+    "origin": "NOV4_CONTINUATION_SOURCE.md",
+    "description": "Action Forms por título em arquivos separados"
+  },
+  {
+    "id": "PREVIEW-SCROLL-MOUSE",
+    "origin": "NOV4_CONTINUATION_SOURCE.md",
+    "description": "Scroll no In Game e navegação por botão do meio"
+  },
+  {
+    "id": "USAGE-COMPOSITION",
+    "origin": "NOV4_CONTINUATION_SOURCE.md",
+    "description": "Navegar do componente à composição que o utiliza"
+  },
+  {
+    "id": "ANIM-KEYFRAME-DATA",
+    "origin": "ANIMATION_RESTRUCTURE_SOURCE.md",
+    "description": "Keyframes como fonte de dados e adaptador JSON UI"
+  },
+  {
+    "id": "ANIM-KEYFRAME-TIME",
+    "origin": "ANIMATION_RESTRUCTURE_SOURCE.md",
+    "description": "Timeline e transporte temporal compartilhados"
+  },
+  {
+    "id": "ANIM-KEYFRAME-INTERPOLATION",
+    "origin": "ANIMATION_RESTRUCTURE_SOURCE.md",
+    "description": "Motor de interpolação e curvas"
+  },
+  {
+    "id": "ANIM-KEYFRAME-CONTROLLER",
+    "origin": "ANIMATION_RESTRUCTURE_SOURCE.md",
+    "description": "Controller de estados, prioridades, transições e interrupções"
+  },
+  {
+    "id": "ANIM-KEYFRAME-RUNTIME",
+    "origin": "ANIMATION_RESTRUCTURE_SOURCE.md",
+    "description": "Runtime de keyframes com atualização localizada"
+  },
+  {
+    "id": "CONTAINER-ENGINE-CONTEXT",
+    "origin": "ANIMATION_RESTRUCTURE_SOURCE.md",
+    "description": "Simulação das variáveis de contexto do contêiner"
+  },
+  {
+    "id": "EDITOR-CRLF-OFFSETS",
+    "origin": "ANIMATION_RESTRUCTURE_SOURCE.md",
+    "description": "Offsets de seleção consistentes em documentos CRLF"
+  },
+  {
+    "id": "ORE-WORKSPACE-SURFACES",
+    "origin": "ANIMATION_WORKFLOW_ORE.md — pedido humano de 05/11/2026",
+    "description": "Design Ore UI no próprio aplicativo, com superfícies e estados consistentes"
+  },
+  {
+    "id": "ANIM-CREATION-WORKFLOW",
+    "origin": "ANIMATION_WORKFLOW_ORE.md — pedido humano de 05/11/2026",
+    "description": "Criar animações por elemento e propriedade com edição direta dos keyframes"
+  }
+]

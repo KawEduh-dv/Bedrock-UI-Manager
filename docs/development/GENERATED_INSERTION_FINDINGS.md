@@ -1,0 +1,14 @@
+# Inserção em descendentes gerados — 25/10/2026
+
+Anexo humano: `91790615-e74b-4490-a8d8-de129336b19c/Texto colado.txt`. O arquivo é JSON sintaticamente válido; isso não comprova semântica válida no Minecraft. Contém um override de `third_party_server_screen@common.base_screen` que atravessa controles herdados, chega a `server_form_factory` e serializa `$factory` com `long_form_0@server_form.long_form`. Ao final, duas imagens contêm o Stack Panel desenhado (size143.68×151.25; offset3.83,6.58; layer12).
+
+No layout do Studio, `$factory`/`$preview` identificam instâncias temporárias, não caminhos de autoria. `insertionPatch` tratava descendentes como herança estática e `localPropertiesPatch` materializava o caminho inteiro. O bloqueio anterior só cobria a própria factory/grid; não seus descendentes. A seleção de template também precisava remapear o nó de execução para o caminho da definição, inclusive após o gesto físico.
+
+Agora a gravação local rejeita caminhos gerados. A inserção oferece escopo explícito: template do projeto, definição compartilhada ou variante do contexto. O plano contextual cria definições herdadas e redireciona o contrato original `control_ids`/`control_name`/`grid_item_template`, sem gravar índices simulados. Controles efetivos são preservados ao anexar o filho; nenhum template compartilhado é alterado silenciosamente. O desenho continua usando geometria do pai visível para calcular size/offset, mas grava no caminho autoral escolhido.
+
+Testes: `test/generated-insertion.test.js`, `test/generated-insertion-ui.js`, `test/draw-controls-ui.js`. Cobrem factory com duas instâncias, duas imagens aninhadas, controles/bindings irmãos, outro contexto, variante local e template compartilhado; escolha/cancelamento, arraste físico, tamanho/offset, Undo/Redo, exportação/salvamento e reabertura. Não executar scripts de add-ons. Nenhuma prova nativa de Minecraft está implícita nesses testes.
+
+O anexo e os packs não foram sobrescritos. A correção previne novas gravações desse caminho; não recupera automaticamente o JSON já produzido. A definição externa `fnaf_power.fnaf_power_main_panel` e suas dependências não foram localizadas nos JSONs pesquisados em Downloads nesta etapa. Sem essa origem, remover ou substituir a cadeia antiga poderia descartar controles. Recuperação deve usar backup/diff e dependências reais, em cópia revisável, nunca inventar a estrutura ausente.
+
+
+Atualização: origem encontrada em development_resource_packs/OreUI_API_RP/ui. Cópia recuperada em artifacts/recovery-91790615/server_form.json, com relatório/hashes REPORT.json. O Stack Panel anterior já tinha filhos; o novo foi adicionado como stack_panel_2 preservando geometry/layer e fontes. ASAR GUI com o pack real passou; isto não valida fidelidade nativa/condições no Minecraft.

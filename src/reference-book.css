@@ -1,0 +1,397 @@
+.reference-book {
+  width: min(1120px, 95vw);
+  height: min(850px, 92vh);
+  padding: 14px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.reference-header,
+.reference-tools,
+.reference-title,
+.reference-demo-tools,
+.reference-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.reference-header h2 {
+  flex: 1;
+  font-size: 18px;
+  margin: 3px 0 10px;
+}
+.reference-book button svg {
+  width: 18px;
+  height: 18px;
+}
+.reference-header button,
+.reference-tools > button,
+.reference-title > button,
+.reference-demo-tools button,
+.reference-pages button {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  padding: 6px;
+}
+.reference-tools {
+  margin: 12px 0 0;
+}
+.reference-tools input {
+  flex: 1;
+  min-width: 100px;
+}
+.reference-status {
+  font-size: 11px;
+  color: var(--muted);
+  min-height: 16px;
+}
+.reference-columns {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 16px;
+  height: calc(100% - 145px);
+  min-height: 0;
+}
+.reference-list,
+.reference-detail {
+  overflow: auto;
+  min-width: 0;
+  scrollbar-gutter: stable;
+}
+.reference-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-right: 1px solid var(--line);
+  padding-right: 10px;
+}
+.reference-entry {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 3px;
+  flex: none;
+  min-height: 46px;
+  padding: 7px 9px;
+}
+.reference-entry small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.reference-entry[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--select-bg, #35512b);
+}
+.reference-title h3 {
+  flex: 1;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: 19px;
+}
+.reference-title button[aria-pressed='true'],
+.reference-tools button[aria-pressed='true'] {
+  outline: 1px solid var(--accent);
+}
+.reference-detail p {
+  line-height: 1.5;
+}
+.reference-detail small {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.reference-detail dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 12px;
+  font-size: 12px;
+}
+.reference-detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.reference-detail dt {
+  color: var(--muted);
+}
+.reference-detail pre {
+  white-space: pre-wrap;
+  max-height: 200px;
+  overflow: auto;
+  word-break: break-word;
+  background: var(--code-bg);
+  padding: 8px;
+}
+.reference-origin {
+  width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+  white-space: normal;
+  margin: 5px 0;
+}
+.reference-canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+  border: 1px solid var(--line);
+  margin: 10px 0;
+  image-rendering: pixelated;
+}
+.reference-code {
+  display: block;
+  width: 100%;
+  height: 200px;
+  font:
+    12px Consolas,
+    monospace;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.reference-notes {
+  display: block;
+  width: 100%;
+  min-height: 75px;
+  resize: vertical;
+  box-sizing: border-box;
+  margin-top: 6px;
+}
+.reference-detail > label {
+  display: block;
+  margin: 18px 0;
+}
+.reference-demo-tools {
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.reference-demo-tools input {
+  flex: 1;
+  min-width: 80px;
+}
+.reference-pages {
+  justify-content: space-between;
+  margin: 6px 0;
+}
+@media (max-width: 760px) {
+  .reference-columns {
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .reference-book {
+    padding: 8px;
+  }
+  .reference-detail dl {
+    grid-template-columns: 1fr;
+  }
+  .reference-tools select {
+    max-width: 125px;
+  }
+}
+
+.reference-book {
+  font:
+    13px Segoe UI,
+    Arial,
+    sans-serif;
+  background: var(--panel);
+  color: var(--text);
+}
+.reference-book h2,
+.reference-book h3 {
+  font-family: inherit;
+}
+
+/* Keep the lesson and its live example readable at every workspace size. */
+.reference-book {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 20px 70px #0008;
+  padding: 20px;
+}
+.reference-header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.reference-header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.reference-columns {
+  height: calc(100% - 150px);
+  gap: 20px;
+}
+.reference-entry {
+  border-radius: 5px;
+  background: transparent;
+  border: 1px solid transparent;
+  min-height: 50px;
+}
+.reference-entry:hover {
+  background: var(--panel-hover, var(--code-bg));
+  border-color: var(--line);
+}
+.reference-entry[aria-pressed='true'] {
+  box-shadow: inset 3px 0 var(--accent);
+  border-color: var(--accent);
+  background: var(--select-bg, #35512b);
+}
+.reference-detail {
+  padding: 4px 12px 24px 2px;
+}
+.reference-title {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  z-index: 1;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.reference-steps {
+  list-style: none;
+  counter-reset: lesson;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.reference-steps li {
+  counter-increment: lesson;
+  position: relative;
+  padding: 10px 12px 10px 42px;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  line-height: 1.5;
+}
+.reference-steps li::before {
+  content: counter(lesson);
+  position: absolute;
+  left: 12px;
+  top: 11px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.reference-demo-tools {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--code-bg);
+}
+.reference-demo-tools > label {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.reference-demo-tools > label input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 5px;
+}
+.reference-canvas {
+  box-sizing: border-box;
+  width: 100% !important;
+  background: var(--code-bg);
+  border-radius: 6px;
+}
+.reference-detail > details {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 12px 0;
+  padding: 10px;
+}
+.reference-detail > details > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 600;
+}
+.reference-detail > details[open] > summary {
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.reference-demo-tools button[aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+}
+@media (max-width: 760px) {
+  .reference-book {
+    padding: 10px;
+  }
+  .reference-columns {
+    gap: 10px;
+  }
+  .reference-detail {
+    padding-right: 4px;
+  }
+  .reference-steps li {
+    padding-left: 30px;
+  }
+  .reference-steps li::before {
+    left: 8px;
+  }
+}
+
+.reference-book button {
+  color: var(--text);
+  background: var(--code-bg);
+  box-shadow: none;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.reference-book button:hover {
+  color: var(--text);
+  background: var(--panel-hover, var(--panel));
+  border-color: var(--accent);
+  outline: none;
+}
+.reference-book .reference-entry {
+  color: var(--text);
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}
+.reference-book .reference-entry strong {
+  color: inherit;
+}
+.reference-book .reference-entry[aria-pressed='true'] {
+  background: var(--select-bg, #35512b);
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.reference-group {
+  flex: none;
+  min-width: 0;
+}
+.reference-group > summary {
+  padding: 10px 5px;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.reference-group .reference-group {
+  margin-left: 10px;
+  border-left: 1px solid var(--line);
+  padding-left: 6px;
+}
+.reference-group .reference-entry {
+  width: 100%;
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+}
+.reference-anchor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 34px);
+  gap: 4px;
+  padding: 4px;
+}
+.reference-anchor-grid button {
+  width: 34px;
+  height: 30px;
+  font:
+    20px Segoe UI,
+    sans-serif;
+  padding: 0;
+}
+.reference-property-widget output {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}

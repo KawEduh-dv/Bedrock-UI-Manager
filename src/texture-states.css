@@ -1,0 +1,90 @@
+.state-textures > select {
+  width: 100%;
+  margin: 4px 0 8px;
+}
+.state-textures .hint {
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.state-textures details {
+  margin: 8px 0;
+}
+.state-texture-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 7px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.state-texture-row > strong,
+.state-texture-row > p,
+.state-texture-row > input,
+.state-texture-row > select,
+.state-texture-row > button {
+  grid-column: 1/-1;
+}
+.state-texture-row img {
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: repeating-conic-gradient(#7775 0 25%, #aaa3 0 50%) 0/10px 10px;
+}
+.state-texture-row code {
+  overflow-wrap: anywhere;
+  font-size: 10px;
+  align-self: center;
+}
+.state-texture-row button {
+  white-space: normal;
+  text-align: left;
+}
+.state-texture-row > p {
+  margin: 0;
+}
+.state-texture-row > p:last-child:empty {
+  display: none;
+}
+
+.state-texture-row > .state-texture-edit {
+  grid-column: 1;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  position: relative;
+  border-color: var(--accent);
+}
+.state-texture-edit img {
+  width: 44px;
+  height: 44px;
+}
+.state-texture-edit > svg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  background: var(--accent);
+  color: var(--panel);
+  box-sizing: border-box;
+}
+.state-texture-tools {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.state-texture-tools > button,
+.state-textures > button {
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
+  padding: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.state-texture-tools svg,
+.state-textures > button > svg {
+  width: 18px;
+  height: 18px;
+}

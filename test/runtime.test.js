@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Registry, chooseRoot} from '../src/model.js';
+import {layout} from '../src/layout.js';
+import {Interactions} from '../src/interaction.js';
+import {sampleAnimation} from '../src/animations.js';
+import {traceParameter, occurrences} from '../src/trace.js';
+test('screen root selection skips helper controls and animation definitions', () => { const r=new Registry(); const d={namespace:'ui',first:{type:'label'},fade:{anim_type:'alpha'},'actual@base.screen':{}}; r.set([d,{namespace:'base',screen:{type:'screen'}}]); assert.equal(chooseRoot(d,'server_form.json',r),'actual@base.screen'); });
+test('toggle interaction publishes source binding and selects visible state without source edits', () => { const d={namespace:'a',main:{type:'panel',controls:[{toggle:{type:'toggle',size:[40,20],checked_control:'on',unchecked_control:'off',controls:[{on:{type:'label',text:'On'}},{off:{type:'label',text:'Off'}}]}}]}}; const before=JSON.stringify(d),r=new Registry();r.set([d]);const interactions=new Interactions();const scene=layout(d,'main',r,480,270,{}, {interactions});const toggle=scene.items.find(n=>n.value.type==='toggle');interactions.activate(toggle,scene.items);const after=layout(d,'main',r,480,270,{}, {interactions});assert(after.items.some(n=>n.value.text==='On'));assert(!after.items.some(n=>n.value.text==='Off'));assert.equal(interactions.bindings['#toggle.toggle_state'],true);assert.equal(JSON.stringify(d),before); });
+test('animation interpolation and chained values use the same namespace registry', () => {const r=new Registry(), d={namespace:'a',fade:{anim_type:'alpha',from:0,to:1,duration:1,next:'@a.move'},move:{anim_type:'offset',from:[0,0],to:[20,40],duration:1}};r.set([d]);assert.equal(sampleAnimation('@a.fade',.5,r,d).value,.5);assert.deepEqual(sampleAnimation('@a.fade',1.5,r,d).value,[10,20]);});
+test('binding tracing respects aliases and token boundaries',()=>{const r=new Registry(),d={namespace:'a',main:{type:'label',text:'$caption',$caption:'#title_text'}};r.set([d]);const scene=layout(d,'main',r,480,270,{}, {overrides:{'#title_text':'Hello'}});assert.equal(traceParameter(scene,'#title_text').length,1);assert.equal(occurrences('"#title_text" "#title_text_long"','#title_text').length,1);});

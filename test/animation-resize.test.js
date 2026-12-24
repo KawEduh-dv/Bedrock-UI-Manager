@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {Registry} from '../src/model.js';import {layout} from '../src/layout.js';import {dragRect} from '../src/drag.js';import {animationResizeValues} from '../src/animation-resize.js';
+const handles=['nw','n','ne','e','se','s','sw','w'];
+const close=(actual,expected)=>{for(const key of ['x','y','w','h'])assert(Math.abs(actual[key]-expected[key])<1e-5,`${key}: ${actual[key]} != ${expected[key]}`);};
+test('all eight animation resize handles survive independent native JSON layout with nine anchors and percent geometry',()=>{
+ for(const anchor of ['top_left','top_middle','top_right','left_middle','center','right_middle','bottom_left','bottom_middle','bottom_right'])for(const handle of handles){
+  const child={type:'panel',anchor_from:anchor,anchor_to:anchor,size:['50%','40%'],offset:['10%+2px','5%-1px']},data={namespace:'resize',main:{type:'panel',size:[300,180],controls:[{child}]}},r=new Registry();r.set([data]);const node=layout(data,'main',r,640,360).items.find(n=>n.runtimeName==='child'),rect=dragRect(node,17,-9,handle),values=animationResizeValues(node,child,rect),next=structuredClone(data);Object.assign(next.main.controls[0].child,values);const r2=new Registry();r2.set([next]);close(layout(next,'main',r2,640,360).items.find(n=>n.runtimeName==='child'),rect);assert.equal(child.size[0],'50%');
+ }
+});
+test('resize compensates only anchors used by Grid and Stack placement, and keeps unknown dynamic geometry intact',()=>{
+ for(const parent of [{type:'grid',grid_dimensions:[1,1]},{type:'stack_panel',orientation:'horizontal'},{type:'stack_panel',orientation:'vertical',use_child_anchors:true},{type:'stack_panel',orientation:'horizontal',use_child_anchors:true}])for(const handle of handles){const child={type:'panel',anchor_from:'center',anchor_to:'center',size:[100,60],offset:[10,15]},data={namespace:'resize',main:{...parent,size:[300,180],controls:[{child}]}},r=new Registry();r.set([data]);const node=layout(data,'main',r,640,360).items.find(n=>n.runtimeName==='child'),rect=dragRect(node,13,7,handle),values=animationResizeValues(node,child,rect),next=structuredClone(data);Object.assign(next.main.controls[0].child,values);const r2=new Registry();r2.set([next]);close(layout(next,'main',r2,640,360).items.find(n=>n.runtimeName==='child'),rect);}
+ const node={x:0,y:0,w:100,h:60,value:{anchor_to:'center'}};assert.throws(()=>animationResizeValues(node,{size:'$dynamic',offset:[0,0]},{x:0,y:0,w:110,h:60}),/dinâmica/);assert.deepEqual(animationResizeValues(node,{size:[100,60],offset:[0,0]},node),{});
+});

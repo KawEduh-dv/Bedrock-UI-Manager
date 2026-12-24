@@ -1,0 +1,102 @@
+.variable-studio {
+  height: 340px;
+  min-height: 180px;
+  max-height: 55vh;
+  resize: vertical;
+  overflow: auto;
+  flex: 0 0 auto;
+  border-top: 2px solid var(--accent);
+  background: var(--panel);
+}
+.variable-studio[hidden] {
+  display: none;
+}
+.variable-studio > header {
+  padding: 6px 10px;
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.variable-studio > header strong {
+  flex: 1;
+}
+.variable-studio > nav {
+  display: flex;
+  gap: 4px;
+  overflow: auto;
+  padding: 5px 10px;
+}
+.variable-studio > input {
+  margin: 3px 10px;
+  width: calc(100% - 20px);
+}
+.variable-studio-body {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(250px, 1fr);
+  gap: 12px;
+  min-height: 150px;
+  padding: 4px 10px;
+}
+.variable-studio-list,
+.variable-studio-detail {
+  min-width: 0;
+  max-height: 330px;
+  overflow: auto;
+}
+.variable-studio-entry {
+  display: block;
+  text-align: left;
+  white-space: normal;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.variable-studio-detail {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.variable-studio-detail label {
+  display: block;
+}
+.variable-studio-detail input:not([type='checkbox']):not([type='color']),
+.variable-studio-detail textarea {
+  width: 100%;
+  margin: 5px 0;
+}
+.variable-studio-detail p,
+.variable-studio-list p {
+  overflow-wrap: anywhere;
+}
+.variable-studio button {
+  white-space: normal;
+}
+.variable-studio-detail button {
+  margin: 3px;
+}
+.variable-studio > p {
+  padding: 0 10px;
+}
+.variable-studio-list article {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.variable-dependency-graph {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.6fr) 16px minmax(100px, 1fr);
+  gap: 4px;
+  align-items: start;
+}
+.variable-dependency-graph > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.context-edit-scope {
+  border-left: 3px solid var(--accent);
+  padding: 6px;
+  overflow-wrap: anywhere;
+}
+.context-edit-scope p {
+  font-size: 10px;
+  color: var(--muted);
+}

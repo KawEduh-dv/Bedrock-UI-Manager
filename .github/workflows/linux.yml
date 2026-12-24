@@ -1,0 +1,65 @@
+name: Linux build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/linux.yml'
+      - 'scripts/test-linux-package.sh'
+      - 'scripts/prepare-rust-frontend.cjs'
+      - 'rust-app/**'
+      - 'docs/distribution/**'
+      - 'pnpm-lock.yaml'
+
+permissions:
+  contents: read
+
+jobs:
+  linux-amd64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev xvfb xauth xdotool dbus-x11 imagemagick
+      - run: pnpm install --frozen-lockfile
+      - run: node scripts/prepare-rust-frontend.cjs
+      - name: Restore Cargo dependencies and build cache
+        id: cargo-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            rust-app/target
+          key: linux-app-${{ runner.os }}-${{ hashFiles('rust-app/Cargo.lock') }}-${{ github.sha }}
+          restore-keys: |
+            linux-app-${{ runner.os }}-${{ hashFiles('rust-app/Cargo.lock') }}-
+      - name: Compile and package
+        working-directory: rust-app
+        run: pnpm dlx @tauri-apps/cli@2.12.6 build --bundles deb -- --locked
+      - name: Save Cargo dependencies and build cache
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            rust-app/target
+          key: ${{ steps.cargo-cache.outputs.cache-primary-key }}
+      - name: Validate from extracted Debian package
+        run: bash scripts/test-linux-package.sh
+      - name: Upload Linux prerelease candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: bedrock-ui-manager-linux-amd64
+          path: artifacts/linux-release/
+          if-no-files-found: error

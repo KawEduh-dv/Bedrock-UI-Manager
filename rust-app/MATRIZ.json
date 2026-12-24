@@ -1,0 +1,297 @@
+[
+  {
+    "name": "clearRuntimeCache",
+    "status": "parcial",
+    "limitation": "Limpeza seletiva do cache não migrada; preferências preservadas."
+  },
+  {
+    "name": "importedCopies",
+    "status": "parcial",
+    "limitation": "Resumo/abertura implementados; limpeza e tracking de cópias pendentes."
+  },
+  {
+    "name": "externalTexture",
+    "status": "parcial",
+    "limitation": "Escolha e edição implementadas; todos os casos de cópia protegida não validados."
+  },
+  {
+    "name": "paletteResource",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "renderExport",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "behaviorSource",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "documentation",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "registerUi",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "saveProjectText",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "saveProjectUi",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "copyResources",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "inspectFile",
+    "status": "nucleo_testado",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "acceptDependency",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "watchResources",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "reloadResources",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "vanillaLibrary",
+    "status": "parcial",
+    "limitation": "Instalar, cancelar, progresso, falha/repetição, ativação e exclusão implementados; download testado por HTTP local e legado real; todos os formatos e releases ainda precisam de validação."
+  },
+  {
+    "name": "vanillaBase",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "gameFonts",
+    "status": "testado_na_instalacao_local",
+    "limitation": "Aquisição automática da instalação e carregamento das três famílias validados; download Five não confirmado e identificação manual genérica pendente."
+  },
+  {
+    "name": "thirdPartyNotices",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "vanillaSound",
+    "status": "parcial",
+    "limitation": "Arquivos soltos; bancos FSB pendentes."
+  },
+  {
+    "name": "derivedTexture",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "recipeLibrary",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "entityDefaults",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "entityAsset",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "library",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "open",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "folder",
+    "status": "parcial",
+    "limitation": "Descoberta RP/BP por UUID e versão, incluindo dependência reversa, implementada; links/junctions e casos completos ainda pendentes."
+  },
+  {
+    "name": "samples",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "read",
+    "status": "nucleo_testado",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "diskState",
+    "status": "nucleo_testado",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "index",
+    "status": "nucleo_testado",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "image",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "imageSnapshot",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "imageHash",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "save",
+    "status": "nucleo_testado",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "recents",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "recentEntries",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "recentThumbnail",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "removeRecent",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "openRecent",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "openRequested",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "defaults",
+    "status": "parcial",
+    "limitation": "Fontes locais e base; migração automática do perfil antigo pendente."
+  },
+  {
+    "name": "archive",
+    "status": "parcial",
+    "limitation": "ZIP/MCPACK/MCADDON básicos; seleção entre múltiplos packs e reuso por hash pendentes."
+  },
+  {
+    "name": "addSource",
+    "status": "parcial",
+    "limitation": "Seleção de pasta implementada; fontes por link pendentes."
+  },
+  {
+    "name": "removeSource",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "importImage",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "choosePackFolder",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "createPack",
+    "status": "nucleo_testado",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "exportPreview",
+    "status": "parcial",
+    "limitation": "Contagem e plano básico implementados; detalhes completos ainda em validação."
+  },
+  {
+    "name": "exportFolder",
+    "status": "parcial",
+    "limitation": "Exportação implementada; fidelidade de comentários do catálogo consolidado ainda pendente."
+  },
+  {
+    "name": "exportZip",
+    "status": "parcial",
+    "limitation": "Exportação implementada; fidelidade de comentários do catálogo consolidado ainda pendente."
+  },
+  {
+    "name": "reindexProject",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "context",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "closeSaved",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "closeDiscarded",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "saveTextureProject",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "recovery",
+    "status": "parcial",
+    "limitation": "JSON, texto e bytes implementados; todos os tipos de rascunho ainda não validados."
+  },
+  {
+    "name": "fullScreen",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  },
+  {
+    "name": "clickSound",
+    "status": "implementado_nao_validado_integralmente",
+    "limitation": "A implementação do contrato não comprova todos os fluxos da interface."
+  }
+]

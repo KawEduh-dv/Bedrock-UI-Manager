@@ -1,0 +1,29 @@
+.animation-graph-panel {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.animation-graph-panel > select {
+  justify-self: start;
+  min-height: 32px;
+  max-width: 100%;
+}
+
+.animation-graph-panel .animation-easing-graph {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+
+.animation-graph-summary {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .animation-graph-panel > select {
+    min-height: 44px;
+  }
+}

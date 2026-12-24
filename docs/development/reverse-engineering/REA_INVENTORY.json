@@ -1,0 +1,69 @@
+{
+  "recordedAt": "2026-10-24T09:01:26.501089+00:00",
+  "package": {
+    "name": "Microsoft.MinecraftUWP",
+    "packageVersion": "1.26.5203.0",
+    "root": "C:/Program Files/WindowsApps/Microsoft.MinecraftUWP_1.26.5203.0_x64__8wekyb3d8bbwe"
+  },
+  "method": "Read-only AppX query and bounded filesystem inventory; no native rendering observation",
+  "resources": [
+    {
+      "path": "data/resource_packs/vanilla/contents.json",
+      "classification": "resolved",
+      "uiDeclarations": 207
+    },
+    {
+      "path": "data/resource_packs/vanilla/ui",
+      "classification": "declared",
+      "looseFilesFound": 0,
+      "limitation": "207 declared paths unavailable as loose files; not proof of missing runtime resources"
+    },
+    {
+      "path": "data/resource_packs/vanilla/__brarchive/ui.brarchive",
+      "classification": "packaged",
+      "bytes": 3227928,
+      "header32": "7d2725b1a0527026b800000001000000165f676c6f62616c5f7661726961626c",
+      "zipRecognized": false,
+      "payloadInterpretation": "unknown"
+    },
+    {
+      "path": "data/gui/dist",
+      "classification": "available-file",
+      "files": 1219,
+      "runtimeRole": "unknown for each file"
+    },
+    {
+      "path": "data/resource_packs/vanilla/font",
+      "classification": "available-file",
+      "files": 179,
+      "extensions": {
+        ".ttf": 1,
+        ".dat": 1,
+        ".fontdata": 177
+      }
+    },
+    {
+      "path": "data/resource_packs/vanilla/texts",
+      "classification": "available-file",
+      "files": 30,
+      "extensions": {
+        ".lang": 29,
+        ".json": 1
+      }
+    },
+    {
+      "path": "data/renderer/materials",
+      "classification": "available-file",
+      "files": 158,
+      "extensions": {
+        ".bin": 157,
+        ".json": 1
+      }
+    }
+  ],
+  "accessLimits": [
+    "WindowsApps root listing denied; exact registered package accessible",
+    "Native decompiler providers unavailable",
+    "No runtime use proven by filename or strings"
+  ]
+}

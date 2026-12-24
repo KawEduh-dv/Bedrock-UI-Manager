@@ -1,0 +1,67 @@
+body.studio-workspace .studio-menu-panel > .studio-menu-group {
+  margin-top: 3px;
+  padding: 3px 5px 4px;
+  border-top: 1px solid var(--ore-border-soft, #686868);
+}
+body.studio-workspace .studio-menu-panel > .studio-menu-group > summary {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 6px;
+  color: var(--ore-text, #f7f7f7);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  list-style: none;
+}
+body.studio-workspace .studio-menu-panel > .studio-menu-group > summary::-webkit-details-marker { display: none; }
+body.studio-workspace .studio-menu-panel > .studio-menu-group > summary::before {
+  content: '›';
+  width: 16px;
+  flex: 0 0 16px;
+  color: var(--ore-text-muted, #c9c9c9);
+  font-size: 18px;
+  line-height: 1;
+}
+body.studio-workspace .studio-menu-panel > .studio-menu-group[open] > summary::before { content: '⌄'; }
+body.studio-workspace .studio-menu-panel > .studio-menu-group > summary:hover,
+body.studio-workspace .studio-menu-panel > .studio-menu-group > summary:focus-visible { background: var(--ore-panel-hover, #515151); outline: 1px solid var(--ore-focus, #7ed9ff); }
+body.studio-workspace .studio-menu-panel > .studio-menu-group > button[role="menuitem"] {
+  display: flex;
+  width: 100%;
+  min-height: 31px;
+  margin: 1px 0;
+  padding-inline: 7px;
+  color: var(--ore-text, #f7f7f7) !important;
+  text-align: start;
+}
+
+body.studio-workspace .studio-menu-panel > details.studio-menu-promoted {
+  margin-block: 2px;
+  border-top: 1px solid var(--ore-border-soft, #686868);
+}
+body.studio-workspace .studio-menu-panel > details.studio-menu-promoted > summary {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 7px;
+  color: var(--ore-text, #f7f7f7);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+body.studio-workspace .studio-menu-panel > details.studio-menu-promoted > summary::-webkit-details-marker { display: none; }
+body.studio-workspace .studio-menu-panel > details.studio-menu-promoted > summary::before {
+  content: '›';
+  width: 16px;
+  flex: 0 0 16px;
+  color: var(--ore-text-muted, #c9c9c9);
+  font-size: 18px;
+  line-height: 1;
+}
+body.studio-workspace .studio-menu-panel > details.studio-menu-promoted[open] > summary::before { content: '⌄'; }
+body.studio-workspace .studio-menu-panel > details.studio-menu-promoted > summary:hover,
+body.studio-workspace .studio-menu-panel > details.studio-menu-promoted > summary:focus-visible {
+  background: var(--ore-panel-hover, #515151);
+  outline: 1px solid var(--ore-focus, #7ed9ff);
+}

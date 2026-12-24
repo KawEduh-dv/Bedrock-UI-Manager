@@ -1,0 +1,42 @@
+{
+  "provenance": {
+    "source": "Anexo de sessão antiga cceba273-f948-4e65-a187-d6718a77d28b/Texto colado.txt",
+    "sha256": "76932bcfcfa0e0b702b3844ae778e4f7bd5ceb7942876a82e01703acd39952b6",
+    "note": "Exact minute image control extracted from the human-provided immutable attachment; mutable working pack not used as a test fixture."
+  },
+  "control": {
+    "type": "image",
+    "texture": "#minute_texture",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "anchor_to": "center",
+    "anchor_from": "center",
+    "offset": [
+      0.67,
+      0.33
+    ],
+    "layer": 2,
+    "bindings": [
+      {
+        "binding_name": "#form_text"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "('%.13s' * #form_text)",
+        "target_property_name": "#minute"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "('%.12s' * #minute)",
+        "target_property_name": "#minute_variable"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "('textures/ui/generator/clock/minute/minute' + (#minute - #minute_variable))",
+        "target_property_name": "#minute_texture"
+      }
+    ]
+  }
+}

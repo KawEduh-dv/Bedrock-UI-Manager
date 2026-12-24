@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {inflateSync} from 'node:zlib';const {tgaToPNG}=createRequire(import.meta.url)('../tga.cjs');
+function tga(type,depth,descriptor,pixels,w=2,h=1){const b=Buffer.alloc(18);b[2]=type;b.writeUInt16LE(w,12);b.writeUInt16LE(h,14);b[16]=depth;b[17]=descriptor;return Buffer.concat([b,Buffer.from(pixels)]);}
+function raw(png){let offset=8,data=[];while(offset<png.length){const n=png.readUInt32BE(offset);if(png.toString('ascii',offset+4,offset+8)==='IDAT')data.push(png.subarray(offset+8,offset+8+n));offset+=n+12;}return [...inflateSync(Buffer.concat(data))];}
+test('TGA converts BGRA, orientation and alpha into PNG pixels',()=>{assert.deepEqual(raw(tgaToPNG(tga(2,32,40,[0,0,255,128,0,255,0,255]))),[0,255,0,0,128,0,255,0,255]);assert.deepEqual(raw(tgaToPNG(tga(2,24,48,[0,0,255,0,255,0]))),[0,0,255,0,255,255,0,0,255]);});
+test('TGA RLE/grayscale decode and malformed packets fail explicitly',()=>{assert.deepEqual(raw(tgaToPNG(tga(11,8,32,[129,77]))),[0,77,77,77,255,77,77,77,255]);assert.throws(()=>tgaToPNG(tga(10,24,32,[130,0,0,255])),/excede/);assert.throws(()=>tgaToPNG(tga(2,24,32,[0])),/truncados/);assert.throws(()=>tgaToPNG(tga(2,24,32,[],65535,65535)),/Dimensões/);});
+

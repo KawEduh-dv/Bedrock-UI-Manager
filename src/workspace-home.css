@@ -1,0 +1,300 @@
+#workspace-home {
+  position: fixed;
+  inset: 38px 0 0;
+  z-index: 100;
+  background: var(--bg);
+  overflow: auto;
+  font:
+    14px 'Segoe UI',
+    sans-serif;
+}
+#workspace-home[hidden] {
+  display: none;
+}
+.studio-home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 30px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+.studio-home-header button {
+  letter-spacing: 0;
+}
+.studio-home-content {
+  max-width: 1150px;
+  margin: auto;
+  padding: 44px 40px;
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 20px 40px;
+}
+.studio-home-intro {
+  grid-column: 1/-1;
+  border-left: 4px solid var(--accent);
+  padding: 2px 22px;
+  margin-bottom: 20px;
+}
+.studio-home-intro h1 {
+  font-size: 28px;
+  font-weight: 500;
+  margin: 4px 0 10px;
+}
+.studio-home-intro p {
+  color: var(--muted);
+}
+.studio-home-content h2 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.studio-home-actions {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.studio-home-actions button,
+.studio-home-header button,
+.studio-home-recent-tools button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid transparent;
+  padding: 9px;
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+}
+.studio-home-actions button:hover,
+.studio-home-header button:hover {
+  border-color: var(--line);
+  background: var(--panel);
+}
+.studio-home-recent {
+  grid-column: 2;
+  grid-row: 2/4;
+}
+.studio-home-recent-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.studio-home-recent-tools input {
+  flex: 1;
+  min-width: 120px;
+}
+.studio-home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.studio-home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  text-align: left;
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+}
+.studio-home-card:hover {
+  border-color: var(--accent);
+}
+.studio-home-card .studio-command-icon {
+  width: 38px;
+  height: 38px;
+  color: var(--accent);
+}
+.studio-home-card strong {
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.studio-home-card small {
+  width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  color: var(--muted);
+}
+.studio-home-card time {
+  font-size: 10px;
+  color: var(--muted);
+}
+.studio-home-list .studio-home-cards {
+  display: flex;
+  flex-direction: column;
+}
+.studio-home-list .studio-home-card {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 5px 12px;
+  padding: 12px;
+}
+.studio-home-list .studio-home-card svg {
+  grid-row: 1/4;
+  width: 28px;
+  height: 28px;
+}
+@media (max-width: 800px) {
+  .studio-home-content {
+    padding: 24px;
+    grid-template-columns: 190px 1fr;
+    gap: 20px;
+  }
+}
+
+.new-pack-dialog,
+.screen-link-dialog {
+  width: min(620px, 92vw);
+}
+.new-pack-dialog .field,
+.screen-link-dialog .field {
+  display: flex;
+  width: 100%;
+  margin: 0 0 10px;
+}
+.new-pack-dialog .field input,
+.screen-link-dialog .field select {
+  width: 100%;
+  box-sizing: border-box;
+}
+.new-pack-destination {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.new-pack-problem {
+  color: #e0736b;
+  min-height: 1em;
+}
+.new-pack-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.screen-link-dialog pre {
+  max-height: 220px;
+  overflow: auto;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.addon-source-note {
+  color: var(--warning, #d7b05a);
+  margin: 4px 8px 8px;
+  white-space: normal;
+}
+
+#workspace-home button {
+  color: var(--text) !important;
+}
+#workspace-home button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#workspace-home .studio-home-card:hover,
+#workspace-home .studio-home-card:focus-visible,
+#workspace-home .studio-home-card:active {
+  background: var(--surface);
+  color: var(--text) !important;
+  outline-color: var(--accent);
+}
+#workspace-home .studio-home-card strong {
+  color: var(--text);
+}
+#workspace-home .studio-home-card small,
+#workspace-home .studio-home-card time {
+  color: var(--muted);
+}
+.studio-home-card .studio-recent-thumbnail {
+  width: 100%;
+  height: 110px;
+  object-fit: contain;
+  background: #111;
+  image-rendering: pixelated;
+}
+.studio-home-list .studio-recent-thumbnail {
+  grid-row: 1/4;
+  width: 60px;
+  height: 45px;
+}
+.studio-home-list .studio-home-card:has(.studio-recent-thumbnail) {
+  grid-template-columns: 60px 1fr;
+}
+
+.studio-recent-pack {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  font-size: 11px;
+}
+.studio-recent-pack > img,
+.studio-recent-pack > .studio-command-icon {
+  width: 26px !important;
+  height: 26px !important;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+.studio-recent-pack > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.studio-home-list .studio-recent-pack {
+  grid-column: 2;
+}
+
+.home-vanilla-browser {
+  width: min(780px, 92vw);
+  max-height: 86vh;
+  overflow: auto;
+}
+.home-vanilla-browser > input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.home-vanilla-browser > div:first-of-type {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px;
+}
+.home-vanilla-browser button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.home-vanilla-browser button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-vanilla-browser button small {
+  color: var(--muted);
+  margin-left: auto;
+  font-size: 10px;
+}
+.home-vanilla-browser button svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}

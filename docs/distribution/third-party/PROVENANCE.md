@@ -1,0 +1,8 @@
+# Upstream notices for the Windows ZIP
+
+The versioned texts in this directory supplement the notices packaged by Cargo. They do not change this application's license.
+
+- **Microsoft WebView2 SDK 1.0.3800.47**. The official [NuGet package](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3800.47) provides `build/native/x64/WebView2Loader.dll` and `LICENSE.txt`. The x64 file has SHA-256 `86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5`, matching the distributed file. `WEBVIEW2-SDK-LICENSE.txt` is the package license.
+- **alloc-stdlib 0.3.0**. The crate archive's VCS metadata points to the [upstream source and notice at 0a81fd69](https://github.com/dropbox/rust-alloc-no-stdlib/blob/0a81fd6928ea3b33c8cd484aa4575d50ffb98012/LICENSE). The upstream text is copied as `DROPBOX-ALLOC-LICENSE.txt`.
+- **webview2-com 0.39.1**, **webview2-com-sys 0.39.1** and **webview2-com-macros 0.8.1**. The respective crate archives reference [edc2caf8](https://github.com/wravery/webview2-rs/blob/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE) and [dffa41a8](https://github.com/wravery/webview2-rs/blob/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE). The notices are byte-identical and copied as `WEBVIEW2-RS-LICENSE.txt`.
+- **selectors 0.38.0**. The crate declares MPL-2.0 and the source header names MPL 2.0. The distribution includes the [canonical Mozilla license text](https://www.mozilla.org/media/MPL/2.0/index.815ca599c9df.txt). The exact Source Code Form is available in the [published selectors 0.38.0 crate](https://static.crates.io/crates/selectors/selectors-0.38.0.crate).

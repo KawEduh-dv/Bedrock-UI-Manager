@@ -1,0 +1,48 @@
+.distribution-dialog {
+  box-sizing: border-box;
+  width: min(46rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  padding: 1.25rem;
+  line-height: 1.5;
+}
+
+.distribution-controls {
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-block: 1rem;
+}
+
+.distribution-dialog select,
+.distribution-dialog button {
+  min-height: 2.75rem;
+  max-width: 100%;
+}
+
+.distribution-content {
+  max-height: min(45vh, 24rem);
+  overflow: auto;
+  padding: .75rem;
+  margin-block: 1rem;
+  border: 1px solid currentColor;
+  overflow-wrap: anywhere;
+}
+
+.distribution-dialog :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 32rem) {
+  .distribution-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (forced-colors: active) {
+  .distribution-dialog :focus-visible {
+    outline-color: Highlight;
+  }
+}

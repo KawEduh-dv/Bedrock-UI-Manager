@@ -1,0 +1,24 @@
+.studio-home-entry {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.studio-home-entry > .studio-home-card {
+  flex: 1;
+  min-width: 0;
+}
+.studio-home-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.studio-home-remove:hover,
+.studio-home-remove:focus-visible {
+  border-color: var(--accent);
+}

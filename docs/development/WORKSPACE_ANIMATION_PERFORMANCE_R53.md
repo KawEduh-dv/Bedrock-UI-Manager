@@ -1,0 +1,15 @@
+# R53 — índices de cena e investigação de estabilidade
+
+P0 continua: tremor relatado não considerado resolvido. Escopo: reuso dos índices por chave/profundidade enquanto scene.items conserva identidade estrutural. O layout cria nova lista quando árvore muda; texto incremental também cria nova lista. Estado/visibilidade/valores são lidos dos nós atuais. WeakMap não mantém cenas encerradas vivas. Eliminadas construções repetidas de Map/sort em visibleTracks, updatePaintAnimations e draw; fontes JSON não alteradas.
+
+Medição antes/depois na mesma máquina,1amostra por condição (não benchmark estatístico nem prova de ganho geral): inventário vanilla real841controles,5faixas interpretadas e26avançadas preservadas; timeline p50 10.3→9.8ms e p95 16.5→14ms; InGame só2frames, insuficiente para conclusão. Cenário sintético509controles/8faixas: p95 normal4.3→4.5ms, InGame4→4ms, timeline5.4→5.8ms. Resultado misto, sem afirmar melhora geral. Nenhuma nova prova Minecraft. Hash do original vanilla preservado pelo teste.
+
+Teste de12 fases inline/fullscreen em4 escalas reais Electron (1,1.1,1.25,0.9),400labels+input: geometria estável,0redesenho/resize de backing em30frames ociosos porfase, controles a10px do canto, sem overflow.4sessões de digitação preservam DOM/foco/fonte e0resolução completa porinput. Antes/depois passaram. Não reproduz ambiente/draft do usuário e não encerra REAL-009/WORK-007.
+
+Computer Use: janela real observada em27/10, estava aberta com server_form e alterações não salvas. Um clique no controle de preview não demonstrou entrada no InGame; não concluir pelo screenshot. Captura seguinte foi cancelada pelo usuário com Escape; nenhuma entrada adicional feita. Não retomar controle sem nova autorização humana. Prosseguido apenas em testes isolados. Nenhum save no projeto humano.
+
+Unitários494total,493PASS,0FAIL,1SKIP(EXER2ausente). Novo teste inicialmente chamou layout com assinatura errada; corrigido no fixture, sem alterar contrato. Dois testes provam reuso/invalidação e leitura viva de hidden/alpha/animação finalizada. Arquivos de evidência listados na matriz; logs ASAR/launcher só contam quando PASS.
+
+Portátil interno0.7.14-beta.3 R53: artifacts/internal-2026-10-28-r53/windows/Bedrock-UI-Studio-0.7.14-beta.3-windows-x64.exe;118269270bytes;SHA256c543d649af27ae5b4f72c43e3977a4ca4a829db391b4589e6265c12a05c68f8e. ASAR3d42c5a9678f738f76408d0428b4d92deee4204ee2d0af592959c1f96bfbc08a,271entradas/45arquivos iguais ao dist/plataforma porhash. NotSigned; sem novo scan ou reputação. WebR41 intacta; não é0.8. Preservados todos os IDs e beacon.
+
+Próxima ação: perfilar cenário real com animação contínua e binding de geometria/dependências (caminho que exige resolução completa), reproduzir bug prolongado/contextos e manter fidelidade/módulos da matriz. Não aplicar correção de jitter sem reprodução. Não usar REA para código-fonte ordinário; Minecraft nativo segue com acesso EPERM anterior, sem bypass. Meta ativa/auditoria integral não aprovada. Última consulta uso25%5h/10%semana; limiar humano estritamente<9, renovar antes de desligamento, salvar estado e aviso normal60s sem forçar.

@@ -1,0 +1,61 @@
+#viewport.preview-camera {
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: block !important;
+  touch-action: none;
+  min-width: 0;
+  min-height: 0;
+}
+#viewport.preview-camera > #canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+#viewport.preview-camera.panning,
+#viewport.preview-camera.panning > #canvas {
+  cursor: grabbing !important;
+}
+#viewport.preview-camera > .canvas-label {
+  pointer-events: none;
+  z-index: 2;
+}
+#viewport.preview-camera > .viewport-resize-handle {
+  z-index: 3;
+}
+
+.studio-workspace #viewport.preview-camera {
+  overflow: clip !important;
+}
+
+.studio-workspace #viewport > #preview-quick-tools {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  z-index: 8;
+  margin: 0;
+  padding: 3px;
+  background: var(--panel, var(--bg));
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  max-width: calc(100% - 16px);
+}
+#preview-structure-guides[aria-pressed='true'] {
+  color: var(--accent);
+  background: #82bd5820;
+}
+
+.studio-workspace #preview-structure-guides[aria-pressed='true'] {
+  color: var(--accent) !important;
+  background: #82bd5820 !important;
+}
+
+/* Code-only mode must win over the camera display rule. Fullscreen lives outside .views. */
+.views.code > #viewport.preview-camera,
+#viewport.preview-camera[hidden] {
+  display: none !important;
+}

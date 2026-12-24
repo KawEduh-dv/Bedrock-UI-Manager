@@ -1,0 +1,117 @@
+.texture-browser {
+  width: min(1100px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+}
+.texture-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.texture-filters input {
+  flex: 1;
+  min-width: 180px;
+}
+.texture-filters select {
+  max-width: 240px;
+}
+.texture-body {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 350px;
+  gap: 16px;
+  margin: 12px 0;
+}
+.texture-grid {
+  height: 390px;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  align-content: start;
+  gap: 6px;
+}
+.texture-grid button {
+  min-width: 0;
+  word-break: break-all;
+  white-space: normal;
+  font-size: 11px;
+  height: 122px;
+  overflow: hidden;
+}
+.texture-grid img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin: auto;
+  image-rendering: pixelated;
+  background: repeating-conic-gradient(#777 0 25%, #aaa 0 50%) 0/12px 12px;
+}
+.texture-detail {
+  max-height: 450px;
+  overflow: auto;
+}
+.texture-detail pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+.texture-comparison {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  max-height: 240px;
+}
+.texture-comparison img,
+.texture-comparison canvas {
+  display: block;
+  width: 128px;
+  max-width: none;
+  min-height: 64px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: repeating-conic-gradient(#777 0 25%, #aaa 0 50%) 0/12px 12px;
+}
+.texture-comparison .pixel-grid {
+  outline: 1px solid #72c84b;
+  filter: drop-shadow(1px 0 0 #0006);
+}
+.texture-browser > input {
+  width: 100%;
+}
+@media (max-width: 800px) {
+  .texture-body {
+    grid-template-columns: 1fr;
+  }
+  .texture-detail {
+    max-height: 250px;
+  }
+}
+
+.texture-tile {
+  position: relative;
+  min-width: 0;
+}
+.texture-tile > button:first-child {
+  width: 100%;
+}
+.texture-grid .texture-tile-edit {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-color: var(--accent);
+  background: var(--panel);
+}
+.texture-tile-edit svg {
+  width: 16px;
+  height: 16px;
+}
+.texture-filters > button > svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+  vertical-align: middle;
+}

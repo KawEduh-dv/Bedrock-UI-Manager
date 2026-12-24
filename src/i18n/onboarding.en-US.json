@@ -1,0 +1,52 @@
+{
+  "welcome": "Welcome to Bedrock UI Manager — Private Beta",
+  "intro": "Edit JSON UI locally. Import official vanilla resources for a better preview, or start with your own files.",
+  "start": "Start tutorial",
+  "skip": "Explore on my own",
+  "never": "Do not show again",
+  "next": "Next",
+  "back": "Back",
+  "finish": "Finish",
+  "close": "Skip tutorial",
+  "install": "Install automatically",
+  "manual": "Import manually",
+  "later": "Skip for now",
+  "help": "Help",
+  "again": "Restart tutorial",
+  "show": "Show welcome on startup",
+  "feedback": "Report a problem",
+  "report": "Review this report before sharing",
+  "saveReport": "Download report",
+  "steps": [
+    [
+      "Open or create a UI",
+      "Start with the toolbar: New creates a document, Open JSON opens a file and Open pack opens a resource pack folder. Open ZIP and the export commands are in the File menu.",
+      ".studio-toolstrip"
+    ],
+    [
+      "Vanilla base (optional)",
+      "The official game resources make the preview more faithful. Install them with one click, import a folder or ZIP, or skip this step. Later, they are in the Resources menu.",
+      ".studio-menubar"
+    ],
+    [
+      "Draw a control",
+      "Select a container in the Hierarchy, pick a drawing tool and drag on the preview. The gesture sets size and position; hold Shift to turn snapping off.",
+      ".studio-draw-tools"
+    ],
+    [
+      "Select and adjust",
+      "Click a control on the preview to select it. Drag to move it and use the handles to resize it. Ctrl+Z undoes the last step.",
+      "#viewport"
+    ],
+    [
+      "Edit in the Inspector",
+      "With a control selected, the Inspector shows its properties: size, anchors, texture and interactions. Each field has help in the icon next to it.",
+      ".right"
+    ],
+    [
+      "Save and continue",
+      "The Save icon on the toolbar writes the file (Ctrl+S); the first time you choose a name and folder. When you finish, the Learning Center opens with guided exercises.",
+      ".studio-toolstrip"
+    ]
+  ]
+}

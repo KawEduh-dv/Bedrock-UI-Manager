@@ -1,0 +1,13 @@
+import {launchTestApp} from './launch-test-app.js';import fs from 'node:fs/promises';import path from 'node:path';import os from 'node:os';import assert from 'node:assert/strict';
+const temp=await fs.mkdtemp(path.join(os.tmpdir(),'studio-home-')),file=path.join(temp,'recent-project.json');await fs.writeFile(file,JSON.stringify({namespace:'home_test',main:{type:'label',size:[140,24],text:'Recent document'}}));let app;
+try{
+ for(const restart of [false,true]){
+  app=await launchTestApp({temp,env:{...process.env,STUDIO_TEST:'1'}});const p=await app.firstWindow();await p.waitForFunction(()=>window.studioTest?.ready,null,{timeout:120000});await app.app.evaluate(({BrowserWindow})=>{BrowserWindow.getAllWindows()[0].show();});
+  if(!restart){await app.app.evaluate(({dialog},file)=>dialog.showOpenDialog=async()=>({canceled:false,filePaths:[file]}),file);await p.evaluate(async()=>{window.studioTest.addDocument((await window.studio.open())[0]);});}
+  const before=await p.evaluate(()=>window.studioTest.getDocument().text);await p.locator('#studio-menu-file>summary').click();await p.locator('#workspace-home-open').click();await p.locator('.studio-home-card').waitFor();assert.equal(await p.locator('.studio-home-card').count(),1);assert.equal(await p.evaluate(()=>window.studioTest.getDocument().text),before);
+  await p.getByRole('searchbox',{name:'Buscar recentes',exact:true}).fill('missing');assert.equal(await p.locator('.studio-home-card').count(),0);await p.getByRole('searchbox',{name:'Buscar recentes',exact:true}).fill('recent-project');await p.getByRole('button',{name:'Alternar lista e grade',exact:true}).click();await p.screenshot({path:'artifacts/v08-workspace-home-ui.png'});
+  await p.locator('.studio-home-card').click();await p.waitForFunction(()=>window.studioTest.getDocument().data.namespace==='home_test'&&document.getElementById('workspace-home').hidden&&window.studioTest.getScene().items.some(n=>n.runtimeName==='main'&&n.value.text==='Recent document'));assert.equal(await p.evaluate(()=>window.studioTest.getScene().items.find(n=>n.runtimeName==='main').value.text),'Recent document');
+  const rejected=await p.evaluate(async()=>{try{await window.studio.openRecent('C:/not-authorized.json');return false;}catch{return true;}});assert(rejected);await app.close();app=null;
+ }
+ assert.equal(JSON.parse(await fs.readFile(file,'utf8')).main.text,'Recent document');console.log('PASS Home menu, real recent metadata, search/list, document preservation, reopen after application restart and rejection of unrecorded paths; original file unchanged');
+}finally{if(app)await app.close();await fs.rm(temp,{recursive:true,force:true,maxRetries:5});}

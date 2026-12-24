@@ -1,0 +1,9 @@
+# Texto formatado§ — 25/10/2026
+
+Causa encontrada: textLines removia os códigos com regex e renderer desenhava cada linha inteira em uma cor. Agora sectionTextRuns conserva trechos, códigos de cor Bedrock, reset, bold/italic e metadado de obfuscation; formattedTextLines faz wrapping preservando os estilos e usa métricas visíveis. Texto original permanece intacto para bindings/expressões/slicing. Renderer e hover usam o desenho por trecho, com alinhamento/sombra; tooltip usa largura dos trechos.
+
+Fonte: https://learn.microsoft.com/en-us/minecraft/creator/reference/content/rawmessagejson?view=minecraft-bedrock-stable . Nesta referência Bedrock, m/n são cores, não strike/underline Java. Códigos estendidos são distinguidos e r reinicia os estilos. Isso não comprova métricas/fonte/cores/fidelidade perfeita em todos os renderizadores do Minecraft. O metadado k ainda não anima obfuscation; não prometer suporte visual integral desse efeito.
+
+test/section-text.test.js cobre reset/estilos, códigos estendidos e sem efeito, literais desconhecidos, quebra, alinhamento/sombra e imutabilidade. test/section-text-ui.js na fonte confirmou480 pixels amarelos e315 ciano no canvas, três labels resolvidos com mesmo texto via literal, binding e LANG; fonte/revisão inalteradas. Exemplo: §eTime: 06:00 AM §bPower: 100. Regressão completa379/379 unitários PASS, tooltip nativo GUI PASS. Captura artifacts/v08-section-text.png.
+
+Comparação real do Action Form ainda pendente: os arquivos fornecidos usam cortes %.7s e %.28s, subtração de texto e referências de contexto; corrigir cor não corrige automaticamente geometria, condições, foco/fontes ou protocolo de extração. O simulador não avalia JavaScript `${x}` digitado literalmente: precisa receber os valores resultantes do BP (sem executar scripts de terceiros). Avaliação exata de expressões do jogo e novo cenário equivalente devem ser demonstrados antes de afirmar equivalência nativa.

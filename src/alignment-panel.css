@@ -1,0 +1,98 @@
+.alignment-panel {
+  position: fixed;
+  margin: 0;
+  z-index: 1000;
+  width: 276px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--border, #555);
+  background: var(--panel, #252b2e);
+  color: var(--text, #eee);
+  box-shadow: 0 6px 22px #0005;
+  border-radius: 6px;
+}
+.alignment-panel header {
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.alignment-panel header strong {
+  flex: 1;
+}
+.alignment-panel button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+.alignment-panel button:hover,
+.alignment-panel button:focus-visible {
+  background: #83b94c24;
+  border-color: #83b94c;
+  outline-offset: 2px;
+}
+.alignment-panel button:disabled {
+  opacity: 0.32;
+}
+.alignment-panel svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.alignment-panel select {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.alignment-actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+  border-bottom: 1px solid #8884;
+}
+.alignment-actions:first-of-type button {
+  flex: 1 0 25%;
+}
+.alignment-dimensions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.alignment-dimensions label {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+}
+.alignment-dimensions input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 4px;
+}
+.alignment-panel output,
+.alignment-panel p {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.alignment-panel p {
+  min-height: 36px;
+  margin: 10px 0 0;
+}
+body.light .alignment-panel {
+  background: #f3f5f1;
+  color: #20271d;
+}

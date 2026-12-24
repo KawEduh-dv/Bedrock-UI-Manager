@@ -1,0 +1,55 @@
+.recovery-dialog {
+  width: min(640px, 92vw);
+  max-height: 85vh;
+  box-sizing: border-box;
+  overflow: auto;
+}
+.recovery-dialog > h2 {
+  margin: 0 0 8px;
+}
+.recovery-dialog > p {
+  margin: 0 0 12px;
+  font-size: 12px;
+}
+.recovery-dialog ul {
+  display: grid;
+  gap: 8px;
+  max-height: 50vh;
+  margin: 0 0 12px;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.recovery-dialog li {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.recovery-dialog li strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.recovery-dialog-path {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.recovery-dialog-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.recovery-dialog-message:empty {
+  display: none;
+}
+.recovery-dialog-message {
+  color: var(--text);
+}
+.recovery-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

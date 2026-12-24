@@ -1,0 +1,186 @@
+.studio-menu-panel.studio-preview-settings {
+  left: var(--preview-settings-left, auto) !important;
+  right: auto;
+  width: min(360px, calc(100vw - 18px));
+  padding: 10px;
+  gap: 8px;
+  overflow: auto;
+  max-height: 75vh;
+}
+.preview-settings-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.studio-preview-settings .preview-settings-tabs > [aria-selected='true'] {
+  background: color-mix(in srgb, var(--accent) 20%, var(--panel)) !important;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+.preview-settings-body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.preview-settings-body[hidden] {
+  display: none !important;
+}
+.preview-settings-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+}
+.preview-settings-field > input,
+.preview-settings-field > select {
+  min-width: 0;
+  flex: 1;
+  width: 0;
+  margin: 0;
+  max-width: none;
+  box-sizing: border-box;
+}
+.preview-settings-field > input[type='number'] {
+  width: 72px;
+  min-width: 55px;
+}
+.preview-settings-field > svg {
+  flex: 0 0 18px;
+}
+.preview-settings-field input[type='range'] {
+  width: 100%;
+  min-width: 80px;
+}
+.preview-option-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.preview-option-toggle {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 44px;
+  height: 32px;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.preview-option-toggle:has(input:checked) {
+  background: color-mix(in srgb, var(--accent) 18%, var(--panel));
+  border-color: var(--accent);
+}
+.preview-option-toggle input {
+  margin: 0;
+  width: 13px;
+  height: 13px;
+}
+.studio-preview-settings .studio-command-caption {
+  display: none !important;
+}
+.studio-preview-settings .studio-icon-action {
+  width: 32px !important;
+  max-width: 32px !important;
+}
+.preview-settings-actions {
+  display: flex;
+  gap: 5px;
+}
+.preview-selection-options > summary {
+  padding: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.preview-selection-options > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin: 6px 0;
+}
+.preview-selection-options .hint {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.studio-preview-settings .preview-settings-remaining {
+  padding: 0 !important;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: transparent;
+}
+.studio-preview-settings .preview-settings-remaining:empty {
+  display: none;
+}
+.studio-preview-settings .preview-settings-status {
+  display: block;
+  flex: none !important;
+  width: auto !important;
+  height: auto !important;
+  white-space: normal !important;
+  line-height: 1.4;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.studio-preview-settings .animation-player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.studio-preview-settings .animation-player-bar > .preview-settings-field {
+  flex: 1 1 100%;
+  width: 100%;
+}
+
+.preview-settings-actions:empty {
+  display: none;
+}
+
+.render-export-dialog {
+  width: min(460px, 90vw);
+  padding: 20px;
+}
+.render-export-dialog > section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.render-export-dialog label {
+  display: grid;
+  gap: 5px;
+}
+.render-export-dialog label[hidden] {
+  display: none;
+}
+.render-export-dialog input,
+.render-export-dialog select {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.render-export-dialog p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.render-export-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.render-export-dialog footer button {
+  width: 40px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

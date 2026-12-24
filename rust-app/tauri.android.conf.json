@@ -1,0 +1,11 @@
+{
+  "productName": "Bedrock UI Manager",
+  "bundle": {
+    "icon": [
+      "frontend/branding/icon-256.png"
+    ],
+    "android": {
+      "versionCode": 8003005
+    }
+  }
+}

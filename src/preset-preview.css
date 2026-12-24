@@ -1,0 +1,64 @@
+.vanilla-preset-preview {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--border, #45514d);
+  background: var(--panel, #20282b);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+.vanilla-preset-preview canvas {
+  max-width: 100%;
+  height: auto !important;
+  object-fit: contain;
+  border: 1px solid var(--border, #45514d);
+}
+.vanilla-preset-preview figcaption {
+  font-size: 11px;
+  color: var(--muted, #abb8b2);
+  line-height: 1.5;
+  max-width: 480px;
+}
+
+.vanilla-preset-advanced {
+  margin: 10px 0;
+}
+.vanilla-preset-advanced summary {
+  cursor: pointer;
+  padding: 10px;
+  border: 1px solid var(--border, #45514d);
+}
+.vanilla-elements {
+  max-width: 840px;
+}
+.vanilla-elements > p:first-of-type {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.compound-preset-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.compound-preset-form[hidden] {
+  display: none;
+}
+.compound-preset-form label {
+  display: grid;
+  gap: 5px;
+}
+.compound-preset-form label:has(textarea),
+.compound-preset-form > p {
+  grid-column: 1/-1;
+}
+.compound-preset-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+.compound-preset-form > p {
+  font-size: 11px;
+  color: var(--muted);
+}

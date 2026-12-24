@@ -1,0 +1,696 @@
+@font-face {
+  font-family: MinecraftNoto;
+  src: url('./fonts/NotoSans-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+:root {
+  font-family: MinecraftNoto, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  --panel: #313233;
+  --surface: #48494a;
+  --line: #1b1b1c;
+  --muted: #b1b2b5;
+  --accent: #86d562;
+  --text: #f4f4f4;
+  --bg: #202021;
+  background: var(--bg);
+  color: var(--text);
+}
+body.light {
+  --panel: #e1e2e5;
+  --surface: #c9cacc;
+  --line: #646566;
+  --muted: #454647;
+  --accent: #276b1c;
+  --text: #202021;
+  --bg: #b6b7b9;
+}
+header {
+  background: var(--panel);
+  padding: 12px 16px;
+  gap: 18px;
+  border-bottom: 3px solid #171718;
+  box-shadow: inset 0 2px #ffffff12;
+}
+.brand {
+  font-family: MinecraftTen, MinecraftNoto, sans-serif;
+  min-width: 206px;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.brand b {
+  color: #86d562;
+}
+.brand small {
+  font:
+    10px MinecraftNoto,
+    sans-serif;
+  letter-spacing: 1px;
+}
+.cube {
+  color: #86d562;
+  font-size: 33px;
+}
+.commands {
+  gap: 8px;
+}
+.commands button {
+  padding: 8px 10px;
+}
+button {
+  border: 2px solid #1b1b1c;
+  border-radius: 0;
+  background: #d0d1d4;
+  color: #242425;
+  box-shadow:
+    inset 0 2px #fff8,
+    inset 0 -3px #9a9b9e,
+    0 2px #141415;
+  padding: 7px 10px;
+  line-height: 1.25;
+  transition: background-color 70ms;
+}
+button:hover {
+  background: #e4e5e8;
+  color: #111;
+  border-color: #111;
+  outline: 1px solid #fff;
+  outline-offset: -3px;
+}
+button:active {
+  box-shadow: inset 0 2px #797a7c;
+  background: #b1b2b5;
+  transform: translateY(1px);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+button.primary,
+#save-original {
+  background: #3c8527;
+  color: #fff;
+  box-shadow:
+    inset 0 2px #7ab365,
+    inset 0 -3px #245517,
+    0 2px #141415;
+}
+button.primary:hover,
+#save-original:hover {
+  background: #4f9d35;
+}
+input,
+select,
+textarea {
+  border: 2px solid #171718;
+  border-radius: 0;
+  background: #1e1e1f;
+  color: var(--text);
+  box-shadow: inset 0 2px #0004;
+  padding: 7px;
+  font-family: MinecraftNoto, sans-serif;
+}
+body.light input,
+body.light select,
+body.light textarea {
+  background: #fafafa;
+}
+input[type='checkbox'] {
+  appearance: none;
+  vertical-align: middle;
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  box-shadow: inset 0 0 0 2px #8b8c8f;
+  background: #252526;
+  position: relative;
+  flex-shrink: 0;
+}
+input[type='checkbox']:checked {
+  background: #3c8527;
+  box-shadow: inset 0 0 0 2px #78bc5b;
+}
+input[type='checkbox']:checked:after {
+  content: '✓';
+  position: absolute;
+  inset: -2px 0 0;
+  text-align: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+}
+input[type='range'] {
+  accent-color: #73c54c;
+  box-shadow: none;
+  min-height: 22px;
+}
+#tabs {
+  background: #242425;
+  border-bottom: 3px solid #171718;
+  min-height: 42px;
+}
+.tab {
+  background: #313233;
+  color: #c6c7ca;
+  border: 0;
+  border-right: 2px solid #1b1b1c;
+  box-shadow: none;
+  padding: 11px 16px;
+  max-width: 270px;
+}
+.tab.active {
+  background: #48494a;
+  color: white;
+  box-shadow: inset 0 -4px #73c54c;
+}
+.tab.editing {
+  box-shadow: inset 0 -4px #f5d264;
+}
+.tab:hover {
+  background: #48494a;
+  color: white;
+  outline: 0;
+}
+main {
+  grid-template-columns: 250px minmax(400px, 1fr) 320px;
+}
+.left,
+.right {
+  background: var(--panel);
+}
+.section-title {
+  font-family: MinecraftFive, MinecraftNoto, sans-serif;
+  font-size: 11px;
+  color: #d8d9dc;
+  letter-spacing: 0;
+  padding-top: 14px;
+  padding-bottom: 12px;
+}
+.section-title span {
+  font-family: MinecraftNoto, sans-serif;
+  color: var(--muted);
+  font-size: 10px;
+}
+.toolbar {
+  padding: 10px;
+  background: #313233;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#root {
+  max-width: 310px;
+}
+.viewbar {
+  background: #282829;
+  border-color: #171718;
+  padding: 7px 12px;
+  gap: 9px;
+  color: #c6c7ca;
+  flex-wrap: wrap;
+  min-height: 37px;
+}
+.viewbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.viewbar button {
+  padding: 5px 9px;
+}
+.viewbar input,
+.viewbar select {
+  padding: 4px;
+}
+.segmented .active {
+  background: #3c8527;
+  color: #fff;
+  box-shadow: inset 0 -3px #245517;
+}
+.node-row {
+  min-height: 30px;
+  border-bottom: 1px solid #ffffff04;
+}
+.node-row button,
+.file {
+  color: #ededee;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  text-align: left;
+}
+.node-row button:hover,
+.file:hover {
+  background: #48494a;
+  outline: 0;
+  color: white;
+}
+.node-row.active {
+  background: #47553f;
+  border-left: 4px solid #86d562;
+}
+.node-row.active button {
+  color: #fff;
+}
+.fold {
+  color: #afb0b3 !important;
+}
+#viewport {
+  background-color: #1b1b1c;
+  background-image: radial-gradient(#ffffff0b 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.canvas-label {
+  font-family: MinecraftFive, MinecraftNoto, sans-serif;
+  color: #a6a7aa;
+}
+.diagnostics {
+  height: 104px;
+  background: #282829;
+  border-top: 3px solid #171718;
+}
+.diagnostics .section-title {
+  padding-top: 9px;
+  padding-bottom: 7px;
+}
+.issue {
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+}
+.issue:hover {
+  outline: 0;
+  background: #3b3b3d;
+}
+.issue.info {
+  color: #b5bdc7;
+}
+.issue.warning {
+  color: #e8c98b;
+}
+.inspector-tabs {
+  background: #313233;
+  padding: 10px;
+  gap: 7px;
+  border-bottom: 3px solid #1b1b1c;
+}
+.inspector-tabs .active {
+  background: #3c8527;
+  color: #fff;
+  box-shadow: inset 0 -3px #245517;
+}
+.ins-group {
+  border-top: 2px solid #232324;
+  padding: 0 14px 10px;
+}
+.ins-group h3 {
+  font-family: MinecraftFive, MinecraftNoto, sans-serif;
+  font-weight: normal;
+  letter-spacing: 0;
+  color: #dedfe2;
+  font-size: 11px;
+}
+.field span {
+  font-size: 11px;
+  color: #c6c7ca;
+}
+.field {
+  margin: 11px 0;
+}
+.field input,
+.field select {
+  padding: 8px;
+}
+.hint {
+  color: #b7b8bc;
+}
+.ins-group > input {
+  width: 100%;
+  margin-bottom: 7px;
+}
+.ins-group > button {
+  margin: 7px 6px 0 0;
+}
+.edit-source {
+  margin: 4px 12px 14px;
+  padding: 12px;
+  background: #242425;
+  border-left: 4px solid #86d562;
+  overflow-wrap: anywhere;
+}
+.edit-source strong,
+.edit-source small {
+  display: block;
+  margin-bottom: 8px;
+}
+.edit-source strong {
+  font-size: 12px;
+}
+.edit-source small {
+  font-size: 10px;
+  color: #bfc0c4;
+}
+.edit-source button {
+  white-space: normal;
+  width: 100%;
+  margin-top: 4px;
+}
+.sim-card {
+  background: #282829;
+  border: 2px solid #1c1c1d;
+  border-radius: 0;
+  padding: 12px;
+}
+.sim-card.overridden {
+  border-left: 4px solid #86d562;
+}
+.sim-title {
+  min-width: 0;
+}
+.sim-title button:first-child {
+  flex: 1;
+  min-width: 0;
+  white-space: normal;
+  text-align: left;
+  background: transparent;
+  color: #b4e79c;
+  box-shadow: none;
+  border: 0;
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+}
+.sim-title button:first-child:hover {
+  outline: 0;
+  text-decoration: underline;
+}
+.sim-title button:last-child {
+  padding: 3px 7px;
+}
+.sim-count {
+  color: #b5b6ba;
+}
+dialog {
+  border-radius: 0;
+  border: 3px solid #171718;
+  background: #313233;
+  box-shadow:
+    inset 0 3px #737476,
+    0 20px 80px #0009;
+}
+dialog h2 {
+  font-family: MinecraftTen, MinecraftNoto, sans-serif;
+  font-size: 25px;
+  font-weight: normal;
+}
+.source-row {
+  border-radius: 0;
+  background: #242425;
+  border: 2px solid #171718;
+}
+.source-row span {
+  color: #e0e1e4;
+}
+footer {
+  height: 30px;
+  background: #242425;
+  color: #b9babe;
+  border-top: 2px solid #171718;
+}
+#toast {
+  border-radius: 0;
+  background: #39352a;
+  border: 2px solid #a88b48;
+  box-shadow: 0 5px #151515;
+}
+#preview-message {
+  border-radius: 0;
+  background: #30302fee;
+  color: #ece1bf;
+}
+#game-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #101010;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#game-stage[hidden] {
+  display: none;
+}
+#game-stage #viewport {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: #14191b;
+}
+#game-stage .canvas-label,
+#game-stage #preview-message {
+  display: none;
+}
+#game-stage canvas {
+  box-shadow: none;
+}
+#game-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #242425dd;
+  padding: 8px;
+  border: 2px solid #111;
+  z-index: 101;
+  opacity: 0.15;
+  transition: opacity 0.15s;
+}
+#game-controls:hover,
+#game-controls:focus-within {
+  opacity: 1;
+}
+#game-controls label {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+@media (max-width: 1250px) {
+  main {
+    grid-template-columns: 215px minmax(350px, 1fr) 285px;
+  }
+  .brand {
+    min-width: 180px;
+    font-size: 18px;
+  }
+  .commands button {
+    padding: 7px;
+    font-size: 11px;
+  }
+  #root {
+    max-width: 230px;
+  }
+}
+
+.element-browser {
+  width: min(1000px, 90vw);
+  max-height: 90vh;
+}
+.element-browser > input {
+  width: 100%;
+}
+.element-list {
+  max-height: 60vh;
+  overflow: auto;
+  margin: 12px 0;
+}
+.element-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 130px auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 2px solid #1b1b1c;
+}
+.element-row > button:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.element-row small {
+  color: #b7b8bc;
+}
+.element-simulation > input,
+.element-simulation > textarea {
+  width: 100%;
+  margin-top: 10px;
+}
+.element-simulation output {
+  font-variant-numeric: tabular-nums;
+}
+
+.marquee-outline {
+  position: fixed;
+  pointer-events: none;
+  border: 1px solid #ffe46b;
+  background: #ffe46b22;
+  z-index: 200;
+}
+.marquee-outline[hidden] {
+  display: none;
+}
+.canvas-context {
+  position: fixed;
+  width: 230px;
+  max-height: 90vh;
+  overflow: auto;
+  z-index: 250;
+  display: grid;
+  gap: 3px;
+  padding: 8px;
+  background: #313233;
+  border: 2px solid #111;
+  box-shadow: 4px 6px #0006;
+}
+.canvas-context button {
+  text-align: left;
+}
+.operation-preview {
+  width: min(850px, 90vw);
+}
+.operation-preview pre {
+  max-height: 55vh;
+  overflow: auto;
+  background: #202021;
+  padding: 15px;
+}
+.operation-preview > button {
+  margin: 8px;
+}
+
+.symbol-browser {
+  width: min(1050px, 90vw);
+}
+.symbol-browser > input {
+  margin-left: 8px;
+  width: 45%;
+}
+.symbol-list {
+  max-height: 60vh;
+  overflow: auto;
+}
+.symbol-row {
+  display: grid;
+  grid-template-columns: 200px minmax(100px, 1fr) auto;
+  gap: 12px;
+  padding: 10px;
+  border-bottom: 2px solid #202021;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.symbol-row strong {
+  color: #b4e79c;
+}
+.symbol-row small {
+  color: #c6c7ca;
+}
+.symbol-browser > button {
+  margin: 10px 8px 0 0;
+}
+
+.library-dialog {
+  width: min(900px, 90vw);
+}
+.library-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-height: 55vh;
+  overflow: auto;
+  margin: 20px 0;
+}
+.library-dialog > button {
+  margin: 8px;
+}
+
+.animation-dialog {
+  width: min(850px, 90vw);
+  max-height: 90vh;
+}
+.animation-dialog > select {
+  width: 100%;
+}
+.animation-dialog > section {
+  max-height: 67vh;
+  overflow: auto;
+  padding: 10px;
+}
+.animation-dialog pre {
+  background: #1e1e1f;
+  padding: 12px;
+}
+.animation-dialog input[type='range'] {
+  width: 100%;
+}
+
+.vanilla-elements {
+  width: min(1000px, 90vw);
+  max-height: 92vh;
+}
+.vanilla-elements > select,
+.vanilla-elements > textarea {
+  width: 100%;
+}
+.vanilla-elements > pre {
+  max-height: 27vh;
+  overflow: auto;
+  padding: 12px;
+  background: #202021;
+  white-space: pre-wrap;
+}
+.vanilla-elements > button {
+  margin: 10px 8px 0 0;
+}
+#vanilla-elements {
+  grid-column: 1/-1;
+}
+
+.preview-tools-menu {
+  position: relative;
+  margin: 0;
+  padding: 8px;
+  border: 2px solid #161616;
+  min-width: 140px;
+  background: #313233;
+}
+.preview-tools-menu summary {
+  color: #fff;
+}
+.preview-tools-menu[open] {
+  z-index: 220;
+}
+.preview-tools-menu[open] button {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.preview-tools-menu[open] {
+  position: absolute;
+  right: 50px;
+  top: 45px;
+  box-shadow: 0 8px 20px #000a;
+}

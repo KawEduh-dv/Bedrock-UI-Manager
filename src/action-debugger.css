@@ -1,0 +1,71 @@
+.action-debugger {
+  width: min(950px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--panel);
+  color: var(--text);
+}
+.action-debugger header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  position: static;
+  padding: 0;
+  border: 0;
+}
+.action-debugger h2 {
+  flex: 1;
+  font:
+    600 18px Segoe UI,
+    sans-serif;
+}
+.action-debugger button {
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  background: var(--code-bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: 4px;
+}
+.action-debugger svg {
+  width: 18px;
+  height: 18px;
+}
+.action-debugger > input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.action-relation {
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--code-bg);
+}
+.action-route {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.action-route > span:nth-child(even) {
+  color: var(--accent);
+}
+.action-relation small {
+  display: block;
+  color: var(--muted);
+  margin-top: 7px;
+  overflow-wrap: anywhere;
+}
+.action-relation-tools {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.action-debugger p {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
