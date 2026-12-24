@@ -9154,7 +9154,14 @@ $('viewport').addEventListener(
   e => {
     if (e.target.closest('button,input,select,textarea,details')) return;
     e.preventDefault();
-    if (pan || drag || viewportResize || drawControls?.start || marqueeTool?.start) return;
+    if (
+      $('viewport').classList.contains('panning') ||
+      drag ||
+      viewportResize ||
+      drawControls?.start ||
+      marqueeTool?.start
+    )
+      return;
     const wheelZoom = e.ctrlKey || e.metaKey;
     if (e.altKey && !wheelZoom) {
       const state = peeledLayerKeys(lastScene.items),
