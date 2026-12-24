@@ -134,6 +134,12 @@ body.studio-workspace .ore-acervo-tools :is(button, input, select) {
   width: 15px;
 }
 
+.ore-acervo-folder .ore-acervo-thumb > svg {
+  width: 42px;
+  height: 42px;
+  color: var(--accent, #94d77b);
+}
+
 .ore-acervo-browse {
   overflow-y: auto;
   padding: 15px 16px;

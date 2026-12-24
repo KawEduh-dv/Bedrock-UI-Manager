@@ -1179,12 +1179,12 @@ function addDocument(value) {
   if (variableStudio && /_(?:global_variables|ui_defs)\.json$/i.test(doc().name))
     variableStudio.open(doc().name.endsWith('_ui_defs.json') ? 3 : 0);
 }
-function prepareOpen(run) {
-  const next = preparedOpenQueue.catch(() => {}).then(() => prepareOpenInternal(run));
+function prepareOpen(run, fileName = '') {
+  const next = preparedOpenQueue.catch(() => {}).then(() => prepareOpenInternal(run, fileName));
   preparedOpenQueue = next;
   return next;
 }
-async function prepareOpenInternal(run) {
+async function prepareOpenInternal(run, fileName) {
   // Worker parado continua valendo para a próxima aba (BLD-15); só um trabalho em curso é interrompido.
   stopPreparation(preparationWorker.pending.size === 0);
   const dialog = document.createElement('dialog'),
@@ -1194,8 +1194,18 @@ async function prepareOpenInternal(run) {
   dialog.className = 'operation-preview';
   dialog.setAttribute('aria-label', 'Preparando prévia');
   title.textContent = 'Preparando arquivo e prévia';
-  label.textContent = 'Resolvendo controles, bindings e recursos…';
-  dialog.append(title, label, progress);
+  label.textContent = fileName ? 'Lendo o arquivo…' : 'Resolvendo controles, bindings e recursos…';
+  label.setAttribute('role', 'status');
+  progress.setAttribute('aria-label', 'Preparação da prévia');
+  dialog.append(title);
+  if (fileName) {
+    const target = document.createElement('p');
+    target.className = 'operation-preview-file';
+    target.textContent = fileName;
+    target.setAttribute('data-user-content', 'true');
+    dialog.append(target);
+  }
+  dialog.append(label, progress);
   dialog.addEventListener('cancel', e => e.preventDefault());
   document.body.append(dialog);
   dialog.showModal();
@@ -1207,7 +1217,7 @@ async function prepareOpenInternal(run) {
   preparedScene = null;
   try {
     await paintOpportunity();
-    await run();
+    if ((await run(label)) === false && fileName) return;
     await prepareDependencies();
     // JSON inválido desde a abertura não tem cena a preparar: vale o que os diagnósticos mostram.
     if (!doc().data) return;
@@ -6795,13 +6805,25 @@ async function adoptFileProject(file) {
   );
   return true;
 }
-async function openUIValue(value) {
+async function resolveOpenedUI(value) {
   await adoptFileProject(value.path);
   if (/\.lang$/i.test(value.path || value.name)) {
     await followOpenedProject();
     await localization.openFile({ ...value, locale: value.name.replace(/\.lang$/i, '') });
-    return;
+    return false;
   }
+  return true;
+}
+async function openUIValue(value, fileName) {
+  if (typeof value === 'function')
+    return prepareOpen(async status => {
+      const opened = await value();
+      status.textContent = 'Carregando os recursos do projeto…';
+      if (!(await resolveOpenedUI(opened))) return false;
+      status.textContent = 'Resolvendo controles, bindings e recursos…';
+      addDocument(opened);
+    }, fileName);
+  if (!(await resolveOpenedUI(value))) return;
   await prepareOpen(() => addDocument(value)).catch(error => {
     // Only here it is known which file could not be read.
     if (isBug(error)) {
@@ -9126,21 +9148,22 @@ bind(
   }),
 );
 $('viewport').title =
-  'Roda: zoom · Botão do meio + arraste: mover câmera · Botão direito: menu · In Game: roda rola o painel · Shift+roda: rolar no Design';
+  'Ctrl+roda: zoom no cursor · Roda: zoom no Design · Alt+roda: camadas · Botão do meio + arraste: mover câmera · In Game ou Shift+roda: rolar o painel';
 $('viewport').addEventListener(
   'wheel',
   e => {
     if (e.target.closest('button,input,select,textarea,details')) return;
     e.preventDefault();
     if (pan || drag || viewportResize || drawControls?.start || marqueeTool?.start) return;
-    if (e.ctrlKey) {
+    const wheelZoom = e.ctrlKey || e.metaKey;
+    if (e.altKey && !wheelZoom) {
       const state = peeledLayerKeys(lastScene.items),
         count = peeledLayers.get(doc()) || 0;
       peeledLayers.set(doc(), Math.max(0, Math.min(state.layers.length, count + (e.deltaY > 0 ? 1 : -1))));
       draw(lastScene);
       return;
     }
-    if (inGame || $('interact').checked || e.shiftKey) {
+    if (!wheelZoom && (inGame || $('interact').checked || e.shiftKey)) {
       const delta =
           (e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? $('viewport').clientHeight : 1)) /
           Number($('zoom').value),
@@ -12240,13 +12263,13 @@ workspaceHome = new WorkspaceHome({
           )
           .map(file => ({ ...file, library: source.label || 'Samples' })),
       ),
-  openVanilla: async file => openUIValue(await window.studio.read(file.path)),
+  openVanilla: file => openUIValue(() => window.studio.read(file.path), file.relative),
   installVanilla: () => vanillaLibraryPanel.open(),
   locale: () => appLocale(settings.values),
   learning: () => learningCenter.open(),
   recents: () => window.studio.recentEntries?.() || Promise.resolve([]),
   removeRecent: file => window.studio.removeRecent(file),
-  open: async file => openUIValue(await window.studio.openRecent(file)),
+  open: file => openUIValue(() => window.studio.openRecent(file), file.split(/[\\/]/).at(-1)),
 });
 if (!window.studio.testMode) void workspaceHome.open();
 const recentSnapshots = new RecentSnapshots({

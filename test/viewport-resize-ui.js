@@ -40,6 +40,17 @@ try{
   const canvas=document.getElementById('canvas').getBoundingClientRect();
   return Math.abs((canvas.left+canvas.right-viewport.left-viewport.right)/2)<2&&Math.abs((canvas.top+canvas.bottom-viewport.top-viewport.bottom)/2)<2;
  });
+ const cameraZoom = Number(await page.locator('#zoom').inputValue());
+ const canvas = await page.locator('#canvas').boundingBox();
+ assert(canvas, 'canvas is visible before Ctrl+wheel');
+ await page.mouse.move(canvas.x + canvas.width / 2, canvas.y + canvas.height / 2);
+ await page.keyboard.down('Control');
+ try {
+  await page.mouse.wheel(0, -140);
+  await page.waitForFunction(previous => Number(document.getElementById('zoom').value) > previous, cameraZoom);
+ } finally {
+  await page.keyboard.up('Control');
+ }
  assert.equal(await page.evaluate(()=>window.studioTest.getDocument().text),source);
- console.log('PASS viewport UI: aspect-ratio preset, drag resize, custom state and unchanged source JSON');
+ console.log('PASS viewport UI: aspect, drag resize, Ctrl+wheel zoom and unchanged source JSON');
 }finally{await browser.close();await web.close();}

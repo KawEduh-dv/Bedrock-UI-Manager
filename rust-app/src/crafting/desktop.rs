@@ -268,6 +268,38 @@ impl CraftingJobs {
                         arg["vanillaOnly"] == true,
                     ))
             }
+            "generatorIcons" => {
+                let mut state = self.inner.lock().map_err(|_| "Estado indisponível.")?;
+                let catalog = state
+                    .catalog
+                    .as_mut()
+                    .ok_or("Carregue os itens primeiro.")?;
+                let ids = arg["ids"].as_array().ok_or("Lista de itens inválida.")?;
+                Ok(Value::Object(
+                    ids.iter()
+                        .filter_map(Value::as_str)
+                        .filter(|id| !id.is_empty() && id.len() <= 256)
+                        .take(12)
+                        .map(|id| (id.into(), catalog.icon(id, 0)))
+                        .collect(),
+                ))
+            }
+            "generatorLayout" => {
+                let kind = arg["kind"].as_str().unwrap_or("shaped");
+                let station = arg["station"].as_str().unwrap_or("crafting_table");
+                let mut state = self.inner.lock().map_err(|_| "Estado indisponível.")?;
+                let catalog = state
+                    .catalog
+                    .as_mut()
+                    .ok_or("Carregue os itens primeiro.")?;
+                let layout = super::generator::layout_draft(kind, station)?;
+                Ok(json!({
+                    "classicLayout":layout,
+                    "skin":catalog.skin(),
+                    "recipe":{"inputs":[],"results":[]},
+                    "resolved":[]
+                }))
+            }
             "draftRecipe" => {
                 let document = super::generator::build(&arg["value"])?;
                 let recipe = super::recipes::parse(&document, "generator.json")?;

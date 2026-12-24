@@ -636,6 +636,10 @@ body.studio-workspace[data-workspace-palette='ore'] dialog.operation-preview {
   width: min(540px, calc(100vw - 32px));
 }
 
+.operation-preview-file {
+  overflow-wrap: anywhere;
+}
+
 body.studio-workspace[data-workspace-palette='ore'] dialog.operation-preview progress {
   inline-size: 100%;
   block-size: 20px;
@@ -1107,6 +1111,9 @@ body.studio-workspace[data-workspace-palette='ore']
 
 body.studio-workspace[data-workspace-palette='ore'] :is(#app, dialog) input[type='checkbox']:checked::after {
   content: '';
+  position: static;
+  inset: auto;
+  margin: 0;
   inline-size: 65%;
   block-size: 55%;
   background: white;
@@ -1117,6 +1124,9 @@ body.studio-workspace[data-workspace-palette='ore']
   :is(#app, dialog)
   input[type='checkbox']:indeterminate::after {
   content: '';
+  position: static;
+  inset: auto;
+  margin: 0;
   inline-size: 8px;
   block-size: 2px;
   background: white;

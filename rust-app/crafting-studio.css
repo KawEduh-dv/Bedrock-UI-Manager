@@ -28,11 +28,204 @@
 .crafting-menu[open]>.crafting-menu-content{position:absolute;right:0;top:100%;width:245px;max-height:min(380px,65vh);overflow:auto;z-index:6;background:var(--ore-surface);border:1px solid var(--ore-border-soft);padding:5px;box-sizing:border-box;box-shadow:0 8px 20px #0008}.crafting-menu-content>button,.crafting-menu-content>label{display:flex;width:100%;align-items:center;justify-content:space-between;margin:0;padding:7px 8px;box-sizing:border-box;background:transparent;border:0;box-shadow:none;text-align:left;min-height:32px}.crafting-menu-content>button:hover{background:var(--ore-panel-hover)}
 .crafting-studio .crafting-recipe{background:transparent;box-shadow:none;border:0;min-height:42px;padding:6px}.crafting-studio .crafting-recipe[aria-current=true]{background:var(--ore-panel);border-left:3px solid var(--accent,#70b243)}.crafting-studio .crafting-recipe:hover{background:var(--ore-panel)}.crafting-recipe-icon{width:28px;height:28px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}.crafting-recipe>span{flex:1;font-size:12px}
 .recipe-generator{width:min(1300px,96vw);max-height:94vh;box-sizing:border-box;background:var(--ore-bg);color:var(--ore-text);padding:16px;overflow:auto}.recipe-generator header{display:flex;align-items:center;justify-content:space-between}.recipe-generator h2{font-size:18px}.recipe-generator-body{display:grid;grid-template-columns:220px minmax(260px,1fr) minmax(300px,1fr);gap:16px;min-height:0}.recipe-generator-body>aside,.recipe-generator-body>section{min-width:0}.recipe-generator label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;font-size:12px}.recipe-generator input,.recipe-generator select{font:inherit;font-size:12px;min-width:0;max-width:100%}.recipe-generator-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.recipe-generator-grid input{width:100%;box-sizing:border-box;min-height:48px;font-size:11px}.recipe-generator-items{max-height:54vh;overflow:auto}.recipe-generator-items button{display:block;text-align:left;width:100%;font-size:12px;margin:3px 0}.recipe-generator-items small{display:block;overflow-wrap:anywhere;font-size:10px}.recipe-generator pre{font-size:11px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:35vh;overflow:auto}.recipe-generator-preview canvas{width:100%;height:auto;image-rendering:pixelated}.recipe-generator p{font-size:12px;color:var(--ore-text-muted)}.recipe-generator section>button{margin:8px 5px 0 0}.recipe-generator input[hidden]{display:none}
+
+body.studio-workspace dialog.recipe-generator > header h2 {
+  color: var(--ore-neutral-text, #1e1e1f);
+}
+
+.recipe-generator [hidden] {
+  display: none !important;
+}
+
+.recipe-generator-body {
+  align-items: start;
+  grid-template-columns: minmax(200px, .78fr) minmax(300px, 1.45fr) minmax(230px, 1fr);
+  margin-block-start: 16px;
+}
+
+.recipe-generator-body > :is(aside, section) {
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid var(--ore-border, #1e1e1f);
+  background: var(--ore-surface, #313233);
+}
+
+.recipe-generator-body h3 {
+  margin: 0 0 9px;
+}
+
+.recipe-generator-fields > label,
+.recipe-generator-advanced label:has(:is(input:not([type=checkbox]), select)) {
+  display: grid;
+  grid-template-columns: minmax(82px, .65fr) minmax(0, 1fr);
+}
+
+.recipe-generator-body > aside > input {
+  width: 100%;
+}
+
+.recipe-generator-items {
+  margin-block-start: 8px;
+  overflow-x: hidden;
+}
+
+body.studio-workspace dialog.recipe-generator .recipe-generator-items button {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 4px 6px;
+  text-align: start;
+  white-space: normal;
+}
+
+.recipe-generator-items button img,
+.recipe-generator-slot > img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.recipe-generator-items button strong,
+.recipe-generator-items button small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.recipe-generator-items button small {
+  margin-block-start: 3px;
+  color: var(--ore-text-muted, #d0d1d4);
+}
+
+.recipe-generator-board {
+  padding: 10px;
+  margin-block: 12px;
+  background: #c6c6c6;
+  color: #292929;
+  border: 3px solid #424242;
+  box-shadow: inset 2px 2px #fff, inset -2px -2px #787878;
+}
+
+body.studio-workspace dialog.recipe-generator .recipe-generator-board :is(h3, p, strong) {
+  color: #292929;
+}
+
+.recipe-generator-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.recipe-generator-board[data-layout='row'] .recipe-generator-grid {
+  grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+}
+
+.recipe-generator-slot {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 3px;
+  background: #8b8b8b;
+  box-shadow: inset 2px 2px #4d4d4d, inset -2px -2px #f1f1f1;
+  text-align: center;
+  font-size: 11px;
+}
+
+.recipe-generator-grid input,
+.recipe-generator-result input {
+  width: 100%;
+  min-height: 25px;
+  padding: 3px;
+}
+
+.recipe-generator-result {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.recipe-generator-result input[type='number'] {
+  max-width: 72px;
+}
+
+.recipe-generator-arrow {
+  font-size: 23px;
+}
+
+.recipe-generator-advanced {
+  padding: 7px 0;
+}
+
+.recipe-generator-advanced summary {
+  cursor: pointer;
+  min-height: 30px;
+}
+
+.recipe-generator-actions,
+.recipe-generator-outputs > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: 7px;
+}
+
+.recipe-generator-outputs > div input:first-child {
+  flex: 1;
+}
+
+.recipe-generator-outputs input[type='number'] {
+  width: 68px;
+}
+
+.recipe-generator-preview {
+  min-height: 90px;
+  padding: 8px;
+  margin-block-end: 8px;
+  background: var(--ore-input, #242425);
+}
+
+.recipe-generator-preview canvas {
+  display: block;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+@media (max-width: 1100px) {
+  .recipe-generator-body {
+    grid-template-columns: minmax(165px, .7fr) minmax(0, 1.4fr);
+  }
+  .recipe-generator-body > section:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .recipe-generator-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recipe-generator-form {
+    grid-row: 1;
+  }
+  .recipe-generator-items {
+    max-height: 35vh;
+  }
+  .recipe-generator-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recipe-generator-arrow {
+    display: none;
+  }
+}
 .studio-workspace dialog.crafting-studio>header{height:auto;min-height:60px}.studio-workspace .crafting-heading>small{line-height:1.3}
 .crafting-item-grid[open]{display:flex;flex-wrap:wrap;gap:6px}.crafting-item-grid>summary{flex-basis:100%}.crafting-item-grid .crafting-inspect-item{margin:0;min-width:0}.crafting-item-grid .crafting-item-tile{position:relative;width:56px;padding:4px 2px;overflow:visible}.crafting-item-tile>img{float:none;display:block;width:40px;height:40px;margin:0 auto}.crafting-item-tile>.crafting-item-caption{display:none}.crafting-item-tile:has(select),.crafting-item-tile:has(details[open]){width:100%}.crafting-item-tile:has(select)>img{float:left;margin-right:7px}.crafting-item-count{position:absolute;right:8px;top:28px;font-size:12px;color:var(--ore-text);text-shadow:1px 1px var(--ore-bg)}.crafting-item-info>summary{font-size:13px;cursor:pointer;text-align:right;padding:0 5px;color:var(--ore-text-muted)}.crafting-item-info p{white-space:pre-line}.crafting-recipe-metadata>p{display:none}.crafting-item-tile:focus-within{outline:1px solid var(--accent,#70b243)}
 .crafting-item-grid[open]{display:block}.crafting-item-tiles{display:flex;flex-wrap:wrap;gap:6px}.crafting-item-tiles>.crafting-item-tile{flex:0 0 48px;width:48px}.crafting-item-tiles>.crafting-item-tile:has(select){flex-basis:100%;width:100%}.crafting-item-tiles>.crafting-inspect-item:not(.crafting-item-tile){flex-basis:100%}
 .crafting-source-icon{width:14px;height:14px;flex-shrink:0}.crafting-priority>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crafting-priority{min-height:28px}.crafting-library .crafting-priority button{min-width:22px;min-height:22px;padding:2px;font-size:11px}
-@media(max-width:1000px){.recipe-generator-body{grid-template-columns:180px minmax(240px,1fr)}.recipe-generator-body>section:last-child{grid-column:1/-1}.recipe-generator-preview canvas{max-width:704px}}
 
 .crafting-item-tooltip{position:fixed;z-index:50;pointer-events:none;max-width:min(360px,85vw);padding:7px 9px;border:2px solid #4a167c;box-shadow:0 0 0 2px #100110;background:#100110f5;color:#fff;font:16px MinecraftSeven,sans-serif;white-space:pre-wrap;text-shadow:2px 2px #3f3f3f}.crafting-item-tooltip[hidden]{display:none}.crafting-library>label{display:grid;gap:4px;font-size:12px}
 

@@ -20,7 +20,7 @@ fs.copyFileSync(path.join(root,'rust-app/ore-design-system.css'),path.join(targe
 for (const name of ['workspace-palettes.js', 'workspace-palettes.css', 'ore-icons-v4.js', 'ore-editor-layout.js', 'ore-home-layout.js']) {
   fs.copyFileSync(path.join(root, 'src', name), path.join(target, name));
 }
-for (const name of ['ore-reference.css', 'ore-v5.css', 'ore-acervo.js', 'ore-acervo.css', 'ore-acervo-v5-data.json']) {
+for (const name of ['ore-reference.css', 'ore-v5.css', 'ore-acervo.js', 'ore-acervo.css', 'ore-acervo-v5-data.json', 'texture-folders.js']) {
   fs.copyFileSync(path.join(root, 'src', name), path.join(target, name));
 }
 fs.mkdirSync(path.join(target, 'fonts'), {recursive: true});
@@ -65,6 +65,26 @@ code=code.replace(oldFit,'fit(e,t,i=24,n=!1){if(!this.current)return;const w=thi
 const oldHomeFocus='this.root.hidden=!1,this.search.focus(),this.status.textContent="Carregando recentes…"';
 if (code.split(oldHomeFocus).length !== 2) throw Error('Contrato do foco da tela inicial mudou.');
 code=code.replace(oldHomeFocus,'this.root.hidden=!1,this.root.scrollTop=0,matchMedia("(max-width: 800px)").matches?this.root.querySelector(".studio-home-header button")?.focus({preventScroll:!0}):this.search.focus({preventScroll:!0}),this.status.textContent="Carregando recentes…"');
+const homeLoaderPatches=[
+ ['function Fn(o){const e=XA.catch(()=>{}).then(()=>iY(o));return XA=e,e}async function iY(o){',
+  'function Fn(o,fileName){const e=XA.catch(()=>{}).then(()=>iY(o,fileName));return XA=e,e}async function iY(o,fileName){'],
+ ['i.textContent="Resolvendo controles, bindings e recursos…",e.append(t,i,n),e.addEventListener("cancel"',
+  'i.textContent=fileName?"Lendo o arquivo…":"Resolvendo controles, bindings e recursos…",i.setAttribute("role","status"),n.setAttribute("aria-label","Preparação da prévia"),e.append(t);if(fileName){const file=document.createElement("p");file.className="operation-preview-file";file.textContent=fileName;file.setAttribute("data-user-content","true");e.append(file)}e.append(i,n),e.addEventListener("cancel"'],
+ ['if(await KA(),await o(),await jf(),!j().data)return;',
+  'if(await KA(),(await o(i))===false&&fileName)return;if(await jf(),!j().data)return;'],
+ ['async function Cm(o){if(await HY(o.path),',
+  'async function Cm(o,fileName){if(typeof o==="function")return Fn(async status=>{const value=await o();status.textContent="Carregando os recursos do projeto…";await HY(value.path);if(/\\.lang$/i.test(value.path||value.name)){await cI();await ko.openFile({...value,locale:value.name.replace(/\\.lang$/i,"")});return false}status.textContent="Resolvendo controles, bindings e recursos…";No(value)},fileName);if(await HY(o.path),'],
+ ['openVanilla:async o=>Cm(await window.studio.read(o.path))','openVanilla:o=>Cm(()=>window.studio.read(o.path),o.relative)'],
+ ['open:async o=>Cm(await window.studio.openRecent(o))','open:o=>Cm(()=>window.studio.openRecent(o),o.split(/[\\\\/]/).at(-1))'],
+ ['if(o.ctrlKey){const r=a2(V.items),a=vm.get(j())||0;', 'const wheelZoom=o.ctrlKey||o.metaKey;if(o.altKey&&!wheelZoom){const r=a2(V.items),a=vm.get(j())||0;'],
+ ['if(Nt||z("interact").checked||o.shiftKey){const r=o.deltaY', 'if(!wheelZoom&&(Nt||z("interact").checked||o.shiftKey)){const r=o.deltaY'],
+ ['z("viewport").title="Roda: zoom · Botão do meio + arraste: mover câmera · Botão direito: menu · In Game: roda rola o painel · Shift+roda: rolar no Design";',
+  'z("viewport").title="Ctrl+roda: zoom no cursor · Roda: zoom no Design · Alt+roda: camadas · Botão do meio + arraste: mover câmera · In Game ou Shift+roda: rolar o painel";'],
+];
+for(const [before,after] of homeLoaderPatches){
+  if(code.split(before).length!==2)throw Error('Contrato de abertura da Home ou da roda da prévia mudou: '+before.slice(0,55));
+  code=code.replace(before,after);
+}
 const explorerFile='k.append(document.createTextNode("  "));const S=document.createElement("span");S.className="addon-file-glyph"';
 if (code.split(explorerFile).length !== 2) throw Error('Contrato das linhas do explorador mudou.');
 code=code.replace(explorerFile,'k.dataset.editorPath=x.file.path;'+explorerFile);
@@ -75,8 +95,17 @@ for (const [family, fallback] of [['MinecraftSeven','StudioPixel'],['MinecraftTe
 }
 const graphMethod = /drawGraph\(\)\{[^\r\n]*?\blet ([\w$]+);try\{\1=([\w$]+)\([\w$]+\.model\.type,[\w$]+\)\}[^\r\n]*?\}(?=spriteInspector\()/g;
 if ([...code.matchAll(graphMethod)].length !== 1) throw Error('Contrato do gráfico de animação mudou.');
-code = 'import { drawAnimationGraph } from "../animation-graph.js";\nimport { installWorkspacePalettes } from "../workspace-palettes.js";\nimport { appendOreIcon } from "../ore-icons-v4.js";\nimport { installOreEditorLayout } from "../ore-editor-layout.js";\n' +
+code = 'import { drawAnimationGraph } from "../animation-graph.js";\nimport { installWorkspacePalettes } from "../workspace-palettes.js";\nimport { appendOreIcon } from "../ore-icons-v4.js";\nimport { installOreEditorLayout } from "../ore-editor-layout.js";\nimport { appendTextureFolders } from "../texture-folders.js";\n' +
   code.replace(graphMethod, (_, _sample, sampler) => `drawGraph(){drawAnimationGraph(this,${sampler})}`);
+const textureFolderPatches=[
+ ['x.textContent=ge.length+" texturas · "+Math.min(H,ge.length)+" exibidas"','const folderRows=appendTextureFolders(m,u,()=>{H=72;ae()},ge,Boolean(ne));x.textContent=folderRows.length+" texturas · "+Math.min(H,folderRows.length)+" exibidas"'],
+ ['for(const me of ge.slice(0,H))','for(const me of folderRows.slice(0,H))'],
+ ['ce.hidden=ge.length<=H','ce.hidden=folderRows.length<=H'],
+];
+for(const [before,after] of textureFolderPatches){
+  if(code.split(before).length!==2)throw Error('Contrato da galeria de texturas mudou: '+before);
+  code=code.replace(before,after);
+}
 for (const name of ['animation-graph.js', 'animation-graph.css']) {
   fs.copyFileSync(path.join(root, 'src', name), path.join(target, name));
 }
@@ -316,7 +345,7 @@ const patches=[
  ['const k=this.missingTile||document.createElement("canvas");if(!this.missingTile){k.width=k.height=8;const S=k.getContext("2d");S.fillStyle="#050505",S.fillRect(0,0,8,8),S.fillStyle="#e000e0",S.fillRect(0,0,4,4),S.fillRect(4,4,4,4),this.missingTile=k}f.fillStyle=f.createPattern(k,"repeat"),f.translate(y.x,y.y),f.fillRect(0,0,y.w,y.h)',
   'f.fillStyle="#343942",f.fillRect(y.x,y.y,y.w,y.h),f.strokeStyle="#d16bc4",f.lineWidth=Math.max(1/r,.65),f.strokeRect(y.x,y.y,y.w,y.h),y.w>=14&&y.h>=14&&(f.fillStyle="#e39bdc",f.font=Math.min(12,Math.max(8,y.h*.55))+"px sans-serif",f.textAlign="center",f.textBaseline="middle",f.fillText("?",y.x+y.w/2,y.y+y.h/2))'],
  ['structureGuides:!0,layerInvertX:!0','structureGuides:!1,layerInvertX:!0'],
- ['if(await KA(),await o(),await jf(),!j().data)return;await document.fonts.ready,await sC();let d=0;','if(await KA(),await o(),!j().data)return;const w=jf();try{await document.fonts.ready,await sC()}finally{await w}let d=0;'],
+ ['if(await KA(),(await o(i))===false&&fileName)return;if(await jf(),!j().data)return;await document.fonts.ready,await sC();let d=0;','if(await KA(),((await o(i))===false&&fileName)||!j().data)return;const w=jf();try{await document.fonts.ready,await sC()}finally{await w}let d=0;'],
  ['for(let f=0;f<h.length;f+=8)i.textContent="Preparando texturas: "+Math.min(f+8,h.length)+" / "+h.length,n.max=h.length,n.value=f,await Promise.all(h.slice(f,f+8).map(g=>L.load(g))),d+=Math.min(8,h.length-f),await KA();','for(let f=0;f<h.length;f+=16)i.textContent="Preparando texturas: "+Math.min(f+16,h.length)+" / "+h.length,n.max=h.length,n.value=f,await Promise.all(h.slice(f,f+16).map(g=>L.load(g))),d+=Math.min(16,h.length-f),await KA();'],
  ['class pH{constructor(e){this.host=e}open(){','class pH{constructor(e){this.host=e}open(o={}){'],
  ['document.body.append(e),i.onchange=()=>{n.parentElement.hidden','document.body.append(e),i.value=o.format==="gif"?"gif":"png",i.onchange=()=>{n.parentElement.hidden'],

@@ -1,6 +1,7 @@
 import { commandIcon } from './workspace-chrome.js';
 import './texture-browser.css';
 import { readableError } from './texture-failure.js';
+import { appendTextureFolders } from './texture-folders.js';
 const preferences = 'bedrock-textures-v1';
 function saved() {
   try {
@@ -274,7 +275,17 @@ export class TextureBrowser {
                   : s && (s.id || s.root) === source.value))
           );
         });
-      count.textContent = matches.length + ' texturas · ' + Math.min(limit, matches.length) + ' exibidas';
+      const visible = appendTextureFolders(
+        list,
+        folder,
+        () => {
+          limit = 72;
+          refresh();
+        },
+        matches,
+        Boolean(query),
+      );
+      count.textContent = visible.length + ' texturas · ' + Math.min(limit, visible.length) + ' exibidas';
       suggestions.replaceChildren(...matches.slice(0, 100).map(r => new Option(r.reference, r.reference)));
       observer = new IntersectionObserver(
         entries => {
@@ -290,7 +301,7 @@ export class TextureBrowser {
         },
         { root: list, rootMargin: '100px' },
       );
-      for (const row of matches.slice(0, limit)) {
+      for (const row of visible.slice(0, limit)) {
         const cell = button(row.reference, () => inspect(row.reference)),
           img = el('img');
         img.alt = '';
@@ -311,7 +322,7 @@ export class TextureBrowser {
         } else list.append(cell);
         observer.observe(cell);
       }
-      more.hidden = matches.length <= limit;
+      more.hidden = visible.length <= limit;
     };
     for (const field of [search, source, folder, type])
       field.oninput = () => {

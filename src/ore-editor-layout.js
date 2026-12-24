@@ -168,7 +168,9 @@ function openToolSelector(host, label, closeLabel) {
     const name =
       source?.getAttribute('aria-label') || source?.labels?.[0]?.textContent.trim() || source?.title || icon;
     const button = commandButton(`ore-tool-${icon}`, icon, () => choose(source));
-    button.append(document.createTextNode(name));
+    const caption = element('span', 'ore-tool-caption');
+    caption.textContent = name;
+    button.append(caption);
     button.disabled = !source || source.disabled;
     return button;
   });

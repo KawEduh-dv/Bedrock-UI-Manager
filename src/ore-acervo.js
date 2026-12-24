@@ -244,6 +244,7 @@ export function installOreAcervo(host, { icons }) {
     folderToggle.setAttribute('aria-pressed', 'false');
     let folderMode = false;
     let folder = 'textures';
+    let folderTiles = [];
     let entries;
     let currentSource;
     const installed = new Map(data.entries.map(row => [textureFile(textures, row.path)?.path, row]));
@@ -442,7 +443,7 @@ export function installOreAcervo(host, { icons }) {
       for (const row of matches.slice(shown, shown + 84)) {
         const tile = action('', () => detail(row), 'ore-acervo-card');
         tile.title = row.reference || row.path;
-        tile.tabIndex = fragment.childElementCount + shown ? -1 : 0;
+        tile.tabIndex = fragment.childElementCount + shown + folderTiles.length ? -1 : 0;
         const content = node('span', '', 'ore-acervo-card-content');
         content.append(
           preview(row),
@@ -455,7 +456,7 @@ export function installOreAcervo(host, { icons }) {
         fragment.append(tile);
       }
       grid.append(fragment);
-      shown = grid.childElementCount;
+      shown = grid.childElementCount - folderTiles.length;
       more.hidden = shown >= matches.length;
       more.textContent = 'Mostrar mais · ' + shown + ' / ' + matches.length;
     }
@@ -488,6 +489,7 @@ export function installOreAcervo(host, { icons }) {
       const query = clean(search.value.trim());
       const match = filters[Number(filter.value)][1];
       const group = names[Number(category.value) - 1];
+      folderTiles = [];
       matches = folderMode
         ? renderFolder(query)
         : data.entries.filter(
@@ -499,11 +501,10 @@ export function installOreAcervo(host, { icons }) {
       observer.disconnect();
       pendingImages.length = 0;
       grid.replaceChildren();
+      grid.append(...folderTiles);
       browse.scrollTop = 0;
       shown = 0;
-      empty.hidden =
-        matches.length > 0 ||
-        (folderMode && !query && Boolean(folders.querySelector('.ore-acervo-subfolders button')));
+      empty.hidden = matches.length > 0 || folderTiles.length > 0;
       status.textContent = folderMode
         ? count.format(matches.length) + ' texturas'
         : count.format(matches.length) +
@@ -520,10 +521,10 @@ export function installOreAcervo(host, { icons }) {
       for (const row of entries) {
         if (row.directory !== folder && !row.directory.startsWith(folder + '/')) continue;
         if (row.directory !== folder) childFolders.add(row.directory.slice(folder.length + 1).split('/')[0]);
-        if (query ? clean(row.reference).includes(query) : row.directory === folder) rows.push(row);
+        if (query ? clean(row.reference).includes(query) : folder === 'textures' || row.directory === folder)
+          rows.push(row);
       }
       const path = node('div', '', 'ore-acervo-breadcrumb');
-      const children = node('div', '', 'ore-acervo-subfolders');
       const parts = folder.split('/');
       const open = (label, next) =>
         action(label, () => {
@@ -538,10 +539,16 @@ export function installOreAcervo(host, { icons }) {
       });
       for (const child of [...childFolders].sort()) {
         const button = open(child, folder + '/' + child);
-        button.prepend(standaloneOreIcon('folder'));
-        children.append(button);
+        button.className = 'ore-acervo-card ore-acervo-folder';
+        const content = node('span', '', 'ore-acervo-card-content');
+        const preview = node('span', '', 'ore-acervo-thumb');
+        preview.append(standaloneOreIcon('folder'));
+        content.append(preview, node('span', child, 'ore-acervo-card-name'), node('small', 'Pasta'));
+        button.replaceChildren(content);
+        button.tabIndex = folderTiles.length ? -1 : 0;
+        folderTiles.push(button);
       }
-      folders.replaceChildren(path, children);
+      folders.replaceChildren(path);
       return rows.sort((a, b) => a.reference.localeCompare(b.reference));
     }
 

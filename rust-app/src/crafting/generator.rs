@@ -2,6 +2,15 @@
 use super::{layout, recipes};
 use crate::storage::Result;
 use serde_json::{json, Value};
+pub const KINDS: [&str; 7] = [
+    "shaped",
+    "shapeless",
+    "furnace",
+    "brewing_mix",
+    "brewing_container",
+    "smithing_transform",
+    "smithing_trim",
+];
 fn identifier(id: &str) -> bool {
     !id.is_empty()
         && id.len() <= 256
@@ -40,15 +49,69 @@ pub fn build(arg: &Value) -> Result<Value> {
         .map(|s| s.as_str().unwrap_or("").trim())
         .collect::<Vec<_>>();
     let get = |index: usize| ingredient(cells.get(index).copied().unwrap_or(""));
-    let result = arg["result"]
-        .as_str()
-        .filter(|s| identifier(s))
-        .ok_or("Resultado precisa de um item com namespace.")?;
+    let result = arg["result"].as_str().unwrap_or_default();
+    if kind != "smithing_trim" && !identifier(result) {
+        return Err("Resultado precisa de um item com namespace.".into());
+    }
     let count = arg["count"]
         .as_u64()
         .filter(|n| *n > 0 && *n <= 65535)
         .ok_or("Quantidade inválida.")?;
-    let mut body = json!({"description":{"identifier":id},"tags":[station],"result":{"item":result,"count":count}});
+    let crafting = ["shaped", "shapeless"].contains(&kind);
+    let mut tags = vec![station];
+    if let Some(extra) = arg["stations"].as_array() {
+        for tag in extra.iter().filter_map(Value::as_str) {
+            if tag.is_empty() || tag.len() > 128 || tag.contains(char::is_whitespace) {
+                return Err("Tag de estação inválida.".into());
+            }
+            if !tags.contains(&tag) {
+                tags.push(tag);
+            }
+        }
+    }
+    let mut body =
+        json!({"description":{"identifier":id},"tags":tags,"result":{"item":result,"count":count}});
+    if crafting {
+        let results = arg["extraResults"].as_array();
+        if let Some(results) = results.filter(|rows| !rows.is_empty()) {
+            if results.len() > 8 {
+                return Err("Use até oito resultados adicionais.".into());
+            }
+            let mut output = vec![body["result"].clone()];
+            for row in results {
+                let item = row["item"]
+                    .as_str()
+                    .filter(|id| identifier(id))
+                    .ok_or("Informe o item de cada resultado adicional.")?;
+                let count = row["count"]
+                    .as_u64()
+                    .filter(|n| *n > 0 && *n <= 65535)
+                    .ok_or("Quantidade inválida em resultado adicional.")?;
+                output.push(json!({"item":item,"count":count}));
+            }
+            body["result"] = json!(output);
+        }
+        if let Some(group) = arg["group"].as_str().filter(|value| !value.is_empty()) {
+            body["group"] = json!(group);
+        }
+        if let Some(priority) = arg["priority"].as_i64() {
+            let priority = i32::try_from(priority).map_err(|_| "Prioridade fora do intervalo.")?;
+            body["priority"] = json!(priority);
+        }
+        let unlock = arg["unlock"].as_str().unwrap_or_default();
+        if !unlock.is_empty() {
+            body["unlock"] = json!(if ["AlwaysUnlocked", "PlayerInWater", "PlayerHasManyItems"]
+                .contains(&unlock)
+            {
+                vec![json!({"context":unlock})]
+            } else {
+                if !identifier(unlock) {
+                    return Err("Informe um item válido para desbloquear a receita.".into());
+                }
+                vec![json!({"item":unlock})]
+            });
+        }
+    }
     match kind {
         "shaped" => {
             if cells.len() != 9 {
@@ -80,6 +143,9 @@ pub fn build(arg: &Value) -> Result<Value> {
             }
             body["pattern"] = json!(pattern);
             body["key"] = json!(key);
+            if let Some(symmetry) = arg["symmetry"].as_bool() {
+                body["assume_symmetry"] = json!(symmetry);
+            }
         }
         "shapeless" => {
             body["ingredients"] = json!(cells
@@ -107,14 +173,17 @@ pub fn build(arg: &Value) -> Result<Value> {
             body["reagent"] = json!(cells.get(1).copied().unwrap_or(""));
             body["output"] = json!(result);
         }
-        "smithing_transform" => {
+        "smithing_transform" | "smithing_trim" => {
             for (n, role) in ["template", "base", "addition"].iter().enumerate() {
                 body[*role] = get(n)?;
+            }
+            if kind == "smithing_trim" {
+                body.as_object_mut().unwrap().remove("result");
             }
         }
         _ => return Err("Tipo de receita não disponível no gerador.".into()),
     }
-    if station == "stonecutter" && cells.iter().filter(|s| !s.is_empty()).count() != 1 {
+    if tags.contains(&"stonecutter") && cells.iter().filter(|s| !s.is_empty()).count() != 1 {
         return Err("Cortador de pedras aceita um ingrediente por receita.".into());
     }
     if kind == "smithing_transform" && count != 1 {
@@ -122,11 +191,90 @@ pub fn build(arg: &Value) -> Result<Value> {
     }
     let doc = json!({"format_version":"1.21.60",format!("minecraft:recipe_{kind}"):body});
     let parsed = recipes::parse(&doc, "generator.json")?;
-    if !layout::compatible_stations(&parsed)
-        .iter()
-        .any(|s| s == station)
-    {
+    if layout::compatible_stations(&parsed).len() != tags.len() {
         return Err("Esta estação não aceita o tipo de receita selecionado.".into());
     }
     Ok(doc)
+}
+
+pub fn layout_draft(kind: &str, station: &str) -> Result<Value> {
+    if !KINDS.contains(&kind) {
+        return Err("Tipo de receita inválido.".into());
+    }
+    let inputs = if kind.starts_with("smithing") {
+        ["template", "base", "addition"]
+            .into_iter()
+            .enumerate()
+            .map(|(i, role)| recipes::Input {
+                role: role.into(),
+                column: i as u32,
+                row: 0,
+                ingredient: recipes::Ingredient {
+                    item: None,
+                    tag: None,
+                    count: 1,
+                    data: None,
+                },
+            })
+            .collect()
+    } else {
+        vec![]
+    };
+    Ok(layout::classic(&recipes::Recipe {
+        id: String::new(),
+        kind: kind.into(),
+        version: String::new(),
+        source: String::new(),
+        tags: vec![station.into()],
+        inputs,
+        results: vec![],
+        grid: [3, 3],
+        shapeless: kind == "shapeless",
+        warnings: vec![],
+        original: Value::Null,
+    }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn shaped_recipe_keeps_book_settings_and_multiple_results() {
+        let value = json!({
+            "id":"demo:boards","kind":"shaped","station":"crafting_table",
+            "slots":["#minecraft:planks","","","","","","","",""],"result":"minecraft:stick","count":4,
+            "extraResults":[{"item":"minecraft:bowl","count":2}],
+            "group":"demo","priority":-5,"unlock":"minecraft:crafting_table","symmetry":false
+        });
+        let document = build(&value).unwrap();
+        let body = &document["minecraft:recipe_shaped"];
+        assert_eq!(body["group"], "demo");
+        assert_eq!(body["priority"], -5);
+        assert_eq!(body["unlock"][0]["item"], "minecraft:crafting_table");
+        assert_eq!(body["assume_symmetry"], false);
+        let recipe = recipes::parse(&document, "generator.json").unwrap();
+        assert_eq!(recipe.results.len(), 2);
+        assert_eq!(
+            recipe.inputs[0].ingredient.tag.as_deref(),
+            Some("minecraft:planks")
+        );
+    }
+
+    #[test]
+    fn trim_has_three_slots_and_a_dynamic_result() {
+        let document = build(&json!({
+            "id":"demo:trim","kind":"smithing_trim","station":"smithing_table",
+            "slots":["minecraft:spire_armor_trim_smithing_template","#minecraft:trimmable_armors","minecraft:diamond"],
+            "count":1
+        })).unwrap();
+        let recipe = recipes::parse(&document, "generator.json").unwrap();
+        assert_eq!(recipe.inputs.len(), 3);
+        assert!(recipe.results.is_empty());
+        assert!(document["minecraft:recipe_smithing_trim"]
+            .get("result")
+            .is_none());
+        let blank = layout_draft("smithing_trim", "smithing_table").unwrap();
+        assert_eq!(blank["slots"].as_array().unwrap().len(), 4);
+    }
 }
