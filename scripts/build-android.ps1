@@ -53,6 +53,11 @@ try {
     $activityPath = (Resolve-Path -LiteralPath (Join-Path $activityDirectory 'MainActivity.kt')).Path
     $activitySource = [IO.File]::ReadAllText((Join-Path $nativeRoot 'android/MainActivity.kt')).Replace('__APPLICATION_ID__', $package)
     if ([IO.File]::ReadAllText($activityPath) -cne $activitySource) { [IO.File]::WriteAllText($activityPath, $activitySource) }
+    $palettePath = Join-Path (Split-Path -Parent $activityPath) 'PaletteExportPlugin.kt'
+    $paletteSource = [IO.File]::ReadAllText((Join-Path $nativeRoot 'android/PaletteExportPlugin.kt')).Replace('__APPLICATION_ID__', $package)
+    if (!(Test-Path -LiteralPath $palettePath) -or [IO.File]::ReadAllText($palettePath) -cne $paletteSource) {
+        [IO.File]::WriteAllText($palettePath, $paletteSource)
+    }
 
     # A shared Cargo cache can reuse Tauri's build script without regenerating its Kotlin files in this checkout.
     $triple = "$Target-linux-android"

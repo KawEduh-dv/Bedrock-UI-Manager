@@ -82,10 +82,13 @@
     const slots = node('div', '', { class: 'recipe-generator-grid' });
     const arrow = node('span', '→', { 'aria-hidden': 'true', class: 'recipe-generator-arrow' });
     const primaryResult = node('div', '', { class: 'recipe-generator-result' });
-    const result = input('Item produzido', { placeholder: 'minecraft:iron_sword' });
+    const result = input('Item produzido', { placeholder: 'namespace:item' });
     const count = input('Quantidade produzida', { type: 'number', min: '1', max: '65535', value: '1' });
     const dynamic = node('p', 'O resultado usa a armadura, o molde e o material escolhidos.');
-    primaryResult.append(node('strong', 'Resultado'), result, count, dynamic);
+    const resultSlot = node('div', '', { class: 'recipe-generator-slot' });
+    const resultIcon = node('img', '', { alt: '', hidden: '' });
+    resultSlot.append(resultIcon, node('span', 'Saída'), result);
+    primaryResult.append(node('strong', 'Resultado'), resultSlot, count, dynamic);
     flow.append(slots, arrow, primaryResult);
     board.append(boardTitle, flow);
 
@@ -119,6 +122,12 @@
 
     const advanced = node('details', '', { class: 'recipe-generator-advanced' });
     advanced.append(node('summary', 'Configurações da receita'));
+    const version = field(advanced, 'Versão do formato', input('Versão do formato', { value: '1.21.60' }));
+    const omitStation = field(
+      advanced,
+      'Exportar só as tags de estações extras',
+      input('Exportar só as tags de estações extras', { type: 'checkbox' }),
+    );
     const customStations = field(
       advanced,
       'Tags de estações extras',
@@ -127,6 +136,43 @@
       }),
     );
     const craftOptions = node('div');
+    const slotOptions = node('div', '', { class: 'recipe-generator-fields' });
+    const editedSlot = field(
+      slotOptions,
+      'Ingrediente avançado',
+      node('select', '', { 'aria-label': 'Ingrediente avançado' }),
+    );
+    const ingredientCount = field(
+      slotOptions,
+      'Quantidade do ingrediente',
+      input('Quantidade do ingrediente', { type: 'number', min: '1', max: '65535' }),
+    );
+    const ingredientData = field(
+      slotOptions,
+      'Variante legada do ingrediente',
+      input('Variante legada do ingrediente', { type: 'number', min: '0', max: '32767' }),
+    );
+    const resultData = field(
+      slotOptions,
+      'Variante legada do resultado',
+      input('Variante legada do resultado', { type: 'number', min: '0', max: '32767' }),
+    );
+    const modifiers = Array.from({ length: 9 }, () => ({}));
+    function syncModifiers() {
+      const slot = modifiers[Number(editedSlot.value)];
+      ingredientCount.value = slot.count ?? '';
+      ingredientData.value = slot.data ?? '';
+    }
+    editedSlot.onchange = syncModifiers;
+    for (const [control, key] of [
+      [ingredientCount, 'count'],
+      [ingredientData, 'data'],
+    ]) {
+      control.addEventListener('input', () => {
+        modifiers[Number(editedSlot.value)][key] = control.value === '' ? undefined : Number(control.value);
+      });
+    }
+    advanced.append(slotOptions);
     const group = field(craftOptions, 'Grupo no livro de receitas', input('Grupo no livro de receitas'));
     const priority = field(craftOptions, 'Prioridade', input('Prioridade', { type: 'number', step: '1' }));
     const symmetry = input('Permitir espelhar o padrão', { type: 'checkbox', checked: '' });
@@ -139,12 +185,18 @@
       ['AlwaysUnlocked', 'Sempre desbloqueada'],
       ['PlayerInWater', 'Entrar na água'],
       ['PlayerHasManyItems', 'Carregar muitos itens'],
+      ['None', 'Sem contexto'],
       ['item', 'Obter um item'],
     ])
       unlockStyle.add(new Option(name, value));
     field(craftOptions, 'Desbloqueio', unlockStyle);
     const unlockItem = field(craftOptions, 'Item de desbloqueio', input('Item de desbloqueio'));
     bindItemField(unlockItem);
+    const moreUnlock = field(
+      craftOptions,
+      'Outros itens de desbloqueio',
+      input('Outros itens de desbloqueio', { placeholder: 'namespace:item, namespace:item' }),
+    );
     advanced.append(craftOptions);
 
     const outputs = node('div', '', { class: 'recipe-generator-outputs' });
@@ -272,6 +324,7 @@
       const smithing = kind.value.startsWith('smithing');
       const trim = kind.value === 'smithing_trim';
       const crafting = ['shaped', 'shapeless'].includes(kind.value);
+      const legacy = /^1\.(?:[0-9]|1[0-9])(?:\.|$)/.test(version.value.trim());
       const roles = brewing
         ? ['Poção de entrada', 'Reagente']
         : smithing
@@ -286,12 +339,25 @@
         caption.textContent = roles[index] || String(index + 1);
         control.setAttribute('aria-label', roles[index] || 'Ingrediente ' + (index + 1));
       });
-      result.hidden = trim;
-      count.hidden = !crafting;
+      resultSlot.hidden = trim;
+      count.hidden = !crafting && kind.value !== 'furnace';
       dynamic.hidden = !trim;
       craftOptions.hidden = !crafting;
       symmetryRow.hidden = kind.value !== 'shaped';
       unlockItem.parentElement.hidden = unlockStyle.value !== 'item';
+      const oldSlot = Number(editedSlot.value);
+      editedSlot.replaceChildren(
+        ...cells.flatMap(({ cell, control }, index) =>
+          cell.hidden ? [] : [new Option(control.ariaLabel, index)],
+        ),
+      );
+      editedSlot.value = String(Math.min(oldSlot, editedSlot.options.length - 1));
+      ingredientCount.parentElement.hidden = kind.value !== 'shapeless' || station.value === 'stonecutter';
+      ingredientData.parentElement.hidden = !legacy || !crafting;
+      resultData.parentElement.hidden = !legacy || !crafting;
+      editedSlot.parentElement.hidden =
+        ingredientCount.parentElement.hidden && ingredientData.parentElement.hidden;
+      syncModifiers();
     }
 
     function value() {
@@ -299,17 +365,28 @@
         id: id.value.trim(),
         kind: kind.value,
         station: station.value,
+        version: version.value.trim(),
+        omitStation: omitStation.checked,
         stations: customStations.value
           .split(',')
           .map(tag => tag.trim())
           .filter(Boolean),
         slots: cells.map(({ cell, control }) => (cell.hidden ? '' : control.value.trim())),
+        slotModifiers: modifiers.map(({ count, data }) => ({
+          count: ingredientCount.parentElement.hidden ? undefined : count,
+          data: ingredientData.parentElement.hidden ? undefined : data,
+        })),
         result: result.value.trim(),
         count: count.hidden ? 1 : Number(count.value),
+        resultData: resultData.parentElement.hidden || !resultData.value ? null : Number(resultData.value),
         group: group.value.trim(),
         priority: priority.value ? Number(priority.value) : null,
         symmetry: symmetry.checked,
         unlock: unlockStyle.value === 'item' ? unlockItem.value.trim() : unlockStyle.value,
+        extraUnlock: moreUnlock.value
+          .split(',')
+          .map(item => item.trim())
+          .filter(Boolean),
         extraResults: extraRows.map(({ item, quantity }) => ({
           item: item.value.trim(),
           count: Number(quantity.value),
@@ -363,11 +440,21 @@
     }
 
     async function paintSlots() {
-      const values = cells.map(({ cell, control }) => (cell.hidden ? '' : control.value.trim()));
+      const entries = [...cells, { cell: resultSlot, control: result, icon: resultIcon }];
+      const values = entries.map(({ cell, control }) => (cell.hidden ? '' : control.value.trim()));
       await loadIcons(values);
-      for (const [index, { control, icon }] of cells.entries()) {
+      for (const [index, { control, icon }] of entries.entries()) {
         if (values[index] !== control.value.trim() || !dialog.open) continue;
         const src = itemIcons.get(values[index]);
+        const caption = icon.nextElementSibling;
+        const item = values[index];
+        caption.textContent =
+          !src && item
+            ? item.split(':').at(-1)
+            : index === cells.length
+              ? 'Saída'
+              : control.ariaLabel.replace('Ingrediente ', '');
+        control.title = item || control.ariaLabel;
         icon.hidden = !src;
         if (src) icon.src = src;
         else icon.removeAttribute('src');
@@ -425,10 +512,13 @@
     );
 
     kind.onchange = changeType;
-    station.onchange = unlockStyle.onchange = () => {
-      syncBoard();
-      changed();
-    };
+    station.onchange =
+      unlockStyle.onchange =
+      version.onchange =
+        () => {
+          syncBoard();
+          changed();
+        };
     form.addEventListener('input', changed);
     search.oninput = () => {
       clearTimeout(queryTimer);

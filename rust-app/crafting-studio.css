@@ -114,35 +114,68 @@ body.studio-workspace dialog.recipe-generator .recipe-generator-board :is(h3, p,
 
 .recipe-generator-flow {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 3fr) auto minmax(0, 1fr);
   gap: 8px;
   align-items: center;
 }
 
 .recipe-generator-board[data-layout='row'] .recipe-generator-grid {
-  grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .recipe-generator-slot {
+  position: relative;
   display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 4px;
+  place-items: center;
+  box-sizing: border-box;
   min-width: 0;
-  min-height: 54px;
-  padding: 3px;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: 1;
   background: #8b8b8b;
   box-shadow: inset 2px 2px #4d4d4d, inset -2px -2px #f1f1f1;
   text-align: center;
   font-size: 11px;
 }
 
-.recipe-generator-grid input,
-.recipe-generator-result input {
-  width: 100%;
-  min-height: 25px;
-  padding: 3px;
+.recipe-generator-slot > img {
+  position: absolute;
+  inset: 9% 20% auto;
+  width: 60%;
+  height: 52%;
+  object-fit: contain;
+  pointer-events: none;
 }
+.recipe-generator-slot > span {
+  position: absolute;
+  inset: auto 3px 5px;
+  pointer-events: none;
+  color: #1b1b1b;
+  font-size: clamp(8px, .65vw, 11px);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+body.studio-workspace dialog.recipe-generator .recipe-generator-slot > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 52% 4px 1px;
+  border-color: transparent;
+  background: transparent;
+  color: transparent;
+  font-size: 10px;
+  box-shadow: none;
+}
+.recipe-generator-slot > input::placeholder { color: transparent; }
+body.studio-workspace dialog.recipe-generator .recipe-generator-slot:focus-within > input {
+  color: #171717;
+  outline: 2px solid #256e24;
+  outline-offset: -2px;
+}
+.recipe-generator-slot:focus-within > span { visibility: hidden; }
 
 .recipe-generator-result {
   display: grid;

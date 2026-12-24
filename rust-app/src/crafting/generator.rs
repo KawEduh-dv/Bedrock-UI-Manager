@@ -40,6 +40,17 @@ pub fn build(arg: &Value) -> Result<Value> {
         .ok_or("Identificador da receita inválido.")?;
     let kind = arg["kind"].as_str().unwrap_or("shaped");
     let station = arg["station"].as_str().unwrap_or("crafting_table");
+    let version = arg["version"].as_str().unwrap_or("1.21.60");
+    let parts: Vec<u32> = version
+        .split('.')
+        .map(str::parse)
+        .collect::<std::result::Result<_, _>>()
+        .map_err(|_| "Informe uma versão como 1.21.60.")?;
+    if !(2..=3).contains(&parts.len()) || version.len() > 16 || parts[0] == 0 {
+        return Err("Informe uma versão como 1.21.60.".into());
+    }
+    let legacy = (parts[0], parts[1]) < (1, 20);
+    let tags_supported = (parts[0], parts[1], parts.get(2).copied().unwrap_or(0)) >= (1, 19, 40);
     let slots = arg["slots"]
         .as_array()
         .filter(|s| s.len() <= 9)
@@ -48,7 +59,37 @@ pub fn build(arg: &Value) -> Result<Value> {
         .iter()
         .map(|s| s.as_str().unwrap_or("").trim())
         .collect::<Vec<_>>();
-    let get = |index: usize| ingredient(cells.get(index).copied().unwrap_or(""));
+    let get = |index: usize| -> Result<Value> {
+        let mut item = ingredient(cells.get(index).copied().unwrap_or(""))?;
+        let options = &arg["slotModifiers"][index];
+        if item.get("tag").is_some() && matches!(kind, "shaped" | "shapeless") && !tags_supported {
+            return Err("Tags de ingredientes exigem versão 1.19.40 ou posterior.".into());
+        }
+        if !options["data"].is_null() {
+            if !legacy || item.get("item").is_none() || !matches!(kind, "shaped" | "shapeless") {
+                return Err(
+                    "Use variante legada apenas em um item de crafting com versão anterior a 1.20."
+                        .into(),
+                );
+            }
+            item["data"] = json!(options["data"]
+                .as_u64()
+                .filter(|value| *value <= 32767)
+                .ok_or("Variante do ingrediente fora do intervalo.")?);
+        }
+        if !options["count"].is_null() {
+            if kind != "shapeless" || station == "stonecutter" {
+                return Err(
+                    "Quantidades por ingrediente são aceitas no crafting sem ordem.".into(),
+                );
+            }
+            item["count"] = json!(options["count"]
+                .as_u64()
+                .filter(|value| (1..=65535).contains(value))
+                .ok_or("Quantidade do ingrediente fora do intervalo.")?);
+        }
+        Ok(item)
+    };
     let result = arg["result"].as_str().unwrap_or_default();
     if kind != "smithing_trim" && !identifier(result) {
         return Err("Resultado precisa de um item com namespace.".into());
@@ -58,7 +99,11 @@ pub fn build(arg: &Value) -> Result<Value> {
         .filter(|n| *n > 0 && *n <= 65535)
         .ok_or("Quantidade inválida.")?;
     let crafting = ["shaped", "shapeless"].contains(&kind);
-    let mut tags = vec![station];
+    let mut tags = if arg["omitStation"] == true {
+        vec![]
+    } else {
+        vec![station]
+    };
     if let Some(extra) = arg["stations"].as_array() {
         for tag in extra.iter().filter_map(Value::as_str) {
             if tag.is_empty() || tag.len() > 128 || tag.contains(char::is_whitespace) {
@@ -69,8 +114,22 @@ pub fn build(arg: &Value) -> Result<Value> {
             }
         }
     }
+    if tags.is_empty() {
+        return Err("Informe ao menos uma tag de estação.".into());
+    }
     let mut body =
         json!({"description":{"identifier":id},"tags":tags,"result":{"item":result,"count":count}});
+    if !arg["resultData"].is_null() {
+        if !crafting || !legacy {
+            return Err(
+                "Variantes legadas de resultado exigem crafting anterior à versão 1.20.".into(),
+            );
+        }
+        body["result"]["data"] = json!(arg["resultData"]
+            .as_u64()
+            .filter(|value| *value <= 32767)
+            .ok_or("Variante do resultado fora do intervalo.")?);
+    }
     if crafting {
         let results = arg["extraResults"].as_array();
         if let Some(results) = results.filter(|rows| !rows.is_empty()) {
@@ -99,17 +158,43 @@ pub fn build(arg: &Value) -> Result<Value> {
             body["priority"] = json!(priority);
         }
         let unlock = arg["unlock"].as_str().unwrap_or_default();
+        let mut unlock_conditions = Vec::new();
         if !unlock.is_empty() {
-            body["unlock"] = json!(if ["AlwaysUnlocked", "PlayerInWater", "PlayerHasManyItems"]
+            unlock_conditions.push(
+                if [
+                    "AlwaysUnlocked",
+                    "PlayerInWater",
+                    "PlayerHasManyItems",
+                    "None",
+                ]
                 .contains(&unlock)
-            {
-                vec![json!({"context":unlock})]
-            } else {
-                if !identifier(unlock) {
-                    return Err("Informe um item válido para desbloquear a receita.".into());
+                {
+                    json!({"context":unlock})
+                } else {
+                    if !identifier(unlock) {
+                        return Err("Informe um item válido para desbloquear a receita.".into());
+                    }
+                    json!({"item":unlock})
+                },
+            );
+        }
+        if let Some(items) = arg["extraUnlock"].as_array() {
+            if items.len() > 32 {
+                return Err("Use até 32 itens adicionais de desbloqueio.".into());
+            }
+            for item in items {
+                let id = item
+                    .as_str()
+                    .filter(|s| identifier(s))
+                    .ok_or("Item adicional de desbloqueio inválido.")?;
+                let condition = json!({"item":id});
+                if !unlock_conditions.contains(&condition) {
+                    unlock_conditions.push(condition);
                 }
-                vec![json!({"item":unlock})]
-            });
+            }
+        }
+        if !unlock_conditions.is_empty() {
+            body["unlock"] = json!(unlock_conditions);
         }
     }
     match kind {
@@ -150,17 +235,19 @@ pub fn build(arg: &Value) -> Result<Value> {
         "shapeless" => {
             body["ingredients"] = json!(cells
                 .iter()
-                .filter(|s| !s.is_empty())
-                .map(|s| ingredient(s))
+                .enumerate()
+                .filter(|(_, s)| !s.is_empty())
+                .map(|(index, _)| get(index))
                 .collect::<Result<Vec<_>>>()?);
         }
         "furnace" => {
             body.as_object_mut().unwrap().remove("result");
-            if count != 1 {
-                return Err("Fornalha exporta um resultado por operação.".into());
-            }
             body["input"] = get(0)?;
-            body["output"] = json!(result);
+            body["output"] = if count == 1 {
+                json!(result)
+            } else {
+                json!({"item":result,"count":count})
+            };
         }
         "brewing_mix" | "brewing_container" => {
             body.as_object_mut().unwrap().remove("result");
@@ -189,7 +276,7 @@ pub fn build(arg: &Value) -> Result<Value> {
     if kind == "smithing_transform" && count != 1 {
         return Err("Ferraria produz um equipamento por operação.".into());
     }
-    let doc = json!({"format_version":"1.21.60",format!("minecraft:recipe_{kind}"):body});
+    let doc = json!({"format_version":version,format!("minecraft:recipe_{kind}"):body});
     let parsed = recipes::parse(&doc, "generator.json")?;
     if layout::compatible_stations(&parsed).len() != tags.len() {
         return Err("Esta estação não aceita o tipo de receita selecionado.".into());
@@ -276,5 +363,37 @@ mod tests {
             .is_none());
         let blank = layout_draft("smithing_trim", "smithing_table").unwrap();
         assert_eq!(blank["slots"].as_array().unwrap().len(), 4);
+    }
+
+    #[test]
+    fn supports_custom_only_stations_and_legacy_item_modifiers() {
+        let document = build(&json!({
+            "id":"demo:boards","kind":"shapeless","station":"crafting_table",
+            "version":"1.19.40","omitStation":true,"stations":["demo:workbench"],
+            "slots":["minecraft:planks"],"slotModifiers":[{"count":2,"data":3}],
+            "result":"minecraft:stick","count":4,"resultData":1,
+            "unlock":"PlayerInWater","extraUnlock":["minecraft:planks","minecraft:planks"]
+        }))
+        .unwrap();
+        let body = &document["minecraft:recipe_shapeless"];
+        assert_eq!(body["tags"], json!(["demo:workbench"]));
+        assert_eq!(
+            body["ingredients"][0],
+            json!({"item":"minecraft:planks","count":2,"data":3})
+        );
+        assert_eq!(body["result"]["data"], 1);
+        assert_eq!(body["unlock"].as_array().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn furnace_can_emit_a_stack_and_rejects_incompatible_version() {
+        let mut input = json!({
+            "id":"demo:heat","kind":"furnace","station":"smoker",
+            "slots":["minecraft:beef"],"result":"minecraft:cooked_beef","count":4
+        });
+        let document = build(&input).unwrap();
+        assert_eq!(document["minecraft:recipe_furnace"]["output"]["count"], 4);
+        input["version"] = json!("1.20.1-alpha");
+        assert!(build(&input).is_err());
     }
 }

@@ -23,6 +23,16 @@ for (const name of ['workspace-palettes.js', 'workspace-palettes.css', 'ore-icon
 for (const name of ['ore-reference.css', 'ore-v5.css', 'ore-acervo.js', 'ore-acervo.css', 'ore-acervo-v5-data.json', 'texture-folders.js']) {
   fs.copyFileSync(path.join(root, 'src', name), path.join(target, name));
 }
+for (const name of ['texture-palette-panel.js', 'texture-palette-panel.css', 'texture-palette.js',
+  'palette-operations.js', 'builtin-palettes.json', 'texture-color-picker.js', 'workspace-chrome.js',
+  'preview-options.js', 'i18n/app.en.json']) {
+  const destination = path.join(target, name);
+  fs.mkdirSync(path.dirname(destination), { recursive:true });
+  fs.copyFileSync(path.join(root, 'src', name), destination);
+}
+fs.copyFileSync(path.join(root, 'palette-source.mjs'), path.join(target, 'palette-source.js'));
+const paletteModule = path.join(target, 'texture-palette-panel.js');
+fs.writeFileSync(paletteModule, fs.readFileSync(paletteModule, 'utf8').replace('../palette-source.mjs', './palette-source.js'));
 fs.mkdirSync(path.join(target, 'fonts'), {recursive: true});
 fs.mkdirSync(path.join(target, 'licenses'), {recursive: true});
 for (const name of ['PixelifySans', 'Jersey10']) {
@@ -31,7 +41,7 @@ for (const name of ['PixelifySans', 'Jersey10']) {
 }
 fs.writeFileSync(path.join(target, 'workspace-typography.css'), fs.readFileSync(path.join(root, 'src/workspace-typography.css'), 'utf8').replaceAll('../public/fonts/', './fonts/'));
 fs.writeFileSync(entry, fs.readFileSync(entry, 'utf8')
-  .replace('</head>', '<link rel="stylesheet" href="./workspace-palettes.css"><link rel="stylesheet" href="./workspace-typography.css"><link rel="stylesheet" href="./ore-reference.css"><link rel="stylesheet" href="./ore-v5.css"><link rel="stylesheet" href="./ore-acervo.css"></head>'));
+  .replace('</head>', '<link rel="stylesheet" href="./workspace-palettes.css"><link rel="stylesheet" href="./workspace-typography.css"><link rel="stylesheet" href="./ore-reference.css"><link rel="stylesheet" href="./ore-v5.css"><link rel="stylesheet" href="./ore-acervo.css"><link rel="stylesheet" href="./texture-palette-panel.css"></head>'));
 fs.copyFileSync(path.join(root,'rust-app/crafting-studio.css'),path.join(target,'crafting-studio.css'));
 fs.copyFileSync(path.join(root,'rust-app/mobile-layout.css'),path.join(target,'mobile-layout.css'));
 fs.copyFileSync(path.join(root,'rust-app/mobile-shell.js'),path.join(target,'mobile-shell.js'));
@@ -76,6 +86,8 @@ const homeLoaderPatches=[
   'async function Cm(o,fileName){if(typeof o==="function")return Fn(async status=>{const value=await o();status.textContent="Carregando os recursos do projeto…";await HY(value.path);if(/\\.lang$/i.test(value.path||value.name)){await cI();await ko.openFile({...value,locale:value.name.replace(/\\.lang$/i,"")});return false}status.textContent="Resolvendo controles, bindings e recursos…";No(value)},fileName);if(await HY(o.path),'],
  ['openVanilla:async o=>Cm(await window.studio.read(o.path))','openVanilla:o=>Cm(()=>window.studio.read(o.path),o.relative)'],
  ['open:async o=>Cm(await window.studio.openRecent(o))','open:o=>Cm(()=>window.studio.openRecent(o),o.split(/[\\\\/]/).at(-1))'],
+ ['(o.preventDefault(),gi||he||Qn||kt!=null&&kt.start||_t!=null&&_t.start)',
+  '(o.preventDefault(),z("viewport").classList.contains("panning")||he||Qn||kt!=null&&kt.start||_t!=null&&_t.start)'],
  ['if(o.ctrlKey){const r=a2(V.items),a=vm.get(j())||0;', 'const wheelZoom=o.ctrlKey||o.metaKey;if(o.altKey&&!wheelZoom){const r=a2(V.items),a=vm.get(j())||0;'],
  ['if(Nt||z("interact").checked||o.shiftKey){const r=o.deltaY', 'if(!wheelZoom&&(Nt||z("interact").checked||o.shiftKey)){const r=o.deltaY'],
  ['z("viewport").title="Roda: zoom · Botão do meio + arraste: mover câmera · Botão direito: menu · In Game: roda rola o painel · Shift+roda: rolar no Design";',
@@ -95,15 +107,25 @@ for (const [family, fallback] of [['MinecraftSeven','StudioPixel'],['MinecraftTe
 }
 const graphMethod = /drawGraph\(\)\{[^\r\n]*?\blet ([\w$]+);try\{\1=([\w$]+)\([\w$]+\.model\.type,[\w$]+\)\}[^\r\n]*?\}(?=spriteInspector\()/g;
 if ([...code.matchAll(graphMethod)].length !== 1) throw Error('Contrato do gráfico de animação mudou.');
-code = 'import { drawAnimationGraph } from "../animation-graph.js";\nimport { installWorkspacePalettes } from "../workspace-palettes.js";\nimport { appendOreIcon } from "../ore-icons-v4.js";\nimport { installOreEditorLayout } from "../ore-editor-layout.js";\nimport { appendTextureFolders } from "../texture-folders.js";\n' +
+code = 'import { drawAnimationGraph } from "../animation-graph.js";\nimport { installWorkspacePalettes } from "../workspace-palettes.js";\nimport { appendOreIcon } from "../ore-icons-v4.js";\nimport { installOreEditorLayout } from "../ore-editor-layout.js";\nimport { appendTextureFolders, textureImageCard } from "../texture-folders.js";\nimport { texturePalette } from "../texture-palette-panel.js";\n' +
   code.replace(graphMethod, (_, _sample, sampler) => `drawGraph(){drawAnimationGraph(this,${sampler})}`);
 const textureFolderPatches=[
  ['x.textContent=ge.length+" texturas · "+Math.min(H,ge.length)+" exibidas"','const folderRows=appendTextureFolders(m,u,()=>{H=72;ae()},ge,Boolean(ne));x.textContent=folderRows.length+" texturas · "+Math.min(H,folderRows.length)+" exibidas"'],
  ['for(const me of ge.slice(0,H))','for(const me of folderRows.slice(0,H))'],
+ ['Ie.prepend(Ne)','textureImageCard(Ie,Ne,me.reference)'],
  ['ce.hidden=ge.length<=H','ce.hidden=folderRows.length<=H'],
 ];
 for(const [before,after] of textureFolderPatches){
   if(code.split(before).length!==2)throw Error('Contrato da galeria de texturas mudou: '+before);
+  code=code.replace(before,after);
+}
+for (const [before,after] of [
+  ['dW({colors:this.paletteColors,pixels:()=>this.model.composite(),',
+   'texturePalette({colors:this.paletteColors,pixels:()=>this.model.composite(),current:()=>[1,3,5].map(i=>parseInt(this.color.slice(i,i+2),16)).concat(this.alpha),save:(format,text)=>window.studio.exportTexturePalette({format,text}),'],
+  ['y.append(this.colorPicker),s.append(l,y,this.viewport,p)',
+   'y.appendColorPicker(this.colorPicker),s.append(l,y,this.viewport,p)'],
+]) {
+  if(code.split(before).length!==2)throw Error('Contrato da paleta de pixel art mudou: '+before);
   code=code.replace(before,after);
 }
 for (const name of ['animation-graph.js', 'animation-graph.css']) {

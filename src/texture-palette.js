@@ -1,3 +1,6 @@
+import { copyPalette } from './palette-operations.js';
+
+const fromHex = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).concat(255);
 export const basePalette = [
   '#171c22',
   '#ffffff',
@@ -15,7 +18,46 @@ export const basePalette = [
   '#7d9de0',
   '#744692',
   '#cf7eb1',
-].map(hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).concat(255));
+].map(fromHex);
+
+export const pixelArtPalette = [
+  '#1a181c',
+  '#35323c',
+  '#585562',
+  '#84828d',
+  '#b9b7bf',
+  '#f5f2e9',
+  '#472a27',
+  '#704533',
+  '#9d6647',
+  '#c58f61',
+  '#e0b783',
+  '#f5dbb0',
+  '#542439',
+  '#8c3345',
+  '#c44849',
+  '#ef7054',
+  '#f59f48',
+  '#f6cd57',
+  '#243b36',
+  '#375640',
+  '#4b7945',
+  '#76a449',
+  '#a6cc64',
+  '#dce387',
+  '#24314e',
+  '#315077',
+  '#3379a1',
+  '#4aa6bc',
+  '#82cede',
+  '#cbebed',
+  '#382748',
+  '#5b4073',
+  '#875491',
+  '#ad6aaa',
+  '#d39ac2',
+  '#f1cadd',
+].map(fromHex);
 export function imagePalette(pixels, limit = 32) {
   if (
     !(pixels instanceof Uint8Array || pixels instanceof Uint8ClampedArray) ||
@@ -58,4 +100,29 @@ export function parseGimpPalette(text) {
   if (!colors.length) throw Error('A paleta não contém cores.');
   return colors;
 }
+
+export const paletteFileLimit = 65536;
+
+export function readPaletteFile(name, text) {
+  if (typeof text !== 'string' || text.length > paletteFileLimit) throw Error('Paleta maior que 64 KiB.');
+  if (/\.gpl$/i.test(name)) return { name: name.replace(/\.gpl$/i, ''), colors: parseGimpPalette(text) };
+  if (!/\.json$/i.test(name)) throw Error('Escolha um arquivo GPL ou uma paleta JSON do Bedrock UI Manager.');
+  let palette;
+  try {
+    palette = JSON.parse(text.replace(/^\uFEFF/, ''));
+  } catch {
+    throw Error('O arquivo da paleta não contém JSON válido.');
+  }
+  if (palette?.format !== 'bedrock-ui-palette' || palette.version !== 1)
+    throw Error('Formato ou versão de paleta JSON incompatível.');
+  return { name: String(palette.name || 'Minha paleta').slice(0, 60), colors: copyPalette(palette.colors) };
+}
+
+export function writePaletteJson(name, colors) {
+  return (
+    JSON.stringify({ format: 'bedrock-ui-palette', version: 1, name, colors: copyPalette(colors) }, null, 2) +
+    '\n'
+  );
+}
+
 export { texturePalette } from './texture-palette-panel.js';

@@ -44,6 +44,7 @@
   const api={platform:android ? 'android' : 'desktop',testMode:__TEST_MODE__,refused:message=>refused.has(message),failureCode:message=>codes.get(message)};
   api.seedHistory=(file,text)=>{const key=file&&String(file).toLowerCase(),history=key&&histories.get(key);if(history?.text!==text)return[];histories.delete(key);return history.versions;};
   api.maintenance=request=>call('maintenance',request);
+  api.exportTexturePalette=request=>call('exportTexturePalette',request);
   api.planInheritedProperties=(...args)=>window.__bedrockStructure?.planInherited(...args);
   api.installIngameDrag=host=>{ingameDrag=window.__createIngameDrag(host);window.__installEditorGesture?.(host);window.__installCodeStructure?.(host);window.__installTextureWorkflow?.(host);window.__installTextureDocumentWorkflow?.(host);window.__installStudioColorPalette?.(host);window.__installOreUiWorkspace?.(host);window.__installCraftingStudio?.(host);window.__installHomeMedia?.(host);};
   api.restoreIngameOffsets=scene=>ingameDrag?.restore(scene);

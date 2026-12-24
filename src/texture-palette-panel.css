@@ -1,9 +1,58 @@
 .texture-palette-grid {
   grid-template-columns: repeat(auto-fill, minmax(var(--palette-swatch-size, 28px), 1fr));
 }
+.texture-editor .texture-palette-disclosure > summary {
+  display: none;
+}
+.texture-palette-disclosure > [hidden] {
+  display: none !important;
+}
+.texture-editor .texture-palette-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.texture-editor .texture-palette-tools > button,
+.texture-palette-dialog .texture-palette-transfer > button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 32px;
+  font-size: 11px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.texture-palette-transfer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
 .texture-editor .texture-palette-grid > button,
 .texture-palette-grid > button {
   height: var(--palette-swatch-size, 28px) !important;
+  background-image:
+    linear-gradient(var(--swatch), var(--swatch)), repeating-conic-gradient(#444 0 25%, #606060 0 50%) !important;
+  background-size:
+    auto,
+    12px 12px !important;
+  border: 1px solid #808080;
+  box-shadow: none;
+}
+.texture-editor .texture-palette-grid > button[aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.texture-editor .texture-palette-grid > button:focus-visible {
+  outline: 2px dashed var(--ore-white, #fff);
+  outline-offset: -4px;
+}
+.texture-palette-color-info {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
 }
 .texture-palette-dialog {
   box-sizing: border-box;
@@ -21,9 +70,7 @@
 }
 .texture-palette-dialog h3 {
   margin: 0;
-  font:
-    600 15px Segoe UI,
-    sans-serif;
+  font: 600 16px var(--studio-heading-font, inherit);
 }
 .texture-palette-dialog button {
   display: inline-flex;
@@ -112,6 +159,81 @@
 }
 .texture-palette-grid > button:focus-visible {
   outline: 2px solid var(--accent);
+}
+
+@media (max-width: 760px) {
+  dialog.texture-editor .texture-editor-body {
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-rows: minmax(160px, 1fr) auto auto;
+    overflow-y: auto;
+  }
+  dialog.texture-editor .texture-editor-tools {
+    grid-area: 1 / 1;
+  }
+  dialog.texture-editor .texture-editor-viewport {
+    grid-area: 1 / 2;
+  }
+  dialog.texture-editor .texture-editor-inspector {
+    grid-area: 3 / 1 / 4 / -1;
+    max-height: min(25dvh, 220px);
+    border-top: 1px solid var(--line);
+  }
+  dialog.texture-editor .texture-editor-palette {
+    display: block;
+    grid-area: 2 / 1 / 3 / -1;
+    max-height: 27dvh;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+  .texture-editor .texture-editor-palette > h3 {
+    display: none;
+  }
+  .texture-editor .texture-palette-disclosure > summary {
+    display: list-item;
+    cursor: pointer;
+  }
+  .texture-editor .texture-palette-disclosure[open] > summary {
+    margin-bottom: 8px;
+  }
+  .texture-editor .texture-palette-tools {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+  }
+  .texture-editor .texture-palette-tools > button {
+    min-height: 36px;
+  }
+  dialog.texture-editor > header {
+    padding: 8px 42px 8px 8px;
+    flex-wrap: wrap;
+  }
+  dialog.texture-editor > header > select {
+    max-width: 100%;
+  }
+  dialog.texture-editor > footer {
+    flex-wrap: wrap;
+  }
+  dialog.texture-editor > footer > button {
+    max-width: 100%;
+    flex-shrink: 0;
+  }
+  body.studio-android dialog.texture-editor-mobile .texture-editor-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(160px, 1fr) auto auto auto;
+  }
+  body.studio-android .texture-editor-mobile .texture-editor-viewport {
+    grid-area: 1 / 1;
+  }
+  body.studio-android .texture-editor-mobile .texture-editor-tools {
+    grid-area: 2 / 1;
+  }
+  body.studio-android .texture-editor-mobile .texture-editor-palette {
+    grid-area: 3 / 1;
+  }
+  body.studio-android .texture-editor-mobile.texture-options-open .texture-editor-inspector {
+    grid-area: 4 / 1;
+  }
+  body.studio-android dialog.texture-editor-mobile > header {
+    padding: 8px;
+  }
 }
 .nine-view-controls input[aria-label='Zoom da prévia nine-slice'] {
   width: 72px;

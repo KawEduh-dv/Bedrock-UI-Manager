@@ -505,6 +505,7 @@ export class TextureEditor {
     const palette = texturePalette({
       colors: this.paletteColors,
       pixels: () => this.model.composite(),
+      current: () => wordRGBA(this.selectedColor()),
       change: colors => (this.paletteColors = colors),
       pick: rgba => {
         this.color =
@@ -533,7 +534,7 @@ export class TextureEditor {
         this.alphaInput.value = this.alpha;
       },
     });
-    palette.append(this.colorPicker);
+    palette.appendColorPicker(this.colorPicker);
     body.append(tools, palette, this.viewport, right);
     const footer = el('footer'),
       zoomLabel = el('label');

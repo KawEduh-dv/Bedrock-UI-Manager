@@ -703,6 +703,18 @@ impl Service {
                     Ok(json!(image_data(&p, &bytes)?))
                 }
             }
+            "exportTexturePalette" => {
+                let (extension, text) = crate::storage::palette_export(a)?;
+                let filename = format!("bedrock-ui-manager-palette.{extension}");
+                let Some(path) = save_file(&filename, &[extension]) else {
+                    return Ok(Value::Null);
+                };
+                if self.store.protected(&path) {
+                    return Err("Destino somente leitura.".into());
+                }
+                atomic_write(&path, text.as_bytes(), true)?;
+                Ok(json!(true))
+            }
             "renderExport" | "saveTextureProject" => {
                 let (filename, extension, bytes) = if name == "renderExport" {
                     let format = field(a, "format")?;
@@ -723,7 +735,11 @@ impl Service {
                             && !value.contains(['/', '\\', ':', '*', '?', '"', '<', '>', '|'])
                             && !value.chars().any(char::is_control)
                     });
-                    (format!("{}.{format}", filename.unwrap_or("ui-render")), format.to_owned(), bytes)
+                    (
+                        format!("{}.{format}", filename.unwrap_or("ui-render")),
+                        format.to_owned(),
+                        bytes,
+                    )
                 } else {
                     (
                         format!(

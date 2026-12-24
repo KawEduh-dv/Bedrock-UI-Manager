@@ -1,7 +1,7 @@
 import { commandIcon } from './workspace-chrome.js';
 import './texture-browser.css';
 import { readableError } from './texture-failure.js';
-import { appendTextureFolders } from './texture-folders.js';
+import { appendTextureFolders, textureImageCard } from './texture-folders.js';
 const preferences = 'bedrock-textures-v1';
 function saved() {
   try {
@@ -305,7 +305,7 @@ export class TextureBrowser {
         const cell = button(row.reference, () => inspect(row.reference)),
           img = el('img');
         img.alt = '';
-        cell.prepend(img);
+        textureImageCard(cell, img, row.reference);
         cell.title = row.path + (this.host.editor ? ' · Duplo clique para editar a imagem' : '');
         cell._textureRow = row;
         if (this.host.editor) {

@@ -1,5 +1,5 @@
 use crate::{mobile_documents::MobileDocuments, storage::Result, vanilla::VanillaJobs};
-use serde_json::Value;
+use serde_json::{json, Value};
 use std::sync::{Arc, Mutex};
 use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
 
@@ -9,10 +9,19 @@ type Documents = Arc<Mutex<MobileDocuments>>;
 async fn studio(
     documents: tauri::State<'_, Documents>,
     vanilla: tauri::State<'_, VanillaJobs>,
+    palette: tauri::State<'_, tauri::plugin::PluginHandle<tauri::Wry>>,
     name: String,
     args: Vec<Value>,
 ) -> Result<Value> {
     let arg = args.first().unwrap_or(&Value::Null);
+    if name == "exportTexturePalette" {
+        let (format, text) = crate::storage::palette_export(arg)?;
+        let saved: Value = palette
+            .run_mobile_plugin_async("exportPalette", json!({ "format": format, "text": text }))
+            .await
+            .map_err(|error| error.to_string())?;
+        return Ok(json!(saved["saved"].as_bool().unwrap_or(false)));
+    }
     if name == "vanillaLibrary" && arg["action"] != "activate" {
         if !matches!(
             arg["action"].as_str(),
@@ -53,6 +62,17 @@ async fn studio(
 #[tauri::mobile_entry_point]
 pub fn run() {
     tauri::Builder::default()
+        .plugin(
+            tauri::plugin::Builder::new("palette-export")
+                .setup(|app, api| {
+                    app.manage(api.register_android_plugin(
+                        &app.config().identifier,
+                        "PaletteExportPlugin",
+                    )?);
+                    Ok(())
+                })
+                .build(),
+        )
         .invoke_handler(tauri::generate_handler![studio])
         .setup(|app| {
             let data = app.path().app_data_dir()?;

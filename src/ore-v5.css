@@ -970,24 +970,80 @@ body.studio-workspace[data-workspace-palette='ore']
   gap: 6px;
 }
 
-body.studio-workspace[data-workspace-palette='ore'] .texture-grid .ore-texture-folder {
+body.studio-workspace[data-workspace-palette='ore'] .texture-grid .ore-texture-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  place-content: center;
-  place-items: center;
-  gap: 8px;
+  grid-template-rows: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
   min-width: 0;
-  height: 122px;
+  height: 134px;
   padding: 7px;
   color: var(--ore-text);
   background: var(--ore-panel);
   white-space: normal;
   text-align: center;
   overflow-wrap: anywhere;
+  word-break: normal;
 }
 
-.texture-grid .ore-texture-folder > svg {
-  width: 34px;
-  height: 34px;
-  color: var(--accent);
+.texture-grid .ore-texture-thumb {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: repeating-conic-gradient(#232323 0 25%, #2b2b2b 0 50%) 0 / 12px 12px;
+}
+.texture-grid .ore-texture-thumb :is(img, svg) {
+  width: 54px;
+  height: 54px;
+  max-width: 100%;
+  background: none;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.texture-grid .ore-texture-folder svg {
+  color: var(--ore-accent, #9bd76e);
+}
+.texture-grid .ore-texture-card > small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ore-text-muted);
+  font-size: 10px;
+}
+.texture-grid .ore-texture-name {
+  max-height: 2.6em;
+  overflow: hidden;
+}
+.texture-grid .ore-texture-card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+body.studio-workspace .ore-header-icons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+@media (max-width: 660px) {
+  body.studio-workspace dialog.vanilla-library-dialog .vanilla-library-toolbar > button {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 8px;
+    min-height: 40px;
+    height: auto;
+    justify-content: start;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .vanilla-library-toolbar > button > svg {
+    flex: 0 0 18px;
+  }
+  .vanilla-library-toolbar > button > span {
+    min-width: 0;
+  }
 }

@@ -9,6 +9,19 @@ use std::{
 
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
 
+#[cfg(any(feature = "desktop", all(target_os = "android", feature = "mobile")))]
+pub(crate) fn palette_export(request: &Value) -> Result<(&str, &str)> {
+    let format = request["format"]
+        .as_str()
+        .filter(|f| matches!(*f, "gpl" | "json"))
+        .ok_or("Escolha o formato GPL ou JSON.")?;
+    let text = request["text"]
+        .as_str()
+        .filter(|text| !text.is_empty() && text.len() <= 65_536)
+        .ok_or("Paleta vazia ou maior que 64 KiB.")?;
+    Ok((format, text))
+}
+
 pub(crate) fn image_data(file: &Path, bytes: &[u8]) -> Result<String> {
     if bytes.len() > 32 * 1024 * 1024 {
         return Err("Imagem maior que 32 MB.".into());
