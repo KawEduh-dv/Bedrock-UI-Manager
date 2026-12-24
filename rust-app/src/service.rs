@@ -704,7 +704,7 @@ impl Service {
                 }
             }
             "exportTexturePalette" => {
-                let (extension, text) = crate::storage::palette_export(a)?;
+                let (extension, bytes) = crate::storage::palette_export(a)?;
                 let filename = format!("bedrock-ui-manager-palette.{extension}");
                 let Some(path) = save_file(&filename, &[extension]) else {
                     return Ok(Value::Null);
@@ -712,7 +712,7 @@ impl Service {
                 if self.store.protected(&path) {
                     return Err("Destino somente leitura.".into());
                 }
-                atomic_write(&path, text.as_bytes(), true)?;
+                atomic_write(&path, &bytes, true)?;
                 Ok(json!(true))
             }
             "renderExport" | "saveTextureProject" => {

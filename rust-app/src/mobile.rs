@@ -1,4 +1,5 @@
 use crate::{mobile_documents::MobileDocuments, storage::Result, vanilla::VanillaJobs};
+use base64::{engine::general_purpose::STANDARD, Engine};
 use serde_json::{json, Value};
 use std::sync::{Arc, Mutex};
 use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
@@ -15,9 +16,12 @@ async fn studio(
 ) -> Result<Value> {
     let arg = args.first().unwrap_or(&Value::Null);
     if name == "exportTexturePalette" {
-        let (format, text) = crate::storage::palette_export(arg)?;
+        let (format, bytes) = crate::storage::palette_export(arg)?;
         let saved: Value = palette
-            .run_mobile_plugin_async("exportPalette", json!({ "format": format, "text": text }))
+            .run_mobile_plugin_async(
+                "exportPalette",
+                json!({ "format": format, "data": STANDARD.encode(bytes) }),
+            )
             .await
             .map_err(|error| error.to_string())?;
         return Ok(json!(saved["saved"].as_bool().unwrap_or(false)));
@@ -63,7 +67,7 @@ async fn studio(
 pub fn run() {
     tauri::Builder::default()
         .plugin(
-            tauri::plugin::Builder::new("palette-export")
+            tauri::plugin::Builder::<tauri::Wry, ()>::new("palette-export")
                 .setup(|app, api| {
                     app.manage(api.register_android_plugin(
                         &app.config().identifier,

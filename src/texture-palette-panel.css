@@ -27,8 +27,14 @@
 }
 .texture-palette-transfer {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
   gap: 6px;
+}
+.texture-palette-dialog textarea {
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  margin: 6px 0 10px;
 }
 .texture-editor .texture-palette-grid > button,
 .texture-palette-grid > button {

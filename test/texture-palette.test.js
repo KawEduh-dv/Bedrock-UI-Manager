@@ -5,6 +5,7 @@ import {
   parseGimpPalette,
   basePalette,
   pixelArtPalette,
+  parseHexPalette,
   readPaletteFile,
   writePaletteJson,
 } from '../src/texture-palette.js';
@@ -52,4 +53,13 @@ test('import and export palettes preserve names, order and transparency', () => 
   });
   assert.throws(() => readPaletteFile('pack.json', '{"format_version":1}'), /incompatível/);
   assert.throws(() => readPaletteFile('paleta.gpl', ' '.repeat(65537)), /64 KiB/);
+});
+
+test('Pixilart-style pasted HEX retains order and handles duplicate lines', () => {
+  assert.deepEqual(parseHexPalette('#271a2e\n#271A2E\n 564479, #dce8c980'), [
+    [39, 26, 46, 255],
+    [86, 68, 121, 255],
+    [220, 232, 201, 128],
+  ]);
+  assert.throws(() => parseHexPalette('https://www.pixilart.com/palettes'), /HEX/);
 });

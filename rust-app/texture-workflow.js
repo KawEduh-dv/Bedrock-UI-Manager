@@ -14,8 +14,9 @@
       if(!dialog||dialog.dataset.collections)return result;dialog.dataset.collections='true';
       const source=dialog.querySelector('select[aria-label="Fonte das texturas"]'),filters=dialog.querySelector('.texture-filters');
       if(!source||!filters)return result;
+      const search=filters.querySelector('input[type="search"]'),folder=filters.querySelector('select[aria-label="Pasta das texturas"]'),type=filters.querySelector('select[aria-label="Formato das texturas"]');
       const assets=host.assets,sourceId=role=>[...assets.sources].find(([,row])=>row.role===role)?.[0];
-      if (host.textureEditor?.localImageImport) {
+      if (host.textureEditor?.localImageImport && !filters.querySelector('button[aria-label="Abrir imagem para editar"]')) {
         const single = document.createElement('button');
         single.type = 'button';
         single.textContent = 'Abrir imagem';
@@ -62,21 +63,12 @@
         const empty=document.createElement('section');empty.className='studio-texture-empty';empty.setAttribute('role','status');
         const emptyTitle=document.createElement('strong'),emptyMessage=document.createElement('p'),emptyActions=document.createElement('div');emptyActions.className='studio-texture-empty-actions';empty.append(emptyTitle,emptyMessage,emptyActions);
         const importDetails=filters.querySelector('details'),openImage=filters.querySelector('button[aria-label="Abrir imagem para editar"]');
-        const reset=document.createElement('button');reset.type='button';reset.textContent='Limpar filtros';reset.setAttribute('aria-label','Limpar filtros de textura');reset.onclick=()=>{search.value='';folder.value='';type.value='';source.value='';for(const field of [search,folder,type,source])field.dispatchEvent(new Event('input',{bubbles:true}));};
+        const reset=document.createElement('button');reset.type='button';reset.textContent='Limpar filtros';reset.setAttribute('aria-label','Limpar filtros de textura');reset.onclick=()=>{for(const field of [search,folder,type,source])if(field)field.value='';source.dispatchEvent(new Event('input',{bubbles:true}));};
         const importAction=document.createElement('button');importAction.type='button';importAction.textContent='Importar uma pasta';importAction.onclick=()=>importDetails?.querySelector('summary')?.click();
         const imageAction=document.createElement('button');imageAction.type='button';imageAction.textContent='Abrir uma imagem';imageAction.onclick=()=>openImage?.click();
         const imageFiles=new Set(host.assets.files.filter(file=>file.image||/\.(?:png|tga|jpe?g|webp|bmp)$/i.test(file.relative||file.path||'')).map(file=>file.path));
         const renderEmpty=()=>{const visible=grid.querySelector('button:not(.texture-tile-edit)')||grid.querySelector('.texture-tile');if(visible){grid.hidden=false;empty.remove();return;}grid.hidden=true;const hasAssets=[...host.assets.paths.values()].some(path=>imageFiles.has(path)),mode=hasAssets?'filtered':'empty';if(empty.isConnected&&empty.dataset.mode===mode)return;empty.dataset.mode=mode;emptyTitle.textContent=hasAssets?'Nenhuma textura corresponde aos filtros':'Nenhuma textura carregada';emptyMessage.textContent=hasAssets?'Tente outra busca, escolha “Todas as fontes” ou limpe os filtros.':'Importe uma pasta do Resource Pack ou abra uma imagem para começar. Você ainda pode manter ou digitar uma referência JSON manualmente abaixo.';emptyActions.replaceChildren(...(hasAssets?[reset]:[importAction,...(openImage?[imageAction]:[])]));if(!empty.isConnected)grid.after(empty);};
         const emptyObserver=new MutationObserver(renderEmpty);emptyObserver.observe(grid,{childList:true,subtree:true});renderEmpty();dialog.addEventListener('close',()=>emptyObserver.disconnect(),{once:true});
-        const formatNames=()=>{for(const button of grid.querySelectorAll('button')){
-          if(button.querySelector(':scope > .studio-texture-name'))continue;
-          const text=[...button.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE).map(node=>node.textContent).join(' ').trim();
-          if(!text)continue;
-          for(const node of [...button.childNodes])if(node.nodeType===Node.TEXT_NODE)node.remove();
-          const name=document.createElement('span');name.className='studio-texture-name';name.textContent=(text.replaceAll('\\','/').split('/').at(-1)||text).replace(/[_-]+/g,' ');name.title=text;const image=button.querySelector(':scope > img');if(image)image.after(name);else button.append(name);
-        }};
-        formatNames();
-        const observer=new MutationObserver(()=>formatNames());observer.observe(grid,{childList:true,subtree:true});dialog.addEventListener('close',()=>observer.disconnect(),{once:true});
       }
       return result;
     };

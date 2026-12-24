@@ -10,16 +10,35 @@ use std::{
 use base64::{engine::general_purpose::STANDARD as B64, Engine};
 
 #[cfg(any(feature = "desktop", all(target_os = "android", feature = "mobile")))]
-pub(crate) fn palette_export(request: &Value) -> Result<(&str, &str)> {
+pub(crate) fn palette_export(request: &Value) -> Result<(&str, Vec<u8>)> {
     let format = request["format"]
         .as_str()
-        .filter(|f| matches!(*f, "gpl" | "json"))
-        .ok_or("Escolha o formato GPL ou JSON.")?;
+        .filter(|f| matches!(*f, "gpl" | "json" | "png"))
+        .ok_or("Escolha o formato GPL, JSON ou PNG.")?;
     let text = request["text"]
         .as_str()
         .filter(|text| !text.is_empty() && text.len() <= 65_536)
         .ok_or("Paleta vazia ou maior que 64 KiB.")?;
-    Ok((format, text))
+    let bytes = if format == "png" {
+        let encoded = text
+            .strip_prefix("data:image/png;base64,")
+            .ok_or("Imagem de paleta inválida.")?;
+        let bytes = B64
+            .decode(encoded)
+            .map_err(|_| "Imagem de paleta inválida.")?;
+        let reader =
+            image::ImageReader::with_format(std::io::Cursor::new(&bytes), image::ImageFormat::Png);
+        let (width, height) = reader
+            .into_dimensions()
+            .map_err(|_| "Imagem de paleta inválida.")?;
+        if width == 0 || height == 0 || width > 256 || height > 256 {
+            return Err("O PNG exportado deve ter até 256 × 256 pixels.".into());
+        }
+        bytes
+    } else {
+        text.as_bytes().to_vec()
+    };
+    Ok((format, bytes))
 }
 
 pub(crate) fn image_data(file: &Path, bytes: &[u8]) -> Result<String> {

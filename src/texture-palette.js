@@ -103,9 +103,25 @@ export function parseGimpPalette(text) {
 
 export const paletteFileLimit = 65536;
 
+export function parseHexPalette(text) {
+  if (typeof text !== 'string' || text.length > paletteFileLimit) throw Error('Paleta maior que 64 KiB.');
+  const colors = new Map();
+  for (const value of text.trim().split(/[\s,;]+/)) {
+    const code = value.replace(/^#/, '');
+    if (!/^[\da-f]{6}(?:[\da-f]{2})?$/i.test(code))
+      throw Error('Use cores em HEX, uma por linha ou separadas por vírgulas.');
+    const rgba = [0, 2, 4].map(i => parseInt(code.slice(i, i + 2), 16));
+    rgba.push(code.length === 8 ? parseInt(code.slice(6), 16) : 255);
+    colors.set(rgba.join(','), rgba);
+    if (colors.size > 256) throw Error('Use até 256 cores na paleta.');
+  }
+  return [...colors.values()];
+}
+
 export function readPaletteFile(name, text) {
   if (typeof text !== 'string' || text.length > paletteFileLimit) throw Error('Paleta maior que 64 KiB.');
   if (/\.gpl$/i.test(name)) return { name: name.replace(/\.gpl$/i, ''), colors: parseGimpPalette(text) };
+  if (/\.txt$/i.test(name)) return { name: name.replace(/\.txt$/i, ''), colors: parseHexPalette(text) };
   if (!/\.json$/i.test(name)) throw Error('Escolha um arquivo GPL ou uma paleta JSON do Bedrock UI Manager.');
   let palette;
   try {

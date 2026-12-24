@@ -5,6 +5,7 @@ import {
   basePalette,
   imagePalette,
   paletteFileLimit,
+  parseHexPalette,
   pixelArtPalette,
   readPaletteFile,
   writePaletteJson,
@@ -46,7 +47,7 @@ export function texturePalette(host) {
   colorInfo.className = 'texture-palette-color-info';
   const imported = el('input');
   imported.type = 'file';
-  imported.accept = '.gpl,.json';
+  imported.accept = '.gpl,.json,.txt,.png';
   imported.hidden = true;
   let paletteName = 'Pixel Art · 36 cores';
   let colors = copyPalette(host.colors?.length ? host.colors : pixelArtPalette),
@@ -120,14 +121,49 @@ export function texturePalette(host) {
     selected = Math.min(selected, colors.length - 1);
     draw();
   };
-  async function importFile(file) {
-    if (!file) return;
-    if (file.size > paletteFileLimit) throw Error('Paleta maior que 64 KiB.');
-    const row = readPaletteFile(file.name, await file.text());
+  const importRow = row => {
     set(row.colors);
     select(0);
     paletteName = row.name;
     status.textContent = `${row.name} · ${row.colors.length} cores importadas`;
+  };
+  async function importFile(file) {
+    if (!file) return;
+    if (/\.png$/i.test(file.name)) {
+      if (file.size > 2 * 1024 ** 2 || file.size < 33) throw Error('Escolha um PNG de paleta de até 2 MiB.');
+      const header = new DataView(await file.slice(0, 24).arrayBuffer());
+      if (
+        header.getUint32(0) !== 0x89504e47 ||
+        header.getUint32(4) !== 0x0d0a1a0a ||
+        header.getUint32(12) !== 0x49484452 ||
+        header.getUint32(16) > 1024 ||
+        header.getUint32(20) > 1024
+      )
+        throw Error('Escolha um PNG de paleta de até 1024 × 1024 pixels.');
+      const image = await createImageBitmap(file);
+      try {
+        const canvas = el('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height),
+          colors = new Map();
+        for (let i = 0; i < data.length; i += 4) {
+          if (!data[i + 3]) continue;
+          const key = (data[i] << 16) | (data[i + 1] << 8) | data[i + 2];
+          if (!colors.has(key)) colors.set(key, [data[i], data[i + 1], data[i + 2], 255]);
+          if (colors.size > 256) throw Error('O PNG contém mais de 256 cores.');
+        }
+        if (!colors.size) throw Error('O PNG está transparente e não contém amostras.');
+        importRow({ name: file.name.replace(/\.png$/i, ''), colors: [...colors.values()] });
+      } finally {
+        image.close();
+      }
+      return;
+    }
+    if (file.size > paletteFileLimit) throw Error('Paleta maior que 64 KiB.');
+    importRow(readPaletteFile(file.name, await file.text()));
   }
   imported.addEventListener('change', async () => {
     const file = imported.files[0];
@@ -138,24 +174,38 @@ export function texturePalette(host) {
       status.textContent = error.message;
     }
   });
-  const importButton = (label = 'Importar paleta', caption = 'Importar') =>
-    action(label, 'open', () => imported.click(), caption);
   async function exportPalette(format, message = status) {
-    const content = format === 'gpl' ? exportGimpPalette(colors) : writePaletteJson(paletteName, colors);
+    let content;
+    if (format === 'png') {
+      const canvas = el('canvas'),
+        columns = Math.min(16, colors.length),
+        size = 16;
+      canvas.width = columns * size;
+      canvas.height = Math.ceil(colors.length / columns) * size;
+      const ctx = canvas.getContext('2d');
+      for (const [index, color] of colors.entries()) {
+        ctx.fillStyle = hex(color);
+        ctx.fillRect((index % columns) * size, Math.floor(index / columns) * size, size, size);
+      }
+      content = canvas.toDataURL('image/png');
+    } else content = format === 'gpl' ? exportGimpPalette(colors) : writePaletteJson(paletteName, colors);
     const filename = 'bedrock-ui-manager-palette.' + format;
     if (host.save) {
       const saved = await host.save(format, content);
       if (!saved) return;
     } else {
-      const url = URL.createObjectURL(new Blob([content], { type: 'text/plain' }));
+      const url =
+        format === 'png' ? content : URL.createObjectURL(new Blob([content], { type: 'text/plain' }));
       const link = el('a');
       link.href = url;
       link.download = filename;
       link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (format !== 'png') setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
     message.textContent =
-      format === 'gpl' ? 'GPL exportado sem canal alfa.' : 'Paleta JSON exportada com transparência.';
+      format === 'json'
+        ? 'Paleta JSON exportada com transparência.'
+        : `${format.toUpperCase()} exportado em RGB.`;
   }
   const saved = () => {
     try {
@@ -195,23 +245,40 @@ export function texturePalette(host) {
   const library = () => {
     const d = dialog('Biblioteca de paletas'),
       search = el('input'),
-      list = el('div');
+      list = el('div'),
+      category = el('select'),
+      filters = el('div');
     search.type = 'search';
     search.ariaLabel = search.placeholder = 'Buscar paleta';
+    category.ariaLabel = 'Origem da paleta';
+    for (const [name, value] of [
+      ['Todas', ''],
+      ['Do editor', 'studio'],
+      ['ColorBrewer', 'colorbrewer'],
+      ['Minhas paletas', 'custom'],
+    ])
+      category.add(new Option(name, value));
+    filters.className = 'texture-palette-transfer';
+    filters.append(search, category);
     list.className = 'texture-palette-library';
     const own = saved(),
       rows = [
         { name: 'Pixel Art · 36 cores', colors: pixelArtPalette },
         { name: 'Paleta clássica', colors: basePalette },
         ...studioPalettes,
-        ...builtinPalettes,
-        ...own.map((row, i) => ({ ...row, custom: i })),
-      ];
+      ]
+        .map(row => ({ ...row, category: 'studio' }))
+        .concat([
+          ...builtinPalettes.map(row => ({ ...row, category: 'colorbrewer' })),
+          ...own.map((row, i) => ({ ...row, custom: i, category: 'custom' })),
+        ]);
     const drawList = () => {
       list.replaceChildren();
       const query = search.value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-      for (const row of rows.filter(r =>
-        r.name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().includes(query),
+      for (const row of rows.filter(
+        r =>
+          (!category.value || r.category === category.value) &&
+          r.name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().includes(query),
       )) {
         const wrap = el('div'),
           b = el('button');
@@ -219,7 +286,7 @@ export function texturePalette(host) {
         b.ariaLabel = 'Carregar paleta · ' + row.name;
         b.dataset.userContent = '';
         b.title = [row.name, row.author, row.license, row.source].filter(Boolean).join(' · ');
-        const label = el('span', row.name),
+        const label = el('span', row.name + ' · ' + row.colors.length + ' cores'),
           strip = el('span');
         strip.className = 'texture-palette-strip';
         for (const c of row.colors) {
@@ -248,6 +315,7 @@ export function texturePalette(host) {
       if (!list.children.length) list.append(el('p', 'Nenhuma paleta encontrada.'));
     };
     search.oninput = drawList;
+    category.onchange = drawList;
     const online = el('div'),
       slug = el('input'),
       feedback = el('p');
@@ -296,7 +364,7 @@ export function texturePalette(host) {
           .catch(error => (feedback.textContent = error.message)),
       ),
     );
-    d.append(search, online, feedback, list);
+    d.append(filters, online, feedback, list);
     drawList();
     d.showModal();
     search.focus();
@@ -315,13 +383,58 @@ export function texturePalette(host) {
         'JSON · RGBA',
       ),
       action('Exportar paleta .gpl', 'file', () => exportPalette('gpl', message), 'GPL · RGB'),
+      action(
+        'Exportar paleta PNG para o Pixilart',
+        'brush',
+        () => exportPalette('png', message),
+        'PNG · Pixilart',
+      ),
     );
     d.append(
-      el('p', 'JSON preserva a transparência. GPL permite abrir as cores no GIMP e em editores compatíveis.'),
+      el(
+        'p',
+        'Use JSON para manter a transparência, GPL para editores compatíveis ou PNG em Upload Image no Pixilart.',
+      ),
       controls,
       message,
     );
     d.showModal();
+  };
+  const importOptions = () => {
+    const d = dialog('Importar paleta'),
+      field = el('textarea'),
+      label = el('label', 'Cores HEX copiadas do Pixilart'),
+      controls = el('div'),
+      message = el('p');
+    controls.className = 'texture-palette-transfer';
+    field.rows = 5;
+    field.maxLength = paletteFileLimit;
+    field.placeholder = '#C44849\n#F59F48\n#F6CD57';
+    label.append(field);
+    message.setAttribute('role', 'status');
+    controls.append(
+      action(
+        'Escolher arquivo de paleta',
+        'open',
+        () => {
+          d.close();
+          imported.click();
+        },
+        'Arquivo GPL, JSON, TXT ou PNG',
+      ),
+      action(
+        'Aplicar cores HEX',
+        'confirm',
+        () => {
+          importRow({ name: 'Cores HEX', colors: parseHexPalette(field.value) });
+          d.close();
+        },
+        'Aplicar cores',
+      ),
+    );
+    d.append(label, controls, message);
+    d.showModal();
+    field.focus();
   };
   const configure = () => {
     const d = dialog('Opções da paleta'),
@@ -473,7 +586,7 @@ export function texturePalette(host) {
   tools.append(
     action('Biblioteca de paletas', 'folder', library, 'Biblioteca'),
     action('Opções da paleta', 'settings', configure, 'Editar'),
-    importButton(),
+    action('Importar paleta', 'open', importOptions, 'Importar'),
     action('Exportar paleta', 'save', exchange, 'Exportar'),
   );
   const disclosure = el('details'),
